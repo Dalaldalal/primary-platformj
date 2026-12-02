@@ -10,6 +10,7 @@
       --bg: #faf7f2;
       --card: #ffffff;
       --primary: #d97757;
+      --primary-dark: #c26243;
       --primary-soft: #fdf0eb;
       --secondary: #4a7c59;
       --secondary-soft: #eef5f0;
@@ -27,18 +28,31 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding-bottom: 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
-      background: linear-gradient(135deg, #fff8f0 0%, #f5ece0 100%);
+      background: linear-gradient(135deg, #fff8f0 0%, #f4eadc 100%);
       border-bottom: 1px solid var(--border);
-      padding: 24px 16px;
+      padding: 26px 16px 22px;
       text-align: center;
     }
 
+    .brand-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
     header h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 6px;
@@ -47,7 +61,7 @@
     header p {
       font-size: 0.92rem;
       color: var(--muted);
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 16px;
     }
 
@@ -58,26 +72,58 @@
 
     .search-box input {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 18px;
       border: 1.5px solid var(--border);
       border-radius: 30px;
       font-size: 0.95rem;
       background: #fff;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .search-box input:focus { border-color: var(--primary); }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12);
+    }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
+      width: 100%;
       margin: 0 auto;
-      padding: 18px 14px;
+      padding: 18px 14px 40px;
+      flex: 1;
     }
 
-    .filter-section {
-      margin-bottom: 16px;
+    /* إحصائيات سريعة */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .filter-section { margin-bottom: 14px; }
 
     .filter-label {
       font-size: 0.85rem;
@@ -119,7 +165,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     select {
@@ -131,6 +177,7 @@
       font-size: 0.88rem;
       color: var(--text);
       font-weight: 600;
+      outline: none;
     }
 
     .results-info {
@@ -182,6 +229,7 @@
     .badge-exam { background: var(--primary-soft); color: var(--primary); }
     .badge-assessment { background: var(--accent-soft); color: var(--accent); }
     .badge-grade { background: #f1ede6; color: #5c564e; }
+    .badge-subject { background: #eef2f7; color: #3d5a80; }
 
     .card h3 {
       font-size: 1rem;
@@ -215,17 +263,10 @@
       transition: opacity 0.2s;
     }
 
-    .btn-download {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-preview {
-      background: #f5f0e8;
-      color: var(--text);
-    }
-
-    .btn:hover { opacity: 0.9; }
+    .btn-download { background: var(--primary); color: #fff; }
+    .btn-preview { background: #f5f0e8; color: var(--text); }
+    .btn-solution { background: var(--secondary); color: #fff; }
+    .btn:hover { opacity: 0.92; }
 
     .empty-state {
       text-align: center;
@@ -237,11 +278,21 @@
       display: none;
     }
 
-    /* نافذة المعاينة المنبثقة (Modal) */
+    /* تذييل احترافي */
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* نافذة المعاينة */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(45, 42, 38, 0.55);
+      background: rgba(45, 42, 38, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
@@ -274,11 +325,7 @@
       gap: 10px;
     }
 
-    .modal-header h2 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .modal-header h2 { font-size: 1rem; font-weight: 800; color: var(--text); }
 
     .close-btn {
       background: #f1ede6;
@@ -313,13 +360,8 @@
       margin-bottom: 8px;
     }
 
-    .preview-block ul {
-      padding-right: 18px;
-    }
-
-    .preview-block li {
-      margin-bottom: 6px;
-    }
+    .preview-block ul, .solution-box ul { padding-right: 18px; }
+    .preview-block li, .solution-box li { margin-bottom: 6px; }
 
     .solution-box {
       background: var(--secondary-soft);
@@ -347,24 +389,36 @@
       border-top: 1px solid var(--border);
       background: #fff;
     }
-
-    .btn-solution {
-      background: var(--secondary);
-      color: #fff;
-    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>📚 رفيق الابتدائي التعليمي</h1>
-    <p>مكتبة منظمة لأوراق العمل القابلة للطباعة، الاختبارات الفصلية، ونماذج تقييم المكتسبات لجميع أطوار التعليم الابتدائي.</p>
+    <span class="brand-tag" id="platformBadge">بوابة التعليم الابتدائي الشاملة</span>
+    <h1 id="platformTitle">📚 رفيق الابتدائي التعليمي</h1>
+    <p id="platformDesc">مكتبة منظمة لأوراق العمل القابلة للطباعة، الاختبارات الفصلية، ونماذج تقييم المكتسبات لجميع أطوار التعليم الابتدائي.</p>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="ابحث عن درس، مادة، أو عنوان (مثال: الكسور، تقييم المكتسبات)..." />
     </div>
   </header>
 
   <main class="container">
+    <!-- إحصائيات تلقائية -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-num" id="statWorksheets">0</span>
+        <span class="stat-label">أوراق عمل</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statExams">0</span>
+        <span class="stat-label">اختبارات فصلية</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statAssessments">0</span>
+        <span class="stat-label">تقييم المكتسبات</span>
+      </div>
+    </div>
+
     <div class="filter-section">
       <span class="filter-label">اختر الطور أو السنة الدراسية:</span>
       <div class="pills" id="gradePills">
@@ -399,7 +453,7 @@
     </div>
 
     <div class="results-info">
-      <span id="countLabel">عرض 6 موارد تعليمية</span>
+      <span id="countLabel">جاري تحميل الموارد...</span>
     </div>
 
     <div class="grid" id="cardsGrid"></div>
@@ -409,7 +463,11 @@
     </div>
   </main>
 
-  <!-- نافذة معاينة الأسئلة والحلول -->
+  <footer id="platformFooter">
+    جميع الحقوق محفوظة © رفيق الابتدائي التعليمي — موارد قابلة للطباعة لجميع الأطوار
+  </footer>
+
+  <!-- نافذة المعاينة -->
   <div class="modal-backdrop" id="previewModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-header">
@@ -429,82 +487,130 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-solution" id="toggleSolutionBtn">عرض الحل النموذجي</button>
-        <a href="#" class="btn btn-download" id="modalDownloadBtn" download>تحميل PDF</a>
+        <a href="#" class="btn btn-download" id="modalDownloadBtn" target="_blank" rel="noopener">فتح / تحميل PDF</a>
       </div>
     </div>
   </div>
 
   <script>
-    // قاعدة بيانات الموارد — أضيفي ملفاتك هنا بسهولة
-    const resources = [
+    // =====================================================================
+    // إعدادات المنصة (تُضبط مرة واحدة عند التسليم للزبون)
+    // =====================================================================
+    const PLATFORM_CONFIG = {
+      title: "📚 رفيق الابتدائي التعليمي",
+      badge: "بوابة التعليم الابتدائي الشاملة",
+      desc: "مكتبة منظمة لأوراق العمل القابلة للطباعة، الاختبارات الفصلية، ونماذج تقييم المكتسبات لجميع أطوار التعليم الابتدائي.",
+      footer: "جميع الحقوق محفوظة © رفيق الابتدائي التعليمي",
+      // ضعي هنا رابط Google Sheet CSV المنشور حتى يحدّث الزبون المحتوى من جدول عادي بدون كود!
+      // اتركيه فارغاً "" لاستخدام البيانات المدمجة أدناه.
+      googleSheetCsvUrl: ""
+    };
+
+    // خريطة ترجمة الرموز للعرض
+    const GRADE_LABELS = {
+      prep: "التحضيري",
+      g1: "السنة الأولى",
+      g2: "السنة الثانية",
+      g3: "السنة الثالثة",
+      g4: "السنة الرابعة",
+      g5: "السنة الخامسة"
+    };
+
+    const SUBJECT_LABELS = {
+      arabic: "اللغة العربية",
+      math: "الرياضيات",
+      french: "اللغة الفرنسية",
+      english: "اللغة الإنجليزية",
+      islamic: "التربية الإسلامية",
+      science: "التربية العلمية",
+      history: "التاريخ والجغرافيا"
+    };
+
+    const TYPE_LABELS = {
+      worksheet: "ورقة عمل",
+      exam: "اختبار فصلي",
+      assessment: "تقييم المكتسبات"
+    };
+
+    // بيانات ابتدائية جاهزة (تعمل فوراً وتظهر كأمثلة عند عدم ربط Google Sheet)
+    const DEFAULT_RESOURCES = [
       {
         title: "نموذج تقييم المكتسبات في اللغة العربية — فهم المكتوب",
         desc: "موضوع شامل مع شبكة التقويم ومعايير التملك (أ، ب، ج، د) وسلّم الحلول النموذجي.",
         grade: "g5",
-        gradeLabel: "السنة الخامسة",
         subject: "arabic",
         type: "assessment",
-        typeLabel: "تقييم المكتسبات",
-        fileUrl: "files/g5-arabic-assessment.pdf",
+        fileUrl: "https://drive.google.com/",
         questions: [
           "أقرأ النص قراءة متأنية ثم أستخرج الفكرة العامة المناسبة له.",
           "أشرح الكلمات المسطرة حسب سياقها في النص وأوظفها في جمل مفيدة.",
           "أعرب الكلمات المطلوبة وأبيّن سبب رسم الهمزة في الكلمات المحددة."
         ],
         solution: [
-          "الفكرة العامة: إبراز أهمية التعاون والعمل الجماعي في خدمة المجتمع.",
-          "معايير التملك (أ، ب، ج، د): يُراعى في فهم المكتوب استخراج المعنى الصريح والضمني بدقة.",
-          "الإعراب والظواهر اللغوية: تطبيق قواعد الإعراب السليمة والالتزام بالرسم الإملائي الصحيح."
+          "التملك (أ): استخراج الفكرة العامة بدقة وتوظيف المفردات توظيفاً سليماً.",
+          "التملك (ب): إجابة صحيحة مع خطأ طفيف في الضبط أو التعليل.",
+          "التملك (ج / د): محاولة جزئية تستدعي دعماً في القواعد أو الفهم."
         ]
       },
       {
         title: "نموذج تقييم المكتسبات في الرياضيات — حل المشكلات",
         desc: "وضعيات إدماجية متدرجة تقيس الكفاءات الحسابية والهندسية مع شبكة التصحيح.",
         grade: "g5",
-        gradeLabel: "السنة الخامسة",
         subject: "math",
         type: "assessment",
-        typeLabel: "تقييم المكتسبات",
-        fileUrl: "files/g5-math-assessment.pdf",
+        fileUrl: "https://drive.google.com/",
         questions: [
           "أنجز العمليات الحسابية عمودياً على الأعداد الكبيرة والكسور العشرية.",
           "أحل الوضعية الإدماجية المتعلقة بحساب المساحة والكلفة الإجمالية.",
           "أرسم الشكل الهندسي بدقة وفق المعطيات المحددة."
         ],
         solution: [
-          "مراعاة ترتيب المنازل والاحتفاظ والفاصلة العشرية بدقة.",
-          "الوضعية الإدماجية: كتابة العملية أفقياً وعمودياً مع وضع الوحدة المناسبة في النتيجة.",
-          "الهندسة: احترام الزوايا والأطوال المطلوبة واستعمال الأدوات الهندسية بوضوح."
+          "التملك (أ): تنظيم الحل، صحة العمليات، وكتابة الوحدات بدقة.",
+          "التملك (ب): اختيار العملية المناسبة مع خطأ حسابي بسيط.",
+          "التملك (ج / د): صعوبة في ترجمة معطيات الوضعية إلى عمليات."
+        ]
+      },
+      {
+        title: "نموذج تقييم المكتسبات في التربية الإسلامية — العبادات والمعاملات",
+        desc: "وضعية تقييمية مع شبكة التقويم ومستويات التملك (أ، ب، ج، د) وسلّم التصحيح.",
+        grade: "g5",
+        subject: "islamic",
+        type: "assessment",
+        fileUrl: "https://drive.google.com/",
+        questions: [
+          "أستظهر الآيات المطلوبة كتابياً مع ضبط الشكل التام.",
+          "أبيّن حكم التصرف المعروض وأذكر أثره في سلوك المسلم.",
+          "أربط بين القيمة الدينية والوضعية الحياتية اليومية."
+        ],
+        solution: [
+          "التملك (أ): استظهار صحيح ودقيق مع ضبط الشكل وتوظيف سليم للحكم الشرعي.",
+          "التملك (ب): إجابة صحيحة مع نقص طفيف في التبرير أو الشكل.",
+          "التملك (ج / د): محاولة جزئية أو حاجة إلى دعم ومراجعة للمفاهيم الأساسية."
         ]
       },
       {
         title: "ورقة عمل: تخطيط وكتابة الحروف الهجائية والتلوين",
         desc: "بطاقات تدريبية مبسطة لتقوية مسك القلم والتعرف على الحروف بصرياً.",
         grade: "prep",
-        gradeLabel: "التحضيري",
         subject: "arabic",
         type: "worksheet",
-        typeLabel: "ورقة عمل",
-        fileUrl: "files/prep-letters.pdf",
+        fileUrl: "https://drive.google.com/",
         questions: [
           "أتتبع النقاط لكتابة الحرف من الأعلى إلى الأسفل.",
           "ألون الرسم المرتبط بالحرف بألوان هادئة داخل الإطار.",
           "أضع دائرة حول الحرف نفسه داخل الكلمات المصورة."
         ],
         solution: [
-          "الهدف التربوي: تدريب الطفل على اتجاه الكتابة الصحيح وتحسين التناسق البصري الحركي.",
-          "ملاحظة للولي: يُشجّع الطفل على المحاولة بهدوء دون ضغط أو استعجال."
+          "الهدف التربوي: تدريب الطفل على اتجاه الكتابة الصحيح وتحسين التناسق البصري الحركي."
         ]
       },
       {
         title: "اختبار الفصل الأول في الرياضيات مع الحل",
         desc: "تمارين حول الأعداد إلى 999، الجمع بالاحتفاظ، ووضعية إدماجية قابلة للطباعة.",
         grade: "g3",
-        gradeLabel: "السنة الثالثة",
         subject: "math",
         type: "exam",
-        typeLabel: "اختبار فصلي",
-        fileUrl: "files/g3-math-exam.pdf",
+        fileUrl: "https://drive.google.com/",
         questions: [
           "أفكك الأعداد إلى مئات وعشرات ووحدات وأكتبها بالحروف.",
           "أرتب الأعداد تصاعدياً من الأصغر إلى الأكبر.",
@@ -512,51 +618,38 @@
         ],
         solution: [
           "التفكيك: كل رقم يُنسب إلى مرتبته (مئات، عشرات، وحدات) بدقة.",
-          "الترتيب التصاعدي: مقارنة المئات أولاً ثم العشرات ثم الوحدات.",
-          "الحل: توضيح العملية والنتيجة والجواب الكامل لكل سؤال."
+          "الترتيب التصاعدي: مقارنة المئات أولاً ثم العشرات ثم الوحدات."
         ]
       },
       {
         title: "سلسلة تمارين الكسور العشرية والأعداد العشرية",
         desc: "10 تمارين تطبيقية متدرجة الصعوبة مرفقة بالحل المفصل للمراجعة المنزلية.",
         grade: "g4",
-        gradeLabel: "السنة الرابعة",
         subject: "math",
         type: "worksheet",
-        typeLabel: "ورقة عمل",
-        fileUrl: "files/g4-fractions.pdf",
+        fileUrl: "https://drive.google.com/",
         questions: [
           "أحوّل الكسور العشرية (على 10 وعلى 100) إلى كتابة عشرية.",
           "أقارن بين عددين عشريين باستعمال الرموز (<، >، =).",
           "أحدد الجزء الصحيح والجزء العشري لكل عدد."
         ],
         solution: [
-          "الكسور العشرية: القسمة على 10 تحرك الفاصلة مرتبة واحدة نحو اليسار، وعلى 100 مرتبتين.",
+          "القسمة على 10 تحرك الفاصلة مرتبة واحدة نحو اليسار، وعلى 100 مرتبتين.",
           "المقارنة: موازنة الجزء الصحيح أولاً ثم الجزء من عشرة ثم الجزء من مئة."
-        ]
-      },
-      {
-        title: "اختبار الفصل الثاني في اللغة الإنجليزية",
-        desc: "أنشطة تفاعلية مصورة حول الألوان، الأرقام، وأفراد العائلة بصيغة PDF.",
-        grade: "g3",
-        gradeLabel: "السنة الثالثة",
-        subject: "english",
-        type: "exam",
-        typeLabel: "اختبار فصلي",
-        fileUrl: "files/g3-english-exam.pdf",
-        questions: [
-          "Match the color words with the right items.",
-          "Count the objects and write the correct number.",
-          "Complete the family member names with missing letters."
-        ],
-        solution: [
-          "Colors & Numbers: matching each word accurately to its visual item.",
-          "Family members: mother, father, brother, sister with correct spelling."
         ]
       }
     ];
 
+    let allResources = [...DEFAULT_RESOURCES];
     let selectedGrade = "all";
+
+    // تطبيق إعدادات الهوية
+    document.title = PLATFORM_CONFIG.title;
+    document.getElementById("platformTitle").textContent = PLATFORM_CONFIG.title;
+    document.getElementById("platformBadge").textContent = PLATFORM_CONFIG.badge;
+    document.getElementById("platformDesc").textContent = PLATFORM_CONFIG.desc;
+    document.getElementById("platformFooter").textContent = PLATFORM_CONFIG.footer;
+
     const grid = document.getElementById("cardsGrid");
     const emptyState = document.getElementById("emptyState");
     const countLabel = document.getElementById("countLabel");
@@ -574,6 +667,12 @@
     const toggleSolutionBtn = document.getElementById("toggleSolutionBtn");
     const modalDownloadBtn = document.getElementById("modalDownloadBtn");
 
+    function updateStats() {
+      document.getElementById("statWorksheets").textContent = allResources.filter(r => r.type === "worksheet").length;
+      document.getElementById("statExams").textContent = allResources.filter(r => r.type === "exam").length;
+      document.getElementById("statAssessments").textContent = allResources.filter(r => r.type === "assessment").length;
+    }
+
     function getBadgeClass(type) {
       if (type === "worksheet") return "badge-worksheet";
       if (type === "exam") return "badge-exam";
@@ -583,19 +682,20 @@
     function openPreviewModal(item) {
       modalTitle.textContent = item.title;
       modalBadges.innerHTML = `
-        <span class="badge badge-grade">${item.gradeLabel}</span>
-        <span class="badge ${getBadgeClass(item.type)}">${item.typeLabel}</span>
+        <span class="badge badge-grade">${GRADE_LABELS[item.grade] || item.grade}</span>
+        <span class="badge badge-subject">${SUBJECT_LABELS[item.subject] || item.subject}</span>
+        <span class="badge ${getBadgeClass(item.type)}">${TYPE_LABELS[item.type] || item.type}</span>
       `;
 
-      modalQuestions.innerHTML = (item.questions || ["أسئلة وأنشطة تطبيقية شاملة داخل ملف PDF."])
+      modalQuestions.innerHTML = (item.questions && item.questions.length ? item.questions : ["الأسئلة الكاملة متوفرة داخل ملف PDF."])
         .map(q => `<li>${q}</li>`).join("");
 
-      modalSolution.innerHTML = (item.solution || ["الحل النموذجي متوفر ضمن الملف الكامل."])
+      modalSolution.innerHTML = (item.solution && item.solution.length ? item.solution : ["الحل النموذجي متوفر ضمن الملف."])
         .map(s => `<li>${s}</li>`).join("");
 
       solutionBox.classList.remove("visible");
       toggleSolutionBtn.textContent = "عرض الحل النموذجي";
-      modalDownloadBtn.href = item.fileUrl;
+      modalDownloadBtn.href = item.fileUrl || "#";
       modal.classList.add("show");
       modal.setAttribute("aria-hidden", "false");
     }
@@ -611,16 +711,14 @@
     });
 
     closeModalBtn.addEventListener("click", closePreviewModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closePreviewModal();
-    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) closePreviewModal(); });
 
     function renderCards() {
       const search = searchInput.value.trim().toLowerCase();
       const subject = subjectFilter.value;
       const type = typeFilter.value;
 
-      const filtered = resources.filter(item => {
+      const filtered = allResources.filter(item => {
         const matchGrade = selectedGrade === "all" || item.grade === selectedGrade;
         const matchSubject = subject === "all" || item.subject === subject;
         const matchType = type === "all" || item.type === type;
@@ -644,20 +742,73 @@
         card.innerHTML = `
           <div>
             <div class="badges">
-              <span class="badge badge-grade">${item.gradeLabel}</span>
-              <span class="badge ${getBadgeClass(item.type)}">${item.typeLabel}</span>
+              <span class="badge badge-grade">${GRADE_LABELS[item.grade] || item.grade}</span>
+              <span class="badge badge-subject">${SUBJECT_LABELS[item.subject] || item.subject}</span>
+              <span class="badge ${getBadgeClass(item.type)}">${TYPE_LABELS[item.type] || item.type}</span>
             </div>
             <h3>${item.title}</h3>
             <p>${item.desc}</p>
           </div>
           <div class="card-footer">
-            <a href="${item.fileUrl}" class="btn btn-download" download>تحميل PDF</a>
+            <a href="${item.fileUrl || '#'}" class="btn btn-download" target="_blank" rel="noopener">تحميل PDF</a>
             <button type="button" class="btn btn-preview">معاينة</button>
           </div>
         `;
         card.querySelector(".btn-preview").addEventListener("click", () => openPreviewModal(item));
         grid.appendChild(card);
       });
+    }
+
+    // قارئ مبسط لبيانات Google Sheets CSV
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadFromGoogleSheet() {
+      if (!PLATFORM_CONFIG.googleSheetCsvUrl) {
+        updateStats();
+        renderCards();
+        return;
+      }
+      try {
+        const res = await fetch(PLATFORM_CONFIG.googleSheetCsvUrl);
+        const csvText = await res.text();
+        const rows = parseCsv(csvText);
+        if (rows.length > 1) {
+          allResources = rows.slice(1).map(r => ({
+            title: r[0] || "",
+            desc: r[1] || "",
+            grade: (r[2] || "g5").trim(),
+            subject: (r[3] || "arabic").trim(),
+            type: (r[4] || "worksheet").trim(),
+            fileUrl: r[5] || "#",
+            questions: r[6] ? r[6].split("|").map(s => s.trim()).filter(Boolean) : [],
+            solution: r[7] ? r[7].split("|").map(s => s.trim()).filter(Boolean) : []
+          })).filter(item => item.title);
+        }
+      } catch (err) {
+        console.warn("تعذر تحميل الجدول، تم عرض البيانات الافتراضية.", err);
+      }
+      updateStats();
+      renderCards();
     }
 
     document.getElementById("gradePills").addEventListener("click", (e) => {
@@ -672,7 +823,7 @@
     subjectFilter.addEventListener("change", renderCards);
     typeFilter.addEventListener("change", renderCards);
 
-    renderCards();
+    loadFromGoogleSheet();
   </script>
 </body>
 </html>
