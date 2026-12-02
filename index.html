@@ -1,543 +1,1100 @@
-```html
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10283b">
-<title>رفيق الابتدائي | منصتك التعليمية</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10283b">
+  <title>رفيق الابتدائي | Rafiq Primary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --navy:#10283b;
-  --navy2:#193b50;
-  --teal:#168b89;
-  --gold:#d5ad64;
-  --cream:#f5f4ef;
-  --white:#fff;
-  --text:#243746;
-  --muted:#71808b;
-  --border:#e7e9e8;
-  --shadow:0 12px 35px rgba(16,40,59,.08);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);line-height:1.8}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1160px,92%);margin:auto}
+  <style>
+    :root {
+      --navy: #10283b;
+      --navy2: #17334b;
+      --teal: #168b89;
+      --teal-dark: #116e6d;
+      --gold: #d5ad64;
+      --cream: #f5f4ef;
+      --white: #ffffff;
+      --muted: #71808b;
+      --line: #e8edf0;
+      --shadow: 0 14px 40px rgba(16,40,59,.08);
+      --radius: 20px;
+    }
 
-/* HEADER */
-header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px #0002}
-.navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-icon{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:25px;font-weight:900}
-.brand-name{font-size:19px;font-weight:900;line-height:1.3}
-.brand-name small{display:block;font-size:10px;color:#b8cbd3;font-weight:500}
-.nav-links{display:flex;align-items:center;gap:22px;list-style:none;font-size:12px;color:#d5e0e5}
-.nav-links a:hover{color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:9px}
-.btn{border:0;border-radius:11px;padding:10px 17px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-gold:hover{background:#e6c783;transform:translateY(-2px)}
-.btn-outline{background:transparent;border:1px solid #ffffff55;color:white}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-.menu-toggle{display:none;background:none;border:0;color:white;font-size:26px}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* HERO */
-.hero{background:radial-gradient(circle at 15% 25%,#168b8938,transparent 28%),radial-gradient(circle at 85% 90%,#d5ad6420,transparent 25%),var(--navy);color:white;padding:78px 0 90px;overflow:hidden}
-.hero-content{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
-.eyebrow{display:inline-block;background:#168b8930;color:#8ce0d5;border:1px solid #8ce0d533;padding:6px 14px;border-radius:30px;font-size:12px;margin-bottom:20px}
-.hero h1{font-size:clamp(34px,5vw,53px);line-height:1.45;font-weight:900;margin-bottom:17px}
-.hero h1 span{color:var(--gold)}
-.hero-description{color:#c2d0d8;font-size:14px;max-width:570px;margin-bottom:27px;line-height:2.1}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
-.hero-buttons .btn{padding:13px 22px}
-.hero-visual{min-height:320px;display:flex;align-items:center;justify-content:center;position:relative}
-.visual-card{width:290px;min-height:265px;background:linear-gradient(145deg,#1c4659,#153448);border:1px solid #ffffff24;border-radius:26px;padding:24px;box-shadow:0 30px 70px #0004;transform:rotate(-3deg)}
-.visual-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
-.visual-logo{width:42px;height:42px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px}
-.visual-label{color:#9db6c1;font-size:11px}
-.visual-card h3{font-size:21px;margin-bottom:7px}
-.visual-card p{font-size:12px;color:#b8cbd3;margin-bottom:18px}
-.visual-progress{background:#ffffff19;height:8px;border-radius:10px;overflow:hidden;margin-bottom:17px}
-.visual-progress span{display:block;width:72%;height:100%;background:var(--gold)}
-.visual-mini{display:flex;gap:9px}
-.visual-mini div{flex:1;padding:10px 5px;background:#ffffff12;border-radius:12px;text-align:center;font-size:19px}
-.visual-mini small{display:block;font-size:9px;color:#b8cbd3}
-.floating{position:absolute;background:white;color:var(--navy);border-radius:13px;padding:10px 15px;box-shadow:var(--shadow);font-size:11px;font-weight:800}
-.floating.one{top:15px;right:0}
-.floating.two{bottom:10px;left:0}
+    html { scroll-behavior: smooth; }
 
-/* STATS */
-.stats{margin-top:-32px;position:relative;z-index:2}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:19px;box-shadow:var(--shadow);padding:22px 12px}
-.stat{text-align:center;border-left:1px solid var(--border)}
-.stat:last-child{border:0}
-.stat strong{display:block;font-size:24px;color:var(--teal);font-weight:900}
-.stat span{font-size:11px;color:var(--muted)}
+    body {
+      font-family: "Cairo", sans-serif;
+      background: #fff;
+      color: var(--navy);
+      line-height: 1.8;
+    }
 
-/* SECTIONS */
-section{padding:78px 0}
-.section-heading{text-align:center;margin-bottom:38px}
-.section-heading .overline{color:var(--teal);font-size:12px;font-weight:800}
-.section-heading h2{color:var(--navy);font-size:clamp(25px,3vw,33px);font-weight:900;margin:7px 0}
-.section-heading p{color:var(--muted);font-size:12px;max-width:600px;margin:auto}
+    html[lang="fr"] body,
+    html[lang="en"] body {
+      font-family: "Inter", sans-serif;
+    }
 
-/* SPACES */
-.spaces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
-.space-card{background:white;padding:28px 24px;border-radius:19px;border:1px solid var(--border);transition:.25s}
-.space-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
-.space-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
-.teacher .space-icon{background:#e7f1f5}
-.parent .space-icon{background:#f8eee1}
-.student .space-icon{background:#e5f4f1}
-.space-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
-.space-card p{color:var(--muted);font-size:12px;min-height:54px;margin-bottom:15px}
-.space-link{color:var(--teal);font-size:12px;font-weight:900}
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
 
-/* LIBRARY */
-.library-section{background:#edf1f1}
-.library-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:23px}
-.search-box{display:flex;align-items:center;gap:9px;background:white;border:1px solid var(--border);border-radius:12px;padding:0 14px;flex:1;max-width:420px}
-.search-box input{border:0;outline:0;width:100%;padding:12px 0;background:transparent;font-size:12px}
-.grade-filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter-btn{border:1px solid #dce3e3;background:white;color:var(--muted);padding:7px 12px;border-radius:9px;font-size:10px;font-weight:800}
-.filter-btn.active,.filter-btn:hover{background:var(--navy);color:white;border-color:var(--navy)}
-.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.resource-card{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.2s}
-.resource-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.resource-cover{height:130px;display:grid;place-items:center;font-size:42px;position:relative}
-.cover-blue{background:#e5eef5}.cover-green{background:#e4f1eb}.cover-gold{background:#f5eee0}.cover-purple{background:#eeeaf5}.cover-pink{background:#f7e9ed}.cover-teal{background:#e2f1f0}
-.resource-tag{position:absolute;top:11px;right:11px;background:white;padding:3px 9px;border-radius:20px;font-size:10px;color:var(--teal);font-weight:800}
-.resource-info{padding:15px}
-.resource-info h3{color:var(--navy);font-size:13px;margin-bottom:5px}
-.resource-info p{color:var(--muted);font-size:11px;margin-bottom:12px}
-.resource-meta{border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
-.resource-meta strong{color:var(--teal)}
-.empty-state{display:none;text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
+    }
 
-/* TOOLS */
-.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tool-card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px 16px;transition:.2s}
-.tool-card:hover{border-color:var(--teal);transform:translateY(-4px)}
-.tool-icon{font-size:25px;margin-bottom:10px}
-.tool-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
-.tool-card p{font-size:11px;color:var(--muted)}
+    .topbar {
+      background: var(--navy);
+      color: #dce7eb;
+      font-size: 12px;
+      padding: 8px 0;
+    }
 
-/* ABOUT */
-.about-section{padding-top:10px}
-.about-box{background:var(--navy);border-radius:23px;padding:40px;color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}
-.about-box h2{font-size:24px;margin-bottom:9px}
-.about-box p{color:#bdcbd3;font-size:12px;max-width:650px}
-.about-symbol{font-size:80px;color:var(--gold)}
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-/* FOOTER */
-footer{background:#0b1d2b;color:white;padding:42px 0 18px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:30px}
-.footer-about p{color:#aebdc6;font-size:11px;max-width:350px;margin-top:12px}
-.footer-col h4{color:var(--gold);font-size:13px;margin-bottom:12px}
-.footer-col a{display:block;color:#b7c4cc;font-size:11px;margin:6px 0}
-.footer-col a:hover{color:white}
-.copyright{border-top:1px solid #ffffff1a;padding-top:16px;text-align:center;color:#83949f;font-size:10px}
+    .topbar-note { opacity: .85; }
 
-/* AUTH WINDOW */
-.auth-overlay{position:fixed;inset:0;z-index:1000;background:#05131ecc;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
-.auth-overlay.show{display:flex}
-.auth-box{background:white;width:100%;max-width:450px;border-radius:23px;padding:28px;position:relative;margin:auto;box-shadow:0 25px 80px #0004}
-.auth-close{position:absolute;left:16px;top:14px;border:0;background:#f0f3f3;color:var(--navy);width:33px;height:33px;border-radius:50%;font-size:20px}
-.auth-heading{text-align:center;margin-bottom:20px}
-.auth-logo{width:53px;height:53px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:16px;font-size:26px;font-weight:900;margin:0 auto 10px}
-.auth-heading h2{color:var(--navy);font-size:20px}
-.auth-heading p{color:var(--muted);font-size:11px}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#edf1f1;border-radius:11px;padding:4px;margin-bottom:18px}
-.auth-tab{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:8px;font-weight:800;font-size:12px}
-.auth-tab.active{background:var(--navy);color:white}
-.auth-field{margin-bottom:12px}
-.auth-field label{display:block;color:var(--text);font-size:11px;font-weight:800;margin-bottom:5px}
-.auth-field input,.auth-field select{width:100%;border:1px solid #dfe5e5;border-radius:10px;padding:11px;outline:none;background:white;color:var(--text);font-size:12px}
-.auth-field input:focus,.auth-field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #168b891a}
-.auth-submit{width:100%;border:0;border-radius:10px;padding:12px;background:var(--navy);color:white;font-weight:900;margin-top:6px;font-size:13px}
-.auth-submit:hover{background:var(--teal)}
-.auth-divider{display:flex;align-items:center;gap:12px;color:#9aa5aa;font-size:10px;margin:16px 0}
-.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e5e9e9;flex:1}
-.google-btn{width:100%;padding:11px;border:1px solid #dfe5e5;background:white;color:var(--text);border-radius:10px;font-weight:800;font-size:12px}
-.auth-message{display:none;padding:10px;border-radius:9px;background:#e5f4f1;color:#167c80;font-size:11px;margin-top:12px;text-align:center}
-.auth-note{color:#8a969d;font-size:9px;text-align:center;margin-top:14px}
+    .language-select {
+      color: white;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      padding: 4px 9px;
+      outline: none;
+    }
 
-@media(max-width:900px){
-  .nav-links{gap:12px}.nav-links a{font-size:10px}
-  .hero-content{gap:20px}.tools-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:700px){
-  .navbar{min-height:69px}
-  .menu-toggle{display:block}
-  .nav-links{display:none;position:absolute;top:69px;right:0;left:0;background:var(--navy);padding:18px 5%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #ffffff20}
-  .nav-links.show{display:flex}
-  .nav-links a{display:block;padding:9px 0;font-size:12px}
-  .nav-actions .btn-outline{display:none}
-  .nav-actions .btn{padding:8px 11px;font-size:10px}
-  .brand-name{font-size:16px}.brand-icon{width:41px;height:41px}
-  .hero{padding:55px 0 70px}
-  .hero-content{grid-template-columns:1fr}
-  .hero h1{font-size:34px}
-  .hero-description{font-size:12px}
-  .hero-visual{min-height:290px}
-  .visual-card{width:255px}
-  .floating.one{right:4px}.floating.two{left:4px}
-  section{padding:60px 0}
-  .stats-grid{grid-template-columns:repeat(2,1fr);gap:17px 0}
-  .stat:nth-child(2){border-left:0}
-  .stat strong{font-size:21px}
-  .spaces-grid,.resources-grid{grid-template-columns:1fr}
-  .space-card p{min-height:auto}
-  .library-toolbar{align-items:stretch}
-  .search-box{max-width:none}
-  .grade-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}
-  .filter-btn{flex-shrink:0}
-  .about-box{grid-template-columns:1fr;padding:27px}
-  .about-symbol{display:none}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
-  .footer-about{grid-column:1/-1}
-}
-@media(max-width:380px){
-  .hero h1{font-size:29px}
-  .tools-grid,.footer-grid{grid-template-columns:1fr}
-  .footer-about{grid-column:auto}
-}
-</style>
+    .language-select option { color: #10283b; }
+
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.2px;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #536471;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-cta {
+      background: var(--teal);
+      color: white;
+      padding: 10px 19px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { background: var(--teal-dark); }
+
+    .hero {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(213,173,100,.15), transparent 25%),
+        linear-gradient(125deg, #10283b 0%, #173b50 65%, #155b61 100%);
+      color: white;
+      padding: 82px 0 76px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      inset-inline-end: -130px;
+      bottom: -210px;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+                  0 0 0 90px rgba(255,255,255,.02);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 55px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.35;
+      font-weight: 800;
+      margin-bottom: 20px;
+      max-width: 650px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-description {
+      color: #d1dde3;
+      font-size: 15px;
+      line-height: 2.1;
+      max-width: 570px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 12px 23px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover { background: #e5c483; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    .hero-visual {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .visual-card {
+      width: min(100%, 360px);
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 25px;
+      padding: 25px;
+      backdrop-filter: blur(8px);
+      transform: rotate(-3deg);
+    }
+
+    html[dir="rtl"] .visual-card { transform: rotate(3deg); }
+
+    .visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      color: #d9e5e8;
+      font-size: 12px;
+    }
+
+    .visual-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(213,173,100,.17);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      font-size: 25px;
+    }
+
+    .visual-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 12px 0 4px;
+    }
+
+    .visual-subtitle {
+      font-size: 11px;
+      color: #c5d4dc;
+      margin-bottom: 22px;
+    }
+
+    .visual-line {
+      height: 9px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.14);
+      margin: 11px 0;
+    }
+
+    .visual-line.short { width: 65%; }
+    .visual-line.medium { width: 82%; }
+
+    .visual-footer {
+      display: flex;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .visual-dot {
+      height: 36px;
+      flex: 1;
+      border-radius: 9px;
+      background: rgba(22,139,137,.55);
+    }
+
+    .visual-dot:nth-child(2) { background: rgba(213,173,100,.55); }
+    .visual-dot:nth-child(3) { background: rgba(255,255,255,.18); }
+
+    .stats {
+      margin-top: -1px;
+      background: var(--cream);
+      padding: 25px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    section { padding: 76px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .spaces { background: white; }
+
+    .space-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+
+    .space-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 27px 23px;
+      transition: .25s;
+      background: white;
+    }
+
+    .space-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #c9e2df;
+    }
+
+    .space-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #eaf5f3;
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .space-card:nth-child(2) .space-icon { background: #fbf3e5; }
+    .space-card:nth-child(3) .space-icon { background: #edf1f8; }
+
+    .space-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .space-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 2;
+      min-height: 52px;
+      margin-bottom: 15px;
+    }
+
+    .text-link {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .library { background: var(--cream); }
+
+    .library-tools {
+      display: flex;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto 25px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 0;
+      background: white;
+      border: 1px solid #e2e7e8;
+      border-radius: 11px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box span { color: var(--teal); }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: var(--navy);
+      background: transparent;
+      font-size: 12px;
+    }
+
+    .filter-select {
+      background: white;
+      border: 1px solid #e2e7e8;
+      border-radius: 11px;
+      padding: 10px 13px;
+      color: var(--navy);
+      outline: none;
+      font-size: 12px;
+      min-width: 145px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .resource-card {
+      background: white;
+      border: 1px solid #e9eceb;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .resource-type {
+      display: inline-block;
+      color: var(--teal-dark);
+      background: #eaf5f3;
+      border-radius: 6px;
+      font-size: 10px;
+      padding: 3px 9px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    .resource-card h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .resource-card p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+
+    .resource-meta {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 30px;
+      grid-column: 1 / -1;
+    }
+
+    .features { background: white; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 23px;
+      background: #fbfcfc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .feature-card .feature-icon {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .about {
+      background: var(--navy);
+      color: white;
+      padding: 58px 0;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: 27px;
+      margin-bottom: 13px;
+    }
+
+    .about p {
+      color: #c6d4dc;
+      font-size: 13px;
+      line-height: 2.2;
+    }
+
+    .about-note {
+      border-inline-start: 3px solid var(--gold);
+      padding: 15px 20px;
+      background: rgba(255,255,255,.06);
+      border-radius: 8px;
+      color: #e3e9e9;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #0b1d2b;
+      color: #c4d0d6;
+      padding: 27px 0;
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand { color: white; font-weight: 800; }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 14px; }
+      .hero-grid { gap: 25px; }
+      .hero { padding: 60px 0; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, 520px); }
+      .nav { min-height: 68px; flex-wrap: wrap; padding: 10px 0; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 11px; padding-bottom: 7px; }
+      .nav-cta { font-size: 11px; padding: 8px 12px; }
+      .brand-mark { width: 40px; height: 40px; }
+      .brand-name { font-size: 16px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0; }
+      .hero-visual { min-height: 240px; }
+      .visual-card { width: min(90%, 340px); }
+      .hero-description { font-size: 13px; }
+      section { padding: 55px 0; }
+      .space-grid, .resource-grid, .feature-grid { grid-template-columns: 1fr; }
+      .space-card p { min-height: auto; }
+      .library-tools { flex-direction: column; }
+      .filter-select { width: 100%; }
+      .about-inner { grid-template-columns: 1fr; gap: 22px; }
+      .stats-grid { gap: 8px; }
+      .stat strong { font-size: 14px; }
+      .stat span { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container navbar">
-    <a href="#home" class="brand">
-      <div class="brand-icon">ر</div>
-      <div class="brand-name">رفيق الابتدائي<small>منصتك التعليمية المتكاملة</small></div>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">الرئيسية</a></li>
-      <li><a href="#spaces">الفضاءات التعليمية</a></li>
-      <li><a href="#library">المكتبة</a></li>
-      <li><a href="#tools">الأدوات الذكية</a></li>
-      <li><a href="#about">عن المنصة</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="btn btn-outline" onclick="openAuth('login')">تسجيل الدخول</button>
-      <button class="btn btn-gold" onclick="openAuth('signup')">إنشاء حساب ←</button>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-note" data-i18n="topNote">فضاء تعليمي يجمع الأسرة والأستاذ والتلميذ</span>
+      <select class="language-select" id="languageSelect" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
     </div>
   </div>
-</header>
 
-<main>
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <div>
-      <div class="eyebrow">✦ بيئة تعليمية تجمع الجميع</div>
-      <h1>تعلّم، اكتشف،<br>واصنع <span>مستقبلك</span></h1>
-      <p class="hero-description">رفيق الابتدائي فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.</p>
-      <div class="hero-buttons">
-        <button class="btn btn-gold" onclick="openAuth('signup')">ابدأ رحلتك الآن ←</button>
-        <a href="#library" class="btn btn-outline">تصفح المكتبة</a>
-      </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <div class="brand-mark">ر</div>
+        <div>
+          <div class="brand-name">رفيق الابتدائي</div>
+          <div class="brand-sub">RAFIQ PRIMARY</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="#spaces" data-i18n="navSpaces">فضاءاتنا</a></li>
+        <li><a href="#library" data-i18n="navLibrary">المكتبة</a></li>
+        <li><a href="#features" data-i18n="navFeatures">خدماتنا</a></li>
+        <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
+      </ul>
+
+      <a class="nav-cta" href="#spaces" data-i18n="navStart">اكتشف المنصة</a>
     </div>
-    <div class="hero-visual">
-      <div class="floating one">📚 مكتبة تعليمية متجددة</div>
-      <div class="visual-card">
-        <div class="visual-top"><div class="visual-logo">ر</div><span class="visual-label">رفيق الابتدائي</span></div>
-        <h3>رحلتك التعليمية تبدأ هنا</h3>
-        <p>كل ما تحتاجه للتعلم والتميز في مكان واحد.</p>
-        <div class="visual-progress"><span></span></div>
-        <div class="visual-mini">
-          <div>👩‍🏫<small>الأستاذ</small></div>
-          <div>👨‍👩‍👧<small>الولي</small></div>
-          <div>🎓<small>التلميذ</small></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroEyebrow">رفيقك في رحلة التعلّم</div>
+          <h1 data-i18n="heroTitle">معاً نحو تعلّم أفضل، <span>ومستقبل أجمل</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            منصة تعليمية تجمع الأستاذ والولي والتلميذ في فضاء واحد، وتوفر موارد وأدوات تساعد على تنظيم التعلم ومتابعة التقدم.
+          </p>
+          <div class="hero-actions">
+            <a href="#library" class="btn-primary" data-i18n="heroButton1">استكشف المكتبة ←</a>
+            <a href="#spaces" class="btn-outline" data-i18n="heroButton2">تعرّف على فضاءاتنا</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card">
+            <div class="visual-top">
+              <span data-i18n="visualLabel">فضاؤك التعليمي</span>
+              <span>✦</span>
+            </div>
+            <div class="visual-icon">📚</div>
+            <div class="visual-title" data-i18n="visualTitle">نتعلّم، نتطور، ننجح</div>
+            <div class="visual-subtitle" data-i18n="visualSubtitle">كل ما تحتاجه رحلتك التعليمية في مكان واحد</div>
+            <div class="visual-line"></div>
+            <div class="visual-line medium"></div>
+            <div class="visual-line short"></div>
+            <div class="visual-footer">
+              <div class="visual-dot"></div>
+              <div class="visual-dot"></div>
+              <div class="visual-dot"></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="floating two">✨ تعلم بطريقة أفضل</div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<div class="container stats">
-  <div class="stats-grid">
-    <div class="stat"><strong>3</strong><span>فضاءات تعليمية</span></div>
-    <div class="stat"><strong>5</strong><span>مستويات دراسية</span></div>
-    <div class="stat"><strong>9+</strong><span>مواد تعليمية</span></div>
-    <div class="stat"><strong>∞</strong><span>فرص للتعلم</span></div>
-  </div>
-</div>
-
-<section id="spaces">
-  <div class="container">
-    <div class="section-heading">
-      <span class="overline">فضاءاتنا التعليمية</span>
-      <h2>مساحة تناسب احتياجاتك</h2>
-      <p>اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.</p>
-    </div>
-    <div class="spaces-grid">
-      <article class="space-card teacher">
-        <div class="space-icon">👩‍🏫</div>
-        <h3>فضاء الأستاذ</h3>
-        <p>موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.</p>
-        <a href="#" class="space-link" onclick="openAuth('login');return false">الدخول إلى فضاء الأستاذ ←</a>
-      </article>
-      <article class="space-card parent">
-        <div class="space-icon">👨‍👩‍👧</div>
-        <h3>فضاء الولي</h3>
-        <p>تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.</p>
-        <a href="#" class="space-link" onclick="openAuth('login');return false">الدخول إلى فضاء الولي ←</a>
-      </article>
-      <article class="space-card student">
-        <div class="space-icon">🎓</div>
-        <h3>فضاء التلميذ</h3>
-        <p>دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.</p>
-        <a href="#" class="space-link" onclick="openAuth('login');return false">الدخول إلى فضاء التلميذ ←</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="library-section" id="library">
-  <div class="container">
-    <div class="section-heading">
-      <span class="overline">المكتبة التعليمية</span>
-      <h2>المعرفة بين يديك</h2>
-      <p>اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.</p>
-    </div>
-    <div class="library-toolbar">
-      <div class="search-box"><span>⌕</span><input type="search" id="resourceSearch" placeholder="ابحث عن درس، تمرين، اختبار..."></div>
-      <div class="grade-filters">
-        <button class="filter-btn active" data-grade="all">الكل</button>
-        <button class="filter-btn" data-grade="prep">التحضيري</button>
-        <button class="filter-btn" data-grade="1">الأولى</button>
-        <button class="filter-btn" data-grade="2">الثانية</button>
-        <button class="filter-btn" data-grade="3">الثالثة</button>
-        <button class="filter-btn" data-grade="4">الرابعة</button>
-        <button class="filter-btn" data-grade="5">الخامسة</button>
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat">
+          <strong data-i18n="stat1Title">فضاء واحد</strong>
+          <span data-i18n="stat1Text">للتعليم والتواصل</span>
+        </div>
+        <div class="stat">
+          <strong data-i18n="stat2Title">موارد متنوعة</strong>
+          <span data-i18n="stat2Text">لدعم التعلم والمراجعة</span>
+        </div>
+        <div class="stat">
+          <strong data-i18n="stat3Title">ثلاث لغات</strong>
+          <span data-i18n="stat3Text">العربية والفرنسية والإنجليزية</span>
+        </div>
       </div>
     </div>
-    <div class="resources-grid" id="resourcesGrid">
-      <article class="resource-card" data-grade="1" data-title="تمارين اللغة العربية السنة الأولى ابتدائي">
-        <div class="resource-cover cover-blue"><span class="resource-tag">السنة الأولى</span>📖</div>
-        <div class="resource-info"><h3>تمارين اللغة العربية</h3><p>أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.</p><div class="resource-meta"><span>📚 اللغة العربية</span><strong>تمارين</strong></div></div>
-      </article>
-      <article class="resource-card" data-grade="2" data-title="دروس الرياضيات السنة الثانية ابتدائي">
-        <div class="resource-cover cover-green"><span class="resource-tag">السنة الثانية</span>🔢</div>
-        <div class="resource-info"><h3>دروس الرياضيات</h3><p>مفاهيم أساسية وتطبيقات مبسطة في الحساب.</p><div class="resource-meta"><span>📐 الرياضيات</span><strong>دروس</strong></div></div>
-      </article>
-      <article class="resource-card" data-grade="3" data-title="اختبارات اللغة الفرنسية السنة الثالثة ابتدائي">
-        <div class="resource-cover cover-gold"><span class="resource-tag">السنة الثالثة</span>🇫🇷</div>
-        <div class="resource-info"><h3>اختبارات اللغة الفرنسية</h3><p>نماذج متنوعة للتدريب والاستعداد للتقييم.</p><div class="resource-meta"><span>🌍 الفرنسية</span><strong>اختبارات</strong></div></div>
-      </article>
-      <article class="resource-card" data-grade="4" data-title="ملخصات التربية الإسلامية السنة الرابعة">
-        <div class="resource-cover cover-purple"><span class="resource-tag">السنة الرابعة</span>☪️</div>
-        <div class="resource-info"><h3>ملخصات التربية الإسلامية</h3><p>مراجعة منظمة لأهم المفاهيم والدروس.</p><div class="resource-meta"><span>📘 التربية الإسلامية</span><strong>ملخصات</strong></div></div>
-      </article>
-      <article class="resource-card" data-grade="5" data-title="اختبارات الرياضيات السنة الخامسة ابتدائي">
-        <div class="resource-cover cover-pink"><span class="resource-tag">السنة الخامسة</span>✏️</div>
-        <div class="resource-info"><h3>اختبارات الرياضيات</h3><p>تدريبات متنوعة للتحضير للتقييمات والامتحانات.</p><div class="resource-meta"><span>📐 الرياضيات</span><strong>اختبارات</strong></div></div>
-      </article>
-      <article class="resource-card" data-grade="prep" data-title="أنشطة تعليمية تحضيري">
-        <div class="resource-cover cover-teal"><span class="resource-tag">التحضيري</span>🧩</div>
-        <div class="resource-info"><h3>أنشطة تعليمية للتحضيري</h3><p>أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.</p><div class="resource-meta"><span>🎨 أنشطة</span><strong>تحضيري</strong></div></div>
-      </article>
-      <div class="empty-state" id="emptyState">لا توجد موارد مطابقة لعملية البحث.</div>
-    </div>
-  </div>
-</section>
 
-<section id="tools">
-  <div class="container">
-    <div class="section-heading">
-      <span class="overline">أدوات ذكية</span>
-      <h2>أنجز مهامك بسهولة</h2>
-      <p>مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.</p>
-    </div>
-    <div class="tools-grid">
-      <article class="tool-card"><div class="tool-icon">📝</div><h3>منشئ الاختبارات</h3><p>إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.</p></article>
-      <article class="tool-card"><div class="tool-icon">📊</div><h3>شبكات التقييم</h3><p>تنظيم تقييم المكتسبات ومتابعة النتائج.</p></article>
-      <article class="tool-card"><div class="tool-icon">📅</div><h3>منظم الدروس</h3><p>تخطيط الدروس والأنشطة ومتابعة الإنجاز.</p></article>
-      <article class="tool-card"><div class="tool-icon">🎮</div><h3>الألعاب التعليمية</h3><p>أنشطة تفاعلية تجعل التعلم أكثر متعة.</p></article>
-    </div>
-  </div>
-</section>
+    <section class="spaces" id="spaces">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="spacesKicker">فضاءات المنصة</div>
+          <h2 data-i18n="spacesTitle">لكل فرد فضاؤه الخاص</h2>
+          <p data-i18n="spacesDescription">تجربة منظمة تراعي احتياجات كل مستخدم وتساعده على أداء دوره في العملية التعليمية.</p>
+        </div>
 
-<section class="about-section" id="about">
-  <div class="container">
-    <div class="about-box">
-      <div><h2>رفيقك في كل خطوة تعليمية</h2><p>نسعى إلى بناء بيئة تعليمية جزائرية تجمع الموارد والأدوات والخدمات في مكان واحد، وتساعد الأستاذ والولي والتلميذ على تحقيق تجربة تعليمية أفضل.</p></div>
-      <div class="about-symbol">✦</div>
-    </div>
-  </div>
-</section>
-</main>
+        <div class="space-grid">
+          <article class="space-card">
+            <div class="space-icon">👩‍🏫</div>
+            <h3 data-i18n="teacherTitle">فضاء الأستاذ</h3>
+            <p data-i18n="teacherText">إعداد الموارد التعليمية وتنظيمها ومشاركة الأنشطة والاختبارات مع المتعلمين.</p>
+            <a href="#library" class="text-link" data-i18n="explore">اكتشف المزيد ←</a>
+          </article>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <div class="brand"><div class="brand-icon">ر</div><div class="brand-name">رفيق الابتدائي<small>منصتك التعليمية المتكاملة</small></div></div>
-        <p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p>
+          <article class="space-card">
+            <div class="space-icon">👨‍👩‍👧</div>
+            <h3 data-i18n="parentTitle">فضاء الولي</h3>
+            <p data-i18n="parentText">متابعة المسار الدراسي والاطلاع على الأنشطة والموارد التي تساعد الأبناء في المنزل.</p>
+            <a href="#library" class="text-link" data-i18n="explore">اكتشف المزيد ←</a>
+          </article>
+
+          <article class="space-card">
+            <div class="space-icon">🎒</div>
+            <h3 data-i18n="studentTitle">فضاء التلميذ</h3>
+            <p data-i18n="studentText">الوصول إلى الدروس والتمارين والأنشطة بطريقة واضحة ومناسبة للتعلم.</p>
+            <a href="#library" class="text-link" data-i18n="explore">اكتشف المزيد ←</a>
+          </article>
+        </div>
       </div>
-      <div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div>
-      <div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="libraryKicker">المكتبة التعليمية</div>
+          <h2 data-i18n="libraryTitle">موارد تساعدك على التقدم</h2>
+          <p data-i18n="libraryDescription">ابحث عن نوع المورد الذي تحتاجه. العناصر المعروضة هنا أمثلة توضيحية للتصميم وليست موارد منشورة.</p>
+        </div>
+
+        <div class="library-tools">
+          <div class="search-box">
+            <span>⌕</span>
+            <input id="resourceSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن درس أو تمرين...">
+          </div>
+
+          <select class="filter-select" id="resourceFilter">
+            <option value="all" data-i18n="filterAll">كل التصنيفات</option>
+            <option value="lesson" data-i18n="filterLessons">دروس</option>
+            <option value="exercise" data-i18n="filterExercises">تمارين</option>
+            <option value="test" data-i18n="filterTests">اختبارات</option>
+          </select>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid">
+          <article class="resource-card" data-type="lesson" data-search="اللغة العربية القراءة">
+            <span class="resource-type" data-i18n="typeLesson">درس</span>
+            <h3 data-i18n="resource1Title">اللغة العربية</h3>
+            <p data-i18n="resource1Text">نموذج توضيحي لبطاقة مورد تعليمي في مادة اللغة العربية.</p>
+            <div class="resource-meta">
+              <span data-i18n="sampleLabel">مثال تجريبي</span>
+              <span data-i18n="primaryLevel">الطور الابتدائي</span>
+            </div>
+          </article>
+
+          <article class="resource-card" data-type="exercise" data-search="الرياضيات الحساب">
+            <span class="resource-type" data-i18n="typeExercise">تمرين</span>
+            <h3 data-i18n="resource2Title">الرياضيات</h3>
+            <p data-i18n="resource2Text">نموذج توضيحي لبطاقة تمارين للمراجعة والتدريب.</p>
+            <div class="resource-meta">
+              <span data-i18n="sampleLabel">مثال تجريبي</span>
+              <span data-i18n="primaryLevel">الطور الابتدائي</span>
+            </div>
+          </article>
+
+          <article class="resource-card" data-type="test" data-search="اللغة الفرنسية تقييم">
+            <span class="resource-type" data-i18n="typeTest">اختبار</span>
+            <h3 data-i18n="resource3Title">اللغة الفرنسية</h3>
+            <p data-i18n="resource3Text">نموذج توضيحي لبطاقة اختبار لتقييم المكتسبات.</p>
+            <div class="resource-meta">
+              <span data-i18n="sampleLabel">مثال تجريبي</span>
+              <span data-i18n="primaryLevel">الطور الابتدائي</span>
+            </div>
+          </article>
+
+          <div class="empty-state" id="emptyState" data-i18n="emptyState">لا توجد نتائج مطابقة لبحثك.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="featuresKicker">ماذا نقدم؟</div>
+          <h2 data-i18n="featuresTitle">أدوات تدعم رحلة التعليم</h2>
+          <p data-i18n="featuresDescription">نعمل على توفير بيئة تعليمية منظمة تجمع الموارد والمتابعة والتقييم في تجربة واحدة.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3 data-i18n="feature1Title">مكتبة تعليمية</h3>
+            <p data-i18n="feature1Text">تنظيم الموارد حسب المستوى والمادة ونوع المحتوى.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3 data-i18n="feature2Title">الاختبارات والتقييم</h3>
+            <p data-i18n="feature2Text">أدوات للمراجعة وقياس مدى استيعاب الدروس.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3 data-i18n="feature3Title">متابعة التعلم</h3>
+            <p data-i18n="feature3Text">مساعدة الأسرة والأستاذ على متابعة التقدم الدراسي.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3 data-i18n="feature4Title">واجهة متعددة اللغات</h3>
+            <p data-i18n="feature4Text">إمكانية استخدام واجهة المنصة بالعربية أو الفرنسية أو الإنجليزية.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🗂️</div>
+            <h3 data-i18n="feature5Title">تنظيم الموارد</h3>
+            <p data-i18n="feature5Text">الوصول إلى المحتوى التعليمي بطريقة مرتبة وسهلة.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3 data-i18n="feature6Title">تجربة بسيطة</h3>
+            <p data-i18n="feature6Text">تصميم واضح يساعد المستخدم على الوصول إلى ما يحتاجه.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <div>
+          <div class="eyebrow" data-i18n="aboutKicker">عن رفيق الابتدائي</div>
+          <h2 data-i18n="aboutTitle">التعليم رحلة ننجح فيها معاً</h2>
+          <p data-i18n="aboutText">رفيق الابتدائي مشروع منصة تعليمية يهدف إلى تسهيل الوصول إلى الموارد وتنظيم العلاقة بين الأستاذ والولي والتلميذ، ضمن بيئة رقمية تساعد على التعلم والمتابعة.</p>
+        </div>
+        <div class="about-note" data-i18n="aboutNote">هدفنا بناء فضاء تعليمي عملي ومنظم، قابل للتطوير، ويستجيب لاحتياجات المؤسسات التعليمية ومستخدميها.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><span class="footer-brand">رفيق الابتدائي</span> · Rafiq Primary</div>
+      <div data-i18n="footerText">جميع الحقوق محفوظة © رفيق الابتدائي</div>
     </div>
-    <div class="copyright">© 2026 رفيق الابتدائي — جميع الحقوق محفوظة</div>
-  </div>
-</footer>
+  </footer>
 
-<!-- نافذة الحساب -->
-<div class="auth-overlay" id="authOverlay">
-  <div class="auth-box">
-    <button class="auth-close" id="authClose" type="button">×</button>
-    <div class="auth-heading">
-      <div class="auth-logo">ر</div>
-      <h2>مرحباً بك في رفيق الابتدائي</h2>
-      <p>حسابك هو بوابتك إلى فضائك التعليمي</p>
-    </div>
+  <script>
+    const translations = {
+      ar: {
+        topNote:"فضاء تعليمي يجمع الأسرة والأستاذ والتلميذ",
+        navHome:"الرئيسية", navSpaces:"فضاءاتنا", navLibrary:"المكتبة",
+        navFeatures:"خدماتنا", navAbout:"من نحن", navStart:"اكتشف المنصة",
+        heroEyebrow:"رفيقك في رحلة التعلّم",
+        heroTitle:'معاً نحو تعلّم أفضل، <span>ومستقبل أجمل</span>',
+        heroDescription:"منصة تعليمية تجمع الأستاذ والولي والتلميذ في فضاء واحد، وتوفر موارد وأدوات تساعد على تنظيم التعلم ومتابعة التقدم.",
+        heroButton1:"استكشف المكتبة ←", heroButton2:"تعرّف على فضاءاتنا",
+        visualLabel:"فضاؤك التعليمي", visualTitle:"نتعلّم، نتطور، ننجح",
+        visualSubtitle:"كل ما تحتاجه رحلتك التعليمية في مكان واحد",
+        stat1Title:"فضاء واحد", stat1Text:"للتعليم والتواصل",
+        stat2Title:"موارد متنوعة", stat2Text:"لدعم التعلم والمراجعة",
+        stat3Title:"ثلاث لغات", stat3Text:"العربية والفرنسية والإنجليزية",
+        spacesKicker:"فضاءات المنصة", spacesTitle:"لكل فرد فضاؤه الخاص",
+        spacesDescription:"تجربة منظمة تراعي احتياجات كل مستخدم وتساعده على أداء دوره في العملية التعليمية.",
+        teacherTitle:"فضاء الأستاذ", teacherText:"إعداد الموارد التعليمية وتنظيمها ومشاركة الأنشطة والاختبارات مع المتعلمين.",
+        parentTitle:"فضاء الولي", parentText:"متابعة المسار الدراسي والاطلاع على الأنشطة والموارد التي تساعد الأبناء في المنزل.",
+        studentTitle:"فضاء التلميذ", studentText:"الوصول إلى الدروس والتمارين والأنشطة بطريقة واضحة ومناسبة للتعلم.",
+        explore:"اكتشف المزيد ←", libraryKicker:"المكتبة التعليمية",
+        libraryTitle:"موارد تساعدك على التقدم",
+        libraryDescription:"ابحث عن نوع المورد الذي تحتاجه. العناصر المعروضة هنا أمثلة توضيحية للتصميم وليست موارد منشورة.",
+        searchPlaceholder:"ابحث عن درس أو تمرين...", filterAll:"كل التصنيفات",
+        filterLessons:"دروس", filterExercises:"تمارين", filterTests:"اختبارات",
+        typeLesson:"درس", typeExercise:"تمرين", typeTest:"اختبار",
+        sampleLabel:"مثال تجريبي", primaryLevel:"الطور الابتدائي",
+        resource1Title:"اللغة العربية", resource1Text:"نموذج توضيحي لبطاقة مورد تعليمي في مادة اللغة العربية.",
+        resource2Title:"الرياضيات", resource2Text:"نموذج توضيحي لبطاقة تمارين للمراجعة والتدريب.",
+        resource3Title:"اللغة الفرنسية", resource3Text:"نموذج توضيحي لبطاقة اختبار لتقييم المكتسبات.",
+        emptyState:"لا توجد نتائج مطابقة لبحثك.",
+        featuresKicker:"ماذا نقدم؟", featuresTitle:"أدوات تدعم رحلة التعليم",
+        featuresDescription:"نعمل على توفير بيئة تعليمية منظمة تجمع الموارد والمتابعة والتقييم في تجربة واحدة.",
+        feature1Title:"مكتبة تعليمية", feature1Text:"تنظيم الموارد حسب المستوى والمادة ونوع المحتوى.",
+        feature2Title:"الاختبارات والتقييم", feature2Text:"أدوات للمراجعة وقياس مدى استيعاب الدروس.",
+        feature3Title:"متابعة التعلم", feature3Text:"مساعدة الأسرة والأستاذ على متابعة التقدم الدراسي.",
+        feature4Title:"واجهة متعددة اللغات", feature4Text:"إمكانية استخدام واجهة المنصة بالعربية أو الفرنسية أو الإنجليزية.",
+        feature5Title:"تنظيم الموارد", feature5Text:"الوصول إلى المحتوى التعليمي بطريقة مرتبة وسهلة.",
+        feature6Title:"تجربة بسيطة", feature6Text:"تصميم واضح يساعد المستخدم على الوصول إلى ما يحتاجه.",
+        aboutKicker:"عن رفيق الابتدائي", aboutTitle:"التعليم رحلة ننجح فيها معاً",
+        aboutText:"رفيق الابتدائي مشروع منصة تعليمية يهدف إلى تسهيل الوصول إلى الموارد وتنظيم العلاقة بين الأستاذ والولي والتلميذ، ضمن بيئة رقمية تساعد على التعلم والمتابعة.",
+        aboutNote:"هدفنا بناء فضاء تعليمي عملي ومنظم، قابل للتطوير، ويستجيب لاحتياجات المؤسسات التعليمية ومستخدميها.",
+        footerText:"جميع الحقوق محفوظة © رفيق الابتدائي"
+      },
 
-    <div class="auth-tabs">
-      <button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button>
-      <button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button>
-    </div>
+      fr: {
+        topNote:"Un espace éducatif pour les enseignants, les parents et les élèves",
+        navHome:"Accueil", navSpaces:"Nos espaces", navLibrary:"Bibliothèque",
+        navFeatures:"Services", navAbout:"À propos", navStart:"Découvrir la plateforme",
+        heroEyebrow:"Votre compagnon dans l’apprentissage",
+        heroTitle:'Ensemble pour mieux apprendre, <span>et construire un bel avenir</span>',
+        heroDescription:"Une plateforme éducative qui réunit enseignants, parents et élèves dans un même espace, avec des ressources et des outils pour organiser et suivre les apprentissages.",
+        heroButton1:"Explorer la bibliothèque →", heroButton2:"Découvrir nos espaces",
+        visualLabel:"Votre espace éducatif", visualTitle:"Apprendre, évoluer, réussir",
+        visualSubtitle:"Tout pour votre parcours éducatif au même endroit",
+        stat1Title:"Un seul espace", stat1Text:"Pour apprendre et communiquer",
+        stat2Title:"Ressources variées", stat2Text:"Pour apprendre et réviser",
+        stat3Title:"Trois langues", stat3Text:"Arabe, français et anglais",
+        spacesKicker:"Les espaces de la plateforme", spacesTitle:"Un espace pour chacun",
+        spacesDescription:"Une expérience organisée qui répond aux besoins de chaque utilisateur.",
+        teacherTitle:"Espace enseignant", teacherText:"Créer et organiser des ressources, puis partager des activités et des évaluations avec les élèves.",
+        parentTitle:"Espace parent", parentText:"Suivre le parcours scolaire et accéder aux activités et ressources utiles à la maison.",
+        studentTitle:"Espace élève", studentText:"Accéder aux leçons, exercices et activités dans un environnement simple.",
+        explore:"En savoir plus →", libraryKicker:"Bibliothèque éducative",
+        libraryTitle:"Des ressources pour progresser",
+        libraryDescription:"Recherchez le type de ressource souhaité. Les éléments affichés sont des exemples de présentation, pas des ressources publiées.",
+        searchPlaceholder:"Rechercher une leçon ou un exercice...", filterAll:"Toutes les catégories",
+        filterLessons:"Leçons", filterExercises:"Exercices", filterTests:"Évaluations",
+        typeLesson:"Leçon", typeExercise:"Exercice", typeTest:"Évaluation",
+        sampleLabel:"Exemple", primaryLevel:"Primaire",
+        resource1Title:"Langue arabe", resource1Text:"Exemple de présentation d'une ressource en langue arabe.",
+        resource2Title:"Mathématiques", resource2Text:"Exemple de fiche d'exercices pour réviser et s'entraîner.",
+        resource3Title:"Langue française", resource3Text:"Exemple de fiche d'évaluation des acquis.",
+        emptyState:"Aucun résultat ne correspond à votre recherche.",
+        featuresKicker:"Nos services", featuresTitle:"Des outils pour accompagner l’apprentissage",
+        featuresDescription:"Un environnement organisé qui réunit ressources, suivi et évaluation.",
+        feature1Title:"Bibliothèque éducative", feature1Text:"Des ressources classées par niveau, matière et type de contenu.",
+        feature2Title:"Tests et évaluations", feature2Text:"Des outils pour réviser et évaluer la compréhension.",
+        feature3Title:"Suivi des apprentissages", feature3Text:"Aider les familles et les enseignants à suivre les progrès.",
+        feature4Title:"Interface multilingue", feature4Text:"Utilisez la plateforme en arabe, en français ou en anglais.",
+        feature5Title:"Ressources organisées", feature5Text:"Accédez facilement aux contenus éducatifs.",
+        feature6Title:"Expérience simple", feature6Text:"Une interface claire et facile à utiliser.",
+        aboutKicker:"À propos de Rafiq Primary", aboutTitle:"L’éducation est un parcours à réussir ensemble",
+        aboutText:"Rafiq Primary est un projet de plateforme éducative qui facilite l’accès aux ressources et favorise la collaboration entre enseignants, parents et élèves.",
+        aboutNote:"Notre objectif est de construire un espace éducatif pratique, organisé et évolutif, adapté aux besoins des établissements et de leurs utilisateurs.",
+        footerText:"Tous droits réservés © Rafiq Primary"
+      },
 
-    <form id="authForm">
-      <div class="auth-field" id="nameField" hidden>
-        <label for="authName">الاسم الكامل</label>
-        <input id="authName" type="text" placeholder="أدخل اسمك الكامل">
-      </div>
-      <div class="auth-field" id="roleField" hidden>
-        <label for="authRole">نوع الحساب</label>
-        <select id="authRole">
-          <option value="teacher">أستاذ</option>
-          <option value="parent">ولي</option>
-          <option value="student">تلميذ</option>
-        </select>
-      </div>
-      <div class="auth-field">
-        <label for="authEmail">البريد الإلكتروني</label>
-        <input id="authEmail" type="email" placeholder="example@email.com" required>
-      </div>
-      <div class="auth-field">
-        <label for="authPassword">كلمة المرور</label>
-        <input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required>
-      </div>
-      <button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button>
-    </form>
+      en: {
+        topNote:"An educational space for teachers, parents and students",
+        navHome:"Home", navSpaces:"Our spaces", navLibrary:"Library",
+        navFeatures:"Services", navAbout:"About", navStart:"Explore the platform",
+        heroEyebrow:"Your learning companion",
+        heroTitle:'Together for better learning, <span>and a brighter future</span>',
+        heroDescription:"An educational platform bringing teachers, parents and students together, with resources and tools to organize learning and track progress.",
+        heroButton1:"Explore the library →", heroButton2:"Discover our spaces",
+        visualLabel:"Your learning space", visualTitle:"Learn, grow, succeed",
+        visualSubtitle:"Everything you need for learning in one place",
+        stat1Title:"One space", stat1Text:"For learning and communication",
+        stat2Title:"Varied resources", stat2Text:"To support learning and revision",
+        stat3Title:"Three languages", stat3Text:"Arabic, French and English",
+        spacesKicker:"Platform spaces", spacesTitle:"A space for everyone",
+        spacesDescription:"An organized experience designed around the needs of every user.",
+        teacherTitle:"Teacher space", teacherText:"Create and organize learning resources and share activities and assessments with students.",
+        parentTitle:"Parent space", parentText:"Follow the learning journey and access activities and resources that support children at home.",
+        studentTitle:"Student space", studentText:"Access lessons, exercises and activities in a clear learning environment.",
+        explore:"Discover more →", libraryKicker:"Educational library",
+        libraryTitle:"Resources to help you progress",
+        libraryDescription:"Search for the resource you need. The items shown are design examples, not published resources.",
+        searchPlaceholder:"Search for a lesson or exercise...", filterAll:"All categories",
+        filterLessons:"Lessons", filterExercises:"Exercises", filterTests:"Assessments",
+        typeLesson:"Lesson", typeExercise:"Exercise", typeTest:"Assessment",
+        sampleLabel:"Sample", primaryLevel:"Primary level",
+        resource1Title:"Arabic language", resource1Text:"A sample card for an Arabic language learning resource.",
+        resource2Title:"Mathematics", resource2Text:"A sample exercise card for practice and revision.",
+        resource3Title:"French language", resource3Text:"A sample assessment card for learning outcomes.",
+        emptyState:"No results match your search.",
+        featuresKicker:"What we offer", featuresTitle:"Tools that support learning",
+        featuresDescription:"An organized learning environment bringing resources, progress tracking and assessment together.",
+        feature1Title:"Educational library", feature1Text:"Resources organized by grade, subject and content type.",
+        feature2Title:"Tests and assessment", feature2Text:"Tools for revision and checking understanding.",
+        feature3Title:"Learning progress", feature3Text:"Helping families and teachers follow student progress.",
+        feature4Title:"Multilingual interface", feature4Text:"Use the platform in Arabic, French or English.",
+        feature5Title:"Organized resources", feature5Text:"Find educational content in a clear and simple way.",
+        feature6Title:"Simple experience", feature6Text:"A clear interface that helps users find what they need.",
+        aboutKicker:"About Rafiq Primary", aboutTitle:"Education is a journey we succeed in together",
+        aboutText:"Rafiq Primary is an educational platform project designed to make resources easier to access and strengthen collaboration between teachers, parents and students.",
+        aboutNote:"Our goal is to build a practical, organized and adaptable educational space for institutions and their users.",
+        footerText:"All rights reserved © Rafiq Primary"
+      }
+    };
 
-    <div class="auth-divider">أو</div>
-    <button class="google-btn" id="googleLogin" type="button">🌐 المتابعة باستخدام Google</button>
-    <div class="auth-message" id="authMessage" role="status"></div>
-    <p class="auth-note">بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.</p>
-  </div>
-</div>
+    const languageSelect = document.getElementById("languageSelect");
 
-<script>
-// القائمة الجانبية للهاتف
-const menuToggle=document.getElementById('menuToggle');
-const navLinks=document.getElementById('navLinks');
+    function setLanguage(language) {
+      const selected = translations[language] ? language : "ar";
+      const dictionary = translations[selected];
 
-menuToggle.addEventListener('click',()=>{
-  navLinks.classList.toggle('show');
-  menuToggle.textContent=navLinks.classList.contains('show')?'✕':'☰';
-});
+      document.documentElement.lang = selected;
+      document.documentElement.dir = selected === "ar" ? "rtl" : "ltr";
+      document.body.style.textAlign = selected === "ar" ? "right" : "left";
 
-navLinks.querySelectorAll('a').forEach(link=>{
-  link.addEventListener('click',()=>{
-    navLinks.classList.remove('show');
-    menuToggle.textContent='☰';
-  });
-});
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (dictionary[key] !== undefined) {
+          element.innerHTML = dictionary[key];
+        }
+      });
 
-// البحث والفلترة
-const searchInput=document.getElementById('resourceSearch');
-const resourceCards=[...document.querySelectorAll('.resource-card')];
-const filterButtons=[...document.querySelectorAll('.filter-btn')];
-const emptyState=document.getElementById('emptyState');
-let selectedGrade='all';
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        if (dictionary[key] !== undefined) {
+          element.placeholder = dictionary[key];
+        }
+      });
 
-function filterResources(){
-  const query=searchInput.value.trim().toLowerCase();
-  let count=0;
-  resourceCards.forEach(card=>{
-    const grade=card.dataset.grade;
-    const text=(card.dataset.title+' '+card.textContent).toLowerCase();
-    const visible=(selectedGrade==='all'||grade===selectedGrade)&&text.includes(query);
-    card.style.display=visible?'':'none';
-    if(visible)count++;
-  });
-  emptyState.style.display=count===0?'block':'none';
-}
+      languageSelect.value = selected;
+      document.title = selected === "ar"
+        ? "رفيق الابتدائي | Rafiq Primary"
+        : "Rafiq Primary | Educational Platform";
 
-searchInput.addEventListener('input',filterResources);
-filterButtons.forEach(button=>{
-  button.addEventListener('click',()=>{
-    filterButtons.forEach(item=>item.classList.remove('active'));
-    button.classList.add('active');
-    selectedGrade=button.dataset.grade;
-    filterResources();
-  });
-});
+      applyResourceFilter();
+    }
 
-// نافذة تسجيل الدخول وإنشاء الحساب
-const authOverlay=document.getElementById('authOverlay');
-const authForm=document.getElementById('authForm');
-const authTabs=document.querySelectorAll('.auth-tab');
-const nameField=document.getElementById('nameField');
-const roleField=document.getElementById('roleField');
-const authSubmit=document.getElementById('authSubmit');
-const authMessage=document.getElementById('authMessage');
+    languageSelect.addEventListener("change", event => {
+      setLanguage(event.target.value);
+    });
 
-let authMode='login';
+    const searchInput = document.getElementById("resourceSearch");
+    const filterSelect = document.getElementById("resourceFilter");
+    const resourceCards = [...document.querySelectorAll(".resource-card")];
+    const emptyState = document.getElementById("emptyState");
 
-function openAuth(mode='login'){
-  authOverlay.classList.add('show');
-  setAuthMode(mode);
-}
+    function applyResourceFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      const type = filterSelect.value;
+      let visibleCount = 0;
 
-function closeAuth(){
-  authOverlay.classList.remove('show');
-}
+      resourceCards.forEach(card => {
+        const searchableText = (
+          card.dataset.search + " " + card.innerText
+        ).toLowerCase();
 
-function setAuthMode(mode){
-  authMode=mode;
-  authTabs.forEach(tab=>tab.classList.toggle('active',tab.dataset.mode===mode));
-  nameField.hidden=mode!=='signup';
-  roleField.hidden=mode!=='signup';
-  document.getElementById('authName').required=mode==='signup';
-  authSubmit.textContent=mode==='signup'?'إنشاء حساب جديد':'تسجيل الدخول';
-  authMessage.style.display='none';
-}
+        const matchesSearch = searchableText.includes(query);
+        const matchesType = type === "all" || card.dataset.type === type;
+        const visible = matchesSearch && matchesType;
 
-authTabs.forEach(tab=>tab.addEventListener('click',()=>setAuthMode(tab.dataset.mode)));
-document.getElementById('authClose').addEventListener('click',closeAuth);
+        card.style.display = visible ? "" : "none";
+        if (visible) visibleCount++;
+      });
 
-authOverlay.addEventListener('click',event=>{
-  if(event.target===authOverlay)closeAuth();
-});
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
 
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape')closeAuth();
-});
+    searchInput.addEventListener("input", applyResourceFilter);
+    filterSelect.addEventListener("change", applyResourceFilter);
 
-authForm.addEventListener('submit',event=>{
-  event.preventDefault();
-  authMessage.textContent='واجهة التسجيل جاهزة، لكن الحسابات لم تُربط بعد بقاعدة بيانات Supabase.';
-  authMessage.style.display='block';
-});
-
-document.getElementById('googleLogin').addEventListener('click',()=>{
-  authMessage.textContent='تسجيل Google غير مفعّل بعد. سيتم ربطه بخدمة Supabase في الخطوة التالية.';
-  authMessage.style.display='block';
-});
-</script>
-
+    setLanguage("ar");
+  </script>
 </body>
 </html>
-```
