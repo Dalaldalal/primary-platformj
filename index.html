@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الابتدائي التعليمية | أوراق عمل، اختبارات وتقييم المكتسبات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --primary: #d97757;
+      --primary-soft: #fdf0eb;
+      --secondary: #4a7c59;
+      --secondary-soft: #eef5f0;
+      --accent: #c59b27;
+      --accent-soft: #fbf6e8;
+      --text: #2d2a26;
+      --muted: #6e685f;
+      --border: #e8e0d5;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fff8f0 0%, #f5ece0 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 16px;
+    }
+
+    .search-box {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      font-size: 0.95rem;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: var(--primary); }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    .filter-section {
+      margin-bottom: 16px;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .results-info {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .badge-worksheet { background: var(--secondary-soft); color: var(--secondary); }
+    .badge-exam { background: var(--primary-soft); color: var(--primary); }
+    .badge-assessment { background: var(--accent-soft); color: var(--accent); }
+    .badge-grade { background: #f1ede6; color: #5c564e; }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .btn-download {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-preview {
+      background: #f5f0e8;
+      color: var(--text);
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📚 رفيق الابتدائي التعليمي</h1>
+    <p>مكتبة منظمة لأوراق العمل القابلة للطباعة، الاختبارات الفصلية، ونماذج تقييم المكتسبات لجميع أطوار التعليم الابتدائي.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن درس، مادة، أو عنوان (مثال: الكسور، تقييم المكتسبات)..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filter-section">
+      <span class="filter-label">اختر الطور أو السنة الدراسية:</span>
+      <div class="pills" id="gradePills">
+        <button class="pill active" data-grade="all">الكل</button>
+        <button class="pill" data-grade="prep">التحضيري</button>
+        <button class="pill" data-grade="g1">السنة الأولى</button>
+        <button class="pill" data-grade="g2">السنة الثانية</button>
+        <button class="pill" data-grade="g3">السنة الثالثة</button>
+        <button class="pill" data-grade="g4">السنة الرابعة</button>
+        <button class="pill" data-grade="g5">السنة الخامسة</button>
+      </div>
+    </div>
+
+    <div class="select-row">
+      <select id="subjectFilter">
+        <option value="all">جميع المواد</option>
+        <option value="arabic">اللغة العربية</option>
+        <option value="math">الرياضيات</option>
+        <option value="french">اللغة الفرنسية</option>
+        <option value="english">اللغة الإنجليزية</option>
+        <option value="islamic">التربية الإسلامية</option>
+        <option value="science">التربية العلمية</option>
+        <option value="history">التاريخ والجغرافيا</option>
+      </select>
+
+      <select id="typeFilter">
+        <option value="all">جميع أنواع الملفات</option>
+        <option value="worksheet">أوراق عمل وتمارين</option>
+        <option value="exam">اختبارات فصلية</option>
+        <option value="assessment">تقييم المكتسبات</option>
+      </select>
+    </div>
+
+    <div class="results-info">
+      <span id="countLabel">عرض 6 موارد تعليمية</span>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      لا توجد ملفات مطابقة لخيارات البحث الحالية. جرّب تغيير السنة أو المادة.
+    </div>
+  </main>
+
+  <script>
+    const resources = [
+      {
+        title: "نموذج تقييم المكتسبات في اللغة العربية — فهم المكتوب",
+        desc: "موضوع شامل مع شبكة التقويم ومعايير التملك (أ، ب، ج، د) وسلّم الحلول النموذجي.",
+        grade: "g5",
+        gradeLabel: "السنة الخامسة",
+        subject: "arabic",
+        type: "assessment",
+        typeLabel: "تقييم المكتسبات",
+        fileUrl: "#download-g5-arabic-assessment"
+      },
+      {
+        title: "نموذج تقييم المكتسبات في الرياضيات — حل المشكلات",
+        desc: "وضعيات إدماجية متدرجة تقيس الكفاءات الحسابية والهندسية مع شبكة التصحيح.",
+        grade: "g5",
+        gradeLabel: "السنة الخامسة",
+        subject: "math",
+        type: "assessment",
+        typeLabel: "تقييم المكتسبات",
+        fileUrl: "#download-g5-math-assessment"
+      },
+      {
+        title: "ورقة عمل: تخطيط وكتابة الحروف الهجائية والتلوين",
+        desc: "بطاقات تدريبية مبسطة لتقوية مسك القلم والتعرف على الحروف بصرياً.",
+        grade: "prep",
+        gradeLabel: "التحضيري",
+        subject: "arabic",
+        type: "worksheet",
+        typeLabel: "ورقة عمل",
+        fileUrl: "#download-prep-letters"
+      },
+      {
+        title: "اختبار الفصل الأول في الرياضيات مع الحل",
+        desc: "تمارين حول الأعداد إلى 999، الجمع بالاحتفاظ، ووضعية إدماجية قابلة للطباعة.",
+        grade: "g3",
+        gradeLabel: "السنة الثالثة",
+        subject: "math",
+        type: "exam",
+        typeLabel: "اختبار فصلي",
+        fileUrl: "#download-g3-math-exam"
+      },
+      {
+        title: "سلسلة تمارين الكسور العشرية والأعداد العشرية",
+        desc: "10 تمارين تطبيقية متدرجة الصعوبة مرفقة بالحل المفصل للمراجعة المنزلية.",
+        grade: "g4",
+        gradeLabel: "السنة الرابعة",
+        subject: "math",
+        type: "worksheet",
+        typeLabel: "ورقة عمل",
+        fileUrl: "#download-g4-fractions"
+      },
+      {
+        title: "اختبار الفصل الثاني في اللغة الإنجليزية",
+        desc: "أنشطة تفاعلية مصورة حول الألوان، الأرقام، وأفراد العائلة بصيغة PDF.",
+        grade: "g3",
+        gradeLabel: "السنة الثالثة",
+        subject: "english",
+        type: "exam",
+        typeLabel: "اختبار فصلي",
+        fileUrl: "#download-g3-english"
+      }
+    ];
+
+    let selectedGrade = "all";
+    const grid = document.getElementById("cardsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const countLabel = document.getElementById("countLabel");
+    const searchInput = document.getElementById("searchInput");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const typeFilter = document.getElementById("typeFilter");
+
+    function getBadgeClass(type) {
+      if (type === "worksheet") return "badge-worksheet";
+      if (type === "exam") return "badge-exam";
+      return "badge-assessment";
+    }
+
+    function renderCards() {
+      const search = searchInput.value.trim().toLowerCase();
+      const subject = subjectFilter.value;
+      const type = typeFilter.value;
+
+      const filtered = resources.filter(item => {
+        const matchGrade = selectedGrade === "all" || item.grade === selectedGrade;
+        const matchSubject = subject === "all" || item.subject === subject;
+        const matchType = type === "all" || item.type === type;
+        const matchSearch = item.title.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
+        return matchGrade && matchSubject && matchType && matchSearch;
+      });
+
+      grid.innerHTML = "";
+      countLabel.textContent = `عرض ${filtered.length} مورد تعليمي`;
+
+      if (filtered.length === 0) {
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="badges">
+              <span class="badge badge-grade">${item.gradeLabel}</span>
+              <span class="badge ${getBadgeClass(item.type)}">${item.typeLabel}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div class="card-footer">
+            <a href="${item.fileUrl}" class="btn btn-download" download>تحميل PDF</a>
+            <a href="${item.fileUrl}" class="btn btn-preview" target="_blank">معاينة</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("gradePills").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("pill")) return;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedGrade = e.target.dataset.grade;
+      renderCards();
+    });
+
+    searchInput.addEventListener("input", renderCards);
+    subjectFilter.addEventListener("change", renderCards);
+    typeFilter.addEventListener("change", renderCards);
+
+    renderCards();
+  </script>
+</body>
+</html>
