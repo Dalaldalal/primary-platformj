@@ -1,829 +1,1167 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رفيق الابتدائي التعليمي | أوراق عمل، اختبارات وتقييم المكتسبات</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10283b">
+  <title>رفيق الابتدائي | منصتك التعليمية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #faf7f2;
-      --card: #ffffff;
-      --primary: #d97757;
-      --primary-dark: #c26243;
-      --primary-soft: #fdf0eb;
-      --secondary: #4a7c59;
-      --secondary-soft: #eef5f0;
-      --accent: #b88b1e;
-      --accent-soft: #fbf6e8;
-      --text: #2d2a26;
-      --muted: #6e685f;
-      --border: #e8e0d5;
-      --radius: 14px;
+      --navy: #10283b;
+      --navy-light: #193b50;
+      --teal: #168b89;
+      --teal-light: #e5f4f1;
+      --gold: #d5ad64;
+      --cream: #f5f4ef;
+      --white: #ffffff;
+      --text: #243746;
+      --muted: #71808b;
+      --border: #e7e9e8;
+      --shadow: 0 12px 35px rgba(16,40,59,.08);
+      --radius: 20px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
       color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.8;
     }
 
-    header {
-      background: linear-gradient(135deg, #fff8f0 0%, #f4eadc 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 26px 16px 22px;
-      text-align: center;
-    }
-
-    .brand-tag {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-
-    header h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 16px;
-    }
-
-    .search-box {
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 12px 18px;
-      border: 1.5px solid var(--border);
-      border-radius: 30px;
-      font-size: 0.95rem;
-      background: #fff;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12);
-    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
 
     .container {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 14px 40px;
-      flex: 1;
+      width: min(1160px, 92%);
+      margin: auto;
     }
 
-    /* إحصائيات سريعة */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+    /* Header */
+    header {
+      background: rgba(16,40,59,.98);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
     }
 
-    .stat-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: block;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .filter-section { margin-bottom: 14px; }
-
-    .filter-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .pills {
+    .navbar {
+      min-height: 82px;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .pills::-webkit-scrollbar { display: none; }
-
-    .pill {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .select-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.88rem;
-      color: var(--text);
-      font-weight: 600;
-      outline: none;
-    }
-
-    .results-info {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 25px;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-    }
-
-    .badges {
+    .brand {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      background: var(--gold);
+      font-size: 25px;
+      font-weight: 900;
     }
 
-    .badge-worksheet { background: var(--secondary-soft); color: var(--secondary); }
-    .badge-exam { background: var(--primary-soft); color: var(--primary); }
-    .badge-assessment { background: var(--accent-soft); color: var(--accent); }
-    .badge-grade { background: #f1ede6; color: #5c564e; }
-    .badge-subject { background: #eef2f7; color: #3d5a80; }
-
-    .card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
+    .brand-name {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.3;
     }
 
-    .card p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 14px;
+    .brand-name small {
+      display: block;
+      font-size: 10px;
+      color: #b8cbd3;
+      font-weight: 500;
+      letter-spacing: .5px;
     }
 
-    .card-footer {
+    .nav-links {
       display: flex;
-      gap: 8px;
-      margin-top: auto;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+      font-size: 13px;
+      color: #d5e0e5;
+    }
+
+    .nav-links a {
+      transition: .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
     }
 
     .btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 20px;
       font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .btn-download { background: var(--primary); color: #fff; }
-    .btn-preview { background: #f5f0e8; color: var(--text); }
-    .btn-solution { background: var(--secondary); color: #fff; }
-    .btn:hover { opacity: 0.92; }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      background: #fff;
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      display: none;
-    }
-
-    /* تذييل احترافي */
-    footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 18px 14px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* نافذة المعاينة */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 42, 38, 0.58);
-      display: none;
+      font-size: 13px;
+      transition: .25s;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 1000;
+      gap: 8px;
     }
 
-    .modal-backdrop.show { display: flex; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
 
-    .modal-box {
-      background: var(--card);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 640px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
+    .btn-gold:hover {
+      background: #e6c783;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 27px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 25%, rgba(22,139,137,.22), transparent 28%),
+        radial-gradient(circle at 85% 90%, rgba(213,173,100,.12), transparent 25%),
+        var(--navy);
+      color: white;
+      padding: 85px 0 95px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+      position: relative;
     }
 
-    .modal-header {
-      padding: 14px 18px;
-      background: #fff8f0;
-      border-bottom: 1px solid var(--border);
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      left: -130px;
+      top: -150px;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.018),
+                  0 0 0 90px rgba(255,255,255,.018);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 55px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(22,139,137,.17);
+      color: #8ce0d5;
+      border: 1px solid rgba(140,224,213,.2);
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 53px);
+      line-height: 1.45;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-description {
+      color: #c2d0d8;
+      font-size: 15px;
+      max-width: 570px;
+      margin-bottom: 30px;
+      line-height: 2.1;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-buttons .btn { padding: 14px 23px; }
+
+    .hero-visual {
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .visual-card {
+      width: 290px;
+      min-height: 270px;
+      background: linear-gradient(145deg, #1c4659, #153448);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 28px;
+      padding: 25px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.24);
+      transform: rotate(-3deg);
+    }
+
+    .visual-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      margin-bottom: 25px;
     }
 
-    .modal-header h2 { font-size: 1rem; font-weight: 800; color: var(--text); }
-
-    .close-btn {
-      background: #f1ede6;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
+    .visual-logo {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      background: var(--gold);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
     }
 
-    .modal-body {
-      padding: 18px;
-      overflow-y: auto;
-      font-size: 0.9rem;
+    .visual-label {
+      color: #9db6c1;
+      font-size: 11px;
     }
 
-    .preview-block {
-      background: #faf7f2;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
+    .visual-card h3 {
+      font-size: 22px;
+      margin-bottom: 7px;
     }
 
-    .preview-block h4 {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 8px;
+    .visual-card p {
+      font-size: 12px;
+      color: #b8cbd3;
+      margin-bottom: 20px;
     }
 
-    .preview-block ul, .solution-box ul { padding-right: 18px; }
-    .preview-block li, .solution-box li { margin-bottom: 6px; }
-
-    .solution-box {
-      background: var(--secondary-soft);
-      border: 1px solid #cfe3d5;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: none;
+    .visual-progress {
+      background: rgba(255,255,255,.1);
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
     }
 
-    .solution-box.visible { display: block; }
-
-    .solution-box h4 {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--secondary);
-      margin-bottom: 8px;
+    .visual-progress span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 10px;
     }
 
-    .modal-actions {
+    .visual-mini {
       display: flex;
-      gap: 8px;
+      gap: 9px;
+    }
+
+    .visual-mini div {
+      flex: 1;
+      padding: 12px 5px;
+      background: rgba(255,255,255,.07);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 19px;
+    }
+
+    .visual-mini small {
+      display: block;
+      font-size: 9px;
+      color: #b8cbd3;
+    }
+
+    .floating {
+      position: absolute;
+      background: white;
+      color: var(--navy);
+      border-radius: 15px;
+      padding: 12px 17px;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .floating.one { top: 18px; right: 0; }
+    .floating.two { bottom: 12px; left: 0; }
+
+    /* Stats */
+    .stats {
+      margin-top: -35px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 24px 15px;
+    }
+
+    .stat {
+      text-align: center;
+      border-left: 1px solid var(--border);
+    }
+
+    .stat:last-child { border: 0; }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* General sections */
+    section { padding: 85px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading .overline {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 900;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* Spaces */
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .space-card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .space-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+      border-color: transparent;
+    }
+
+    .space-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      margin-bottom: 20px;
+    }
+
+    .teacher .space-icon { background: #e7f1f5; }
+    .parent .space-icon { background: #f8eee1; }
+    .student .space-icon { background: #e5f4f1; }
+
+    .space-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .space-card p {
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 55px;
+      margin-bottom: 18px;
+    }
+
+    .space-link {
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Library */
+    .library-section { background: #edf1f1; }
+
+    .library-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
       flex-wrap: wrap;
-      padding: 12px 18px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0 15px;
+      flex: 1;
+      max-width: 430px;
+    }
+
+    .search-box span { font-size: 18px; }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      padding: 13px 0;
+      color: var(--text);
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .grade-filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid #dce3e3;
+      background: white;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .resource-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .resource-cover {
+      height: 135px;
+      display: grid;
+      place-items: center;
+      font-size: 43px;
+      position: relative;
+    }
+
+    .cover-blue { background: #e5eef5; }
+    .cover-green { background: #e4f1eb; }
+    .cover-gold { background: #f5eee0; }
+    .cover-purple { background: #eeeaf5; }
+    .cover-pink { background: #f7e9ed; }
+    .cover-teal { background: #e2f1f0; }
+
+    .resource-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .resource-info { padding: 17px; }
+
+    .resource-info h3 {
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .resource-info p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    .resource-meta {
       border-top: 1px solid var(--border);
-      background: #fff;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .resource-meta strong { color: var(--teal); }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 35px;
+      grid-column: 1/-1;
+    }
+
+    /* Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .tool-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px 17px;
+      transition: .25s;
+    }
+
+    .tool-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-5px);
+    }
+
+    .tool-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .tool-card h3 {
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .tool-card p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-section { padding-top: 20px; }
+
+    .about-box {
+      background: var(--navy);
+      border-radius: 25px;
+      padding: 45px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-box h2 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .about-box p {
+      color: #bdcbd3;
+      font-size: 13px;
+      max-width: 650px;
+    }
+
+    .about-symbol {
+      font-size: 85px;
+      color: var(--gold);
+      opacity: .9;
+    }
+
+    /* Footer */
+    footer {
+      background: #0b1d2b;
+      color: white;
+      padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 35px;
+    }
+
+    .footer-about p {
+      color: #aebdc6;
+      font-size: 12px;
+      max-width: 350px;
+      margin-top: 14px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #b7c4cc;
+      font-size: 12px;
+      margin: 7px 0;
+    }
+
+    .footer-col a:hover { color: white; }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 18px;
+      text-align: center;
+      color: #83949f;
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 11px; }
+      .hero-content { gap: 20px; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      .navbar { min-height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        background: var(--navy);
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-top: 1px solid rgba(255,255,255,.1);
+      }
+
+      .nav-links.show { display: flex; }
+      .nav-links a {
+        display: block;
+        padding: 10px 0;
+        font-size: 13px;
+      }
+
+      .nav-actions .btn-outline { display: none; }
+      .nav-actions .btn { padding: 9px 13px; font-size: 11px; }
+      .brand-name { font-size: 17px; }
+      .brand-icon { width: 42px; height: 42px; }
+
+      .hero { padding: 60px 0 75px; }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 34px; }
+      .hero-description { font-size: 13px; }
+      .hero-visual { min-height: 300px; }
+      .visual-card { width: 260px; }
+      .floating.one { right: 5px; }
+      .floating.two { left: 5px; }
+
+      section { padding: 65px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 0; }
+      .stat:nth-child(2) { border-left: 0; }
+      .stat strong { font-size: 21px; }
+
+      .spaces-grid,
+      .resources-grid { grid-template-columns: 1fr; }
+
+      .space-card p { min-height: auto; }
+      .library-toolbar { align-items: stretch; }
+      .search-box { max-width: none; }
+      .grade-filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; }
+      .filter-btn { flex-shrink: 0; }
+
+      .about-box {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .about-symbol { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .footer-about { grid-column: 1/-1; }
+    }
+
+    @media (max-width: 380px) {
+      .hero h1 { font-size: 29px; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-about { grid-column: auto; }
     }
   </style>
 </head>
+
 <body>
 
-  <header>
-    <span class="brand-tag" id="platformBadge">بوابة التعليم الابتدائي الشاملة</span>
-    <h1 id="platformTitle">📚 رفيق الابتدائي التعليمي</h1>
-    <p id="platformDesc">مكتبة منظمة لأوراق العمل القابلة للطباعة، الاختبارات الفصلية، ونماذج تقييم المكتسبات لجميع أطوار التعليم الابتدائي.</p>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ابحث عن درس، مادة، أو عنوان (مثال: الكسور، تقييم المكتسبات)..." />
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- إحصائيات تلقائية -->
-    <div class="stats-bar">
-      <div class="stat-card">
-        <span class="stat-num" id="statWorksheets">0</span>
-        <span class="stat-label">أوراق عمل</span>
+<header>
+  <div class="container navbar">
+    <a href="#home" class="brand">
+      <div class="brand-icon">ر</div>
+      <div class="brand-name">
+        رفيق الابتدائي
+        <small>منصتك التعليمية المتكاملة</small>
       </div>
-      <div class="stat-card">
-        <span class="stat-num" id="statExams">0</span>
-        <span class="stat-label">اختبارات فصلية</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-num" id="statAssessments">0</span>
-        <span class="stat-label">تقييم المكتسبات</span>
-      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#spaces">الفضاءات التعليمية</a></li>
+      <li><a href="#library">المكتبة</a></li>
+      <li><a href="#tools">الأدوات الذكية</a></li>
+      <li><a href="#about">عن المنصة</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="#login" class="btn btn-outline">تسجيل الدخول</a>
+      <a href="#spaces" class="btn btn-gold">ابدأ الآن ←</a>
     </div>
+  </div>
+</header>
 
-    <div class="filter-section">
-      <span class="filter-label">اختر الطور أو السنة الدراسية:</span>
-      <div class="pills" id="gradePills">
-        <button class="pill active" data-grade="all">الكل</button>
-        <button class="pill" data-grade="prep">التحضيري</button>
-        <button class="pill" data-grade="g1">السنة الأولى</button>
-        <button class="pill" data-grade="g2">السنة الثانية</button>
-        <button class="pill" data-grade="g3">السنة الثالثة</button>
-        <button class="pill" data-grade="g4">السنة الرابعة</button>
-        <button class="pill" data-grade="g5">السنة الخامسة</button>
-      </div>
-    </div>
+<main>
 
-    <div class="select-row">
-      <select id="subjectFilter">
-        <option value="all">جميع المواد</option>
-        <option value="arabic">اللغة العربية</option>
-        <option value="math">الرياضيات</option>
-        <option value="french">اللغة الفرنسية</option>
-        <option value="english">اللغة الإنجليزية</option>
-        <option value="islamic">التربية الإسلامية</option>
-        <option value="science">التربية العلمية</option>
-        <option value="history">التاريخ والجغرافيا</option>
-      </select>
-
-      <select id="typeFilter">
-        <option value="all">جميع أنواع الملفات</option>
-        <option value="worksheet">أوراق عمل وتمارين</option>
-        <option value="exam">اختبارات فصلية</option>
-        <option value="assessment">تقييم المكتسبات</option>
-      </select>
-    </div>
-
-    <div class="results-info">
-      <span id="countLabel">جاري تحميل الموارد...</span>
-    </div>
-
-    <div class="grid" id="cardsGrid"></div>
-
-    <div class="empty-state" id="emptyState">
-      لا توجد ملفات مطابقة لخيارات البحث الحالية. جرّب تغيير السنة أو المادة.
-    </div>
-  </main>
-
-  <footer id="platformFooter">
-    جميع الحقوق محفوظة © رفيق الابتدائي التعليمي — موارد قابلة للطباعة لجميع الأطوار
-  </footer>
-
-  <!-- نافذة المعاينة -->
-  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modalTitle">عنوان المورد</h2>
-        <button class="close-btn" id="closeModalBtn" title="إغلاق">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="badges" id="modalBadges"></div>
-        <div class="preview-block">
-          <h4>📝 مقتطف الأسئلة والأنشطة:</h4>
-          <ul id="modalQuestions"></ul>
-        </div>
-        <div class="solution-box" id="solutionBox">
-          <h4>✅ الحل النموذجي / شبكة التقويم:</h4>
-          <ul id="modalSolution"></ul>
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div>
+        <div class="eyebrow">✦ بيئة تعليمية تجمع الجميع</div>
+        <h1>
+          تعلّم، اكتشف،<br>
+          واصنع <span>مستقبلك</span>
+        </h1>
+        <p class="hero-description">
+          رفيق الابتدائي فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ،
+          ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.
+        </p>
+        <div class="hero-buttons">
+          <a href="#spaces" class="btn btn-gold">اكتشف فضاءاتنا ←</a>
+          <a href="#library" class="btn btn-outline">تصفح المكتبة</a>
         </div>
       </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-solution" id="toggleSolutionBtn">عرض الحل النموذجي</button>
-        <a href="#" class="btn btn-download" id="modalDownloadBtn" target="_blank" rel="noopener">فتح / تحميل PDF</a>
+
+      <div class="hero-visual">
+        <div class="floating one">📚 مكتبة تعليمية متجددة</div>
+        <div class="visual-card">
+          <div class="visual-top">
+            <div class="visual-logo">ر</div>
+            <span class="visual-label">رفيق الابتدائي</span>
+          </div>
+          <h3>رحلتك التعليمية تبدأ هنا</h3>
+          <p>كل ما تحتاجه للتعلم والتميز في مكان واحد.</p>
+          <div class="visual-progress"><span></span></div>
+          <div class="visual-mini">
+            <div>👩‍🏫<small>الأستاذ</small></div>
+            <div>👨‍👩‍👧<small>الولي</small></div>
+            <div>🎓<small>التلميذ</small></div>
+          </div>
+        </div>
+        <div class="floating two">✨ تعلم بطريقة أفضل</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container stats">
+    <div class="stats-grid">
+      <div class="stat">
+        <strong>3</strong>
+        <span>فضاءات تعليمية</span>
+      </div>
+      <div class="stat">
+        <strong>5</strong>
+        <span>مستويات دراسية</span>
+      </div>
+      <div class="stat">
+        <strong>9+</strong>
+        <span>مواد تعليمية</span>
+      </div>
+      <div class="stat">
+        <strong>∞</strong>
+        <span>فرص للتعلم</span>
       </div>
     </div>
   </div>
 
-  <script>
-    // =====================================================================
-    // إعدادات المنصة (تُضبط مرة واحدة عند التسليم للزبون)
-    // =====================================================================
-    const PLATFORM_CONFIG = {
-      title: "📚 رفيق الابتدائي التعليمي",
-      badge: "بوابة التعليم الابتدائي الشاملة",
-      desc: "مكتبة منظمة لأوراق العمل القابلة للطباعة، الاختبارات الفصلية، ونماذج تقييم المكتسبات لجميع أطوار التعليم الابتدائي.",
-      footer: "جميع الحقوق محفوظة © رفيق الابتدائي التعليمي",
-      // ضعي هنا رابط Google Sheet CSV المنشور حتى يحدّث الزبون المحتوى من جدول عادي بدون كود!
-      // اتركيه فارغاً "" لاستخدام البيانات المدمجة أدناه.
-      googleSheetCsvUrl: ""
-    };
+  <section id="spaces">
+    <div class="container">
+      <div class="section-heading">
+        <span class="overline">فضاءاتنا التعليمية</span>
+        <h2>مساحة تناسب احتياجاتك</h2>
+        <p>اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.</p>
+      </div>
 
-    // خريطة ترجمة الرموز للعرض
-    const GRADE_LABELS = {
-      prep: "التحضيري",
-      g1: "السنة الأولى",
-      g2: "السنة الثانية",
-      g3: "السنة الثالثة",
-      g4: "السنة الرابعة",
-      g5: "السنة الخامسة"
-    };
+      <div class="spaces-grid">
+        <article class="space-card teacher">
+          <div class="space-icon">👩‍🏫</div>
+          <h3>فضاء الأستاذ</h3>
+          <p>موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.</p>
+          <a href="#teacher" class="space-link">اكتشف فضاء الأستاذ ←</a>
+        </article>
 
-    const SUBJECT_LABELS = {
-      arabic: "اللغة العربية",
-      math: "الرياضيات",
-      french: "اللغة الفرنسية",
-      english: "اللغة الإنجليزية",
-      islamic: "التربية الإسلامية",
-      science: "التربية العلمية",
-      history: "التاريخ والجغرافيا"
-    };
+        <article class="space-card parent">
+          <div class="space-icon">👨‍👩‍👧</div>
+          <h3>فضاء الولي</h3>
+          <p>تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.</p>
+          <a href="#parent" class="space-link">اكتشف فضاء الولي ←</a>
+        </article>
 
-    const TYPE_LABELS = {
-      worksheet: "ورقة عمل",
-      exam: "اختبار فصلي",
-      assessment: "تقييم المكتسبات"
-    };
+        <article class="space-card student">
+          <div class="space-icon">🎓</div>
+          <h3>فضاء التلميذ</h3>
+          <p>دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.</p>
+          <a href="#student" class="space-link">اكتشف فضاء التلميذ ←</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    // بيانات ابتدائية جاهزة (تعمل فوراً وتظهر كأمثلة عند عدم ربط Google Sheet)
-    const DEFAULT_RESOURCES = [
-      {
-        title: "نموذج تقييم المكتسبات في اللغة العربية — فهم المكتوب",
-        desc: "موضوع شامل مع شبكة التقويم ومعايير التملك (أ، ب، ج، د) وسلّم الحلول النموذجي.",
-        grade: "g5",
-        subject: "arabic",
-        type: "assessment",
-        fileUrl: "https://drive.google.com/",
-        questions: [
-          "أقرأ النص قراءة متأنية ثم أستخرج الفكرة العامة المناسبة له.",
-          "أشرح الكلمات المسطرة حسب سياقها في النص وأوظفها في جمل مفيدة.",
-          "أعرب الكلمات المطلوبة وأبيّن سبب رسم الهمزة في الكلمات المحددة."
-        ],
-        solution: [
-          "التملك (أ): استخراج الفكرة العامة بدقة وتوظيف المفردات توظيفاً سليماً.",
-          "التملك (ب): إجابة صحيحة مع خطأ طفيف في الضبط أو التعليل.",
-          "التملك (ج / د): محاولة جزئية تستدعي دعماً في القواعد أو الفهم."
-        ]
-      },
-      {
-        title: "نموذج تقييم المكتسبات في الرياضيات — حل المشكلات",
-        desc: "وضعيات إدماجية متدرجة تقيس الكفاءات الحسابية والهندسية مع شبكة التصحيح.",
-        grade: "g5",
-        subject: "math",
-        type: "assessment",
-        fileUrl: "https://drive.google.com/",
-        questions: [
-          "أنجز العمليات الحسابية عمودياً على الأعداد الكبيرة والكسور العشرية.",
-          "أحل الوضعية الإدماجية المتعلقة بحساب المساحة والكلفة الإجمالية.",
-          "أرسم الشكل الهندسي بدقة وفق المعطيات المحددة."
-        ],
-        solution: [
-          "التملك (أ): تنظيم الحل، صحة العمليات، وكتابة الوحدات بدقة.",
-          "التملك (ب): اختيار العملية المناسبة مع خطأ حسابي بسيط.",
-          "التملك (ج / د): صعوبة في ترجمة معطيات الوضعية إلى عمليات."
-        ]
-      },
-      {
-        title: "نموذج تقييم المكتسبات في التربية الإسلامية — العبادات والمعاملات",
-        desc: "وضعية تقييمية مع شبكة التقويم ومستويات التملك (أ، ب، ج، د) وسلّم التصحيح.",
-        grade: "g5",
-        subject: "islamic",
-        type: "assessment",
-        fileUrl: "https://drive.google.com/",
-        questions: [
-          "أستظهر الآيات المطلوبة كتابياً مع ضبط الشكل التام.",
-          "أبيّن حكم التصرف المعروض وأذكر أثره في سلوك المسلم.",
-          "أربط بين القيمة الدينية والوضعية الحياتية اليومية."
-        ],
-        solution: [
-          "التملك (أ): استظهار صحيح ودقيق مع ضبط الشكل وتوظيف سليم للحكم الشرعي.",
-          "التملك (ب): إجابة صحيحة مع نقص طفيف في التبرير أو الشكل.",
-          "التملك (ج / د): محاولة جزئية أو حاجة إلى دعم ومراجعة للمفاهيم الأساسية."
-        ]
-      },
-      {
-        title: "ورقة عمل: تخطيط وكتابة الحروف الهجائية والتلوين",
-        desc: "بطاقات تدريبية مبسطة لتقوية مسك القلم والتعرف على الحروف بصرياً.",
-        grade: "prep",
-        subject: "arabic",
-        type: "worksheet",
-        fileUrl: "https://drive.google.com/",
-        questions: [
-          "أتتبع النقاط لكتابة الحرف من الأعلى إلى الأسفل.",
-          "ألون الرسم المرتبط بالحرف بألوان هادئة داخل الإطار.",
-          "أضع دائرة حول الحرف نفسه داخل الكلمات المصورة."
-        ],
-        solution: [
-          "الهدف التربوي: تدريب الطفل على اتجاه الكتابة الصحيح وتحسين التناسق البصري الحركي."
-        ]
-      },
-      {
-        title: "اختبار الفصل الأول في الرياضيات مع الحل",
-        desc: "تمارين حول الأعداد إلى 999، الجمع بالاحتفاظ، ووضعية إدماجية قابلة للطباعة.",
-        grade: "g3",
-        subject: "math",
-        type: "exam",
-        fileUrl: "https://drive.google.com/",
-        questions: [
-          "أفكك الأعداد إلى مئات وعشرات ووحدات وأكتبها بالحروف.",
-          "أرتب الأعداد تصاعدياً من الأصغر إلى الأكبر.",
-          "أحل المسألة الحسابية بمرحلتين (جمع ثم طرح)."
-        ],
-        solution: [
-          "التفكيك: كل رقم يُنسب إلى مرتبته (مئات، عشرات، وحدات) بدقة.",
-          "الترتيب التصاعدي: مقارنة المئات أولاً ثم العشرات ثم الوحدات."
-        ]
-      },
-      {
-        title: "سلسلة تمارين الكسور العشرية والأعداد العشرية",
-        desc: "10 تمارين تطبيقية متدرجة الصعوبة مرفقة بالحل المفصل للمراجعة المنزلية.",
-        grade: "g4",
-        subject: "math",
-        type: "worksheet",
-        fileUrl: "https://drive.google.com/",
-        questions: [
-          "أحوّل الكسور العشرية (على 10 وعلى 100) إلى كتابة عشرية.",
-          "أقارن بين عددين عشريين باستعمال الرموز (<، >، =).",
-          "أحدد الجزء الصحيح والجزء العشري لكل عدد."
-        ],
-        solution: [
-          "القسمة على 10 تحرك الفاصلة مرتبة واحدة نحو اليسار، وعلى 100 مرتبتين.",
-          "المقارنة: موازنة الجزء الصحيح أولاً ثم الجزء من عشرة ثم الجزء من مئة."
-        ]
-      }
-    ];
+  <section class="library-section" id="library">
+    <div class="container">
+      <div class="section-heading">
+        <span class="overline">المكتبة التعليمية</span>
+        <h2>المعرفة بين يديك</h2>
+        <p>اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.</p>
+      </div>
 
-    let allResources = [...DEFAULT_RESOURCES];
-    let selectedGrade = "all";
+      <div class="library-toolbar">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="resourceSearch" placeholder="ابحث عن درس، تمرين، اختبار...">
+        </div>
 
-    // تطبيق إعدادات الهوية
-    document.title = PLATFORM_CONFIG.title;
-    document.getElementById("platformTitle").textContent = PLATFORM_CONFIG.title;
-    document.getElementById("platformBadge").textContent = PLATFORM_CONFIG.badge;
-    document.getElementById("platformDesc").textContent = PLATFORM_CONFIG.desc;
-    document.getElementById("platformFooter").textContent = PLATFORM_CONFIG.footer;
+        <div class="grade-filters">
+          <button class="filter-btn active" data-grade="all">الكل</button>
+          <button class="filter-btn" data-grade="prep">التحضيري</button>
+          <button class="filter-btn" data-grade="1">الأولى</button>
+          <button class="filter-btn" data-grade="2">الثانية</button>
+          <button class="filter-btn" data-grade="3">الثالثة</button>
+          <button class="filter-btn" data-grade="4">الرابعة</button>
+          <button class="filter-btn" data-grade="5">الخامسة</button>
+        </div>
+      </div>
 
-    const grid = document.getElementById("cardsGrid");
-    const emptyState = document.getElementById("emptyState");
-    const countLabel = document.getElementById("countLabel");
-    const searchInput = document.getElementById("searchInput");
-    const subjectFilter = document.getElementById("subjectFilter");
-    const typeFilter = document.getElementById("typeFilter");
+      <div class="resources-grid" id="resourcesGrid">
 
-    const modal = document.getElementById("previewModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBadges = document.getElementById("modalBadges");
-    const modalQuestions = document.getElementById("modalQuestions");
-    const modalSolution = document.getElementById("modalSolution");
-    const solutionBox = document.getElementById("solutionBox");
-    const toggleSolutionBtn = document.getElementById("toggleSolutionBtn");
-    const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+        <article class="resource-card" data-grade="1" data-title="تمارين اللغة العربية السنة الأولى ابتدائي">
+          <div class="resource-cover cover-blue">
+            <span class="resource-tag">السنة الأولى</span>
+            📖
+          </div>
+          <div class="resource-info">
+            <h3>تمارين اللغة العربية</h3>
+            <p>أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.</p>
+            <div class="resource-meta"><span>📚 اللغة العربية</span><strong>تمارين</strong></div>
+          </div>
+        </article>
 
-    function updateStats() {
-      document.getElementById("statWorksheets").textContent = allResources.filter(r => r.type === "worksheet").length;
-      document.getElementById("statExams").textContent = allResources.filter(r => r.type === "exam").length;
-      document.getElementById("statAssessments").textContent = allResources.filter(r => r.type === "assessment").length;
-    }
+        <article class="resource-card" data-grade="2" data-title="دروس الرياضيات السنة الثانية ابتدائي">
+          <div class="resource-cover cover-green">
+            <span class="resource-tag">السنة الثانية</span>
+            🔢
+          </div>
+          <div class="resource-info">
+            <h3>دروس الرياضيات</h3>
+            <p>مفاهيم أساسية وتطبيقات مبسطة في الحساب.</p>
+            <div class="resource-meta"><span>📐 الرياضيات</span><strong>دروس</strong></div>
+          </div>
+        </article>
 
-    function getBadgeClass(type) {
-      if (type === "worksheet") return "badge-worksheet";
-      if (type === "exam") return "badge-exam";
-      return "badge-assessment";
-    }
+        <article class="resource-card" data-grade="3" data-title="اختبارات اللغة الفرنسية السنة الثالثة ابتدائي">
+          <div class="resource-cover cover-gold">
+            <span class="resource-tag">السنة الثالثة</span>
+            🇫🇷
+          </div>
+          <div class="resource-info">
+            <h3>اختبارات اللغة الفرنسية</h3>
+            <p>نماذج متنوعة للتدريب والاستعداد للتقييم.</p>
+            <div class="resource-meta"><span>🌍 الفرنسية</span><strong>اختبارات</strong></div>
+          </div>
+        </article>
 
-    function openPreviewModal(item) {
-      modalTitle.textContent = item.title;
-      modalBadges.innerHTML = `
-        <span class="badge badge-grade">${GRADE_LABELS[item.grade] || item.grade}</span>
-        <span class="badge badge-subject">${SUBJECT_LABELS[item.subject] || item.subject}</span>
-        <span class="badge ${getBadgeClass(item.type)}">${TYPE_LABELS[item.type] || item.type}</span>
-      `;
+        <article class="resource-card" data-grade="4" data-title="ملخصات التربية الإسلامية السنة الرابعة">
+          <div class="resource-cover cover-purple">
+            <span class="resource-tag">السنة الرابعة</span>
+            ☪️
+          </div>
+          <div class="resource-info">
+            <h3>ملخصات التربية الإسلامية</h3>
+            <p>مراجعة منظمة لأهم المفاهيم والدروس.</p>
+            <div class="resource-meta"><span>📘 التربية الإسلامية</span><strong>ملخصات</strong></div>
+          </div>
+        </article>
 
-      modalQuestions.innerHTML = (item.questions && item.questions.length ? item.questions : ["الأسئلة الكاملة متوفرة داخل ملف PDF."])
-        .map(q => `<li>${q}</li>`).join("");
+        <article class="resource-card" data-grade="5" data-title="اختبارات الرياضيات السنة الخامسة ابتدائي">
+          <div class="resource-cover cover-pink">
+            <span class="resource-tag">السنة الخامسة</span>
+            ✏️
+          </div>
+          <div class="resource-info">
+            <h3>اختبارات الرياضيات</h3>
+            <p>تدريبات متنوعة للتحضير للتقييمات والامتحانات.</p>
+            <div class="resource-meta"><span>📐 الرياضيات</span><strong>اختبارات</strong></div>
+          </div>
+        </article>
 
-      modalSolution.innerHTML = (item.solution && item.solution.length ? item.solution : ["الحل النموذجي متوفر ضمن الملف."])
-        .map(s => `<li>${s}</li>`).join("");
+        <article class="resource-card" data-grade="prep" data-title="أنشطة تعليمية تحضيري">
+          <div class="resource-cover cover-teal">
+            <span class="resource-tag">التحضيري</span>
+            🧩
+          </div>
+          <div class="resource-info">
+            <h3>أنشطة تعليمية للتحضيري</h3>
+            <p>أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.</p>
+            <div class="resource-meta"><span>🎨 أنشطة</span><strong>تحضيري</strong></div>
+          </div>
+        </article>
 
-      solutionBox.classList.remove("visible");
-      toggleSolutionBtn.textContent = "عرض الحل النموذجي";
-      modalDownloadBtn.href = item.fileUrl || "#";
-      modal.classList.add("show");
-      modal.setAttribute("aria-hidden", "false");
-    }
+        <div class="empty-state" id="emptyState">
+          لا توجد موارد مطابقة لعملية البحث.
+        </div>
+      </div>
+    </div>
+  </section>
 
-    function closePreviewModal() {
-      modal.classList.remove("show");
-      modal.setAttribute("aria-hidden", "true");
-    }
+  <section id="tools">
+    <div class="container">
+      <div class="section-heading">
+        <span class="overline">أدوات ذكية</span>
+        <h2>أنجز مهامك بسهولة</h2>
+        <p>مجموعة من الأدوات المساعدة التي نطمح إلى توفيرها لتسهيل العمل والتعلم.</p>
+      </div>
 
-    toggleSolutionBtn.addEventListener("click", () => {
-      const isVisible = solutionBox.classList.toggle("visible");
-      toggleSolutionBtn.textContent = isVisible ? "إخفاء الحل النموذجي" : "عرض الحل النموذجي";
+      <div class="tools-grid">
+        <article class="tool-card">
+          <div class="tool-icon">📝</div>
+          <h3>منشئ الاختبارات</h3>
+          <p>إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.</p>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">📊</div>
+          <h3>شبكات التقييم</h3>
+          <p>تنظيم تقييم المكتسبات ومتابعة النتائج.</p>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">📅</div>
+          <h3>منظم الدروس</h3>
+          <p>تخطيط الدروس والأنشطة ومتابعة الإنجاز.</p>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">🎮</div>
+          <h3>الألعاب التعليمية</h3>
+          <p>أنشطة تفاعلية تجعل التعلم أكثر متعة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <h2>رفيقك في كل خطوة تعليمية</h2>
+          <p>
+            نسعى إلى بناء بيئة تعليمية جزائرية تجمع الموارد والأدوات والخدمات
+            في مكان واحد، وتساعد الأستاذ والولي والتلميذ على تحقيق تجربة تعليمية أفضل.
+          </p>
+        </div>
+        <div class="about-symbol">✦</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="brand">
+          <div class="brand-icon">ر</div>
+          <div class="brand-name">
+            رفيق الابتدائي
+            <small>منصتك التعليمية المتكاملة</small>
+          </div>
+        </div>
+        <p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <a href="#home">الرئيسية</a>
+        <a href="#spaces">الفضاءات التعليمية</a>
+        <a href="#library">المكتبة التعليمية</a>
+        <a href="#tools">الأدوات الذكية</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>فضاءات المنصة</h4>
+        <a href="#spaces">فضاء الأستاذ</a>
+        <a href="#spaces">فضاء الولي</a>
+        <a href="#spaces">فضاء التلميذ</a>
+        <a href="#about">عن المنصة</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 رفيق الابتدائي — جميع الحقوق محفوظة
+    </div>
+  </div>
+</footer>
+
+<script>
+  // القائمة في الهاتف
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+    menuToggle.textContent = navLinks.classList.contains('show') ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  // البحث في الموارد
+  const searchInput = document.getElementById('resourceSearch');
+  const resourceCards = [...document.querySelectorAll('.resource-card')];
+  const filterButtons = [...document.querySelectorAll('.filter-btn')];
+  const emptyState = document.getElementById('emptyState');
+
+  let selectedGrade = 'all';
+
+  function filterResources() {
+    const searchText = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    resourceCards.forEach(card => {
+      const grade = card.dataset.grade;
+      const title = card.dataset.title.toLowerCase();
+      const content = card.textContent.toLowerCase();
+
+      const matchesGrade = selectedGrade === 'all' || grade === selectedGrade;
+      const matchesSearch = title.includes(searchText) || content.includes(searchText);
+
+      const visible = matchesGrade && matchesSearch;
+      card.style.display = visible ? '' : 'none';
+
+      if (visible) visibleCount++;
     });
 
-    closeModalBtn.addEventListener("click", closePreviewModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closePreviewModal(); });
+    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
 
-    function renderCards() {
-      const search = searchInput.value.trim().toLowerCase();
-      const subject = subjectFilter.value;
-      const type = typeFilter.value;
+  searchInput.addEventListener('input', filterResources);
 
-      const filtered = allResources.filter(item => {
-        const matchGrade = selectedGrade === "all" || item.grade === selectedGrade;
-        const matchSubject = subject === "all" || item.subject === subject;
-        const matchType = type === "all" || item.type === type;
-        const matchSearch = item.title.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
-        return matchGrade && matchSubject && matchType && matchSearch;
-      });
-
-      grid.innerHTML = "";
-      countLabel.textContent = `عرض ${filtered.length} مورد تعليمي`;
-
-      if (filtered.length === 0) {
-        emptyState.style.display = "block";
-        return;
-      }
-
-      emptyState.style.display = "none";
-
-      filtered.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="badges">
-              <span class="badge badge-grade">${GRADE_LABELS[item.grade] || item.grade}</span>
-              <span class="badge badge-subject">${SUBJECT_LABELS[item.subject] || item.subject}</span>
-              <span class="badge ${getBadgeClass(item.type)}">${TYPE_LABELS[item.type] || item.type}</span>
-            </div>
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <div class="card-footer">
-            <a href="${item.fileUrl || '#'}" class="btn btn-download" target="_blank" rel="noopener">تحميل PDF</a>
-            <button type="button" class="btn btn-preview">معاينة</button>
-          </div>
-        `;
-        card.querySelector(".btn-preview").addEventListener("click", () => openPreviewModal(item));
-        grid.appendChild(card);
-      });
-    }
-
-    // قارئ مبسط لبيانات Google Sheets CSV
-    function parseCsv(text) {
-      const rows = [];
-      let row = [], cell = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cell.trim());
-          if (row.some(c => c !== "")) rows.push(row);
-          row = []; cell = "";
-        } else { cell += ch; }
-      }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell.trim());
-        if (row.some(c => c !== "")) rows.push(row);
-      }
-      return rows;
-    }
-
-    async function loadFromGoogleSheet() {
-      if (!PLATFORM_CONFIG.googleSheetCsvUrl) {
-        updateStats();
-        renderCards();
-        return;
-      }
-      try {
-        const res = await fetch(PLATFORM_CONFIG.googleSheetCsvUrl);
-        const csvText = await res.text();
-        const rows = parseCsv(csvText);
-        if (rows.length > 1) {
-          allResources = rows.slice(1).map(r => ({
-            title: r[0] || "",
-            desc: r[1] || "",
-            grade: (r[2] || "g5").trim(),
-            subject: (r[3] || "arabic").trim(),
-            type: (r[4] || "worksheet").trim(),
-            fileUrl: r[5] || "#",
-            questions: r[6] ? r[6].split("|").map(s => s.trim()).filter(Boolean) : [],
-            solution: r[7] ? r[7].split("|").map(s => s.trim()).filter(Boolean) : []
-          })).filter(item => item.title);
-        }
-      } catch (err) {
-        console.warn("تعذر تحميل الجدول، تم عرض البيانات الافتراضية.", err);
-      }
-      updateStats();
-      renderCards();
-    }
-
-    document.getElementById("gradePills").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("pill")) return;
-      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-      e.target.classList.add("active");
-      selectedGrade = e.target.dataset.grade;
-      renderCards();
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      selectedGrade = button.dataset.grade;
+      filterResources();
     });
+  });
+</script>
 
-    searchInput.addEventListener("input", renderCards);
-    subjectFilter.addEventListener("change", renderCards);
-    typeFilter.addEventListener("change", renderCards);
-
-    loadFromGoogleSheet();
-  </script>
 </body>
 </html>
