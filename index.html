@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الابتدائي التعليمية | أوراق عمل، اختبارات وتقييم المكتسبات</title>
+  <title>رفيق الابتدائي التعليمي | أوراق عمل، اختبارات وتقييم المكتسبات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -13,7 +13,7 @@
       --primary-soft: #fdf0eb;
       --secondary: #4a7c59;
       --secondary-soft: #eef5f0;
-      --accent: #c59b27;
+      --accent: #b88b1e;
       --accent-soft: #fbf6e8;
       --text: #2d2a26;
       --muted: #6e685f;
@@ -26,7 +26,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding-bottom: 40px;
     }
 
@@ -210,6 +210,8 @@
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
       transition: opacity 0.2s;
     }
 
@@ -233,6 +235,122 @@
       border: 1px dashed var(--border);
       color: var(--muted);
       display: none;
+    }
+
+    /* نافذة المعاينة المنبثقة (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 42, 38, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: #fff8f0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .close-btn {
+      background: #f1ede6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .preview-block {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .preview-block h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .preview-block ul {
+      padding-right: 18px;
+    }
+
+    .preview-block li {
+      margin-bottom: 6px;
+    }
+
+    .solution-box {
+      background: var(--secondary-soft);
+      border: 1px solid #cfe3d5;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .solution-box.visible { display: block; }
+
+    .solution-box h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .btn-solution {
+      background: var(--secondary);
+      color: #fff;
     }
   </style>
 </head>
@@ -291,7 +409,33 @@
     </div>
   </main>
 
+  <!-- نافذة معاينة الأسئلة والحلول -->
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">عنوان المورد</h2>
+        <button class="close-btn" id="closeModalBtn" title="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="badges" id="modalBadges"></div>
+        <div class="preview-block">
+          <h4>📝 مقتطف الأسئلة والأنشطة:</h4>
+          <ul id="modalQuestions"></ul>
+        </div>
+        <div class="solution-box" id="solutionBox">
+          <h4>✅ الحل النموذجي / شبكة التقويم:</h4>
+          <ul id="modalSolution"></ul>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-solution" id="toggleSolutionBtn">عرض الحل النموذجي</button>
+        <a href="#" class="btn btn-download" id="modalDownloadBtn" download>تحميل PDF</a>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // قاعدة بيانات الموارد — أضيفي ملفاتك هنا بسهولة
     const resources = [
       {
         title: "نموذج تقييم المكتسبات في اللغة العربية — فهم المكتوب",
@@ -301,7 +445,17 @@
         subject: "arabic",
         type: "assessment",
         typeLabel: "تقييم المكتسبات",
-        fileUrl: "#download-g5-arabic-assessment"
+        fileUrl: "files/g5-arabic-assessment.pdf",
+        questions: [
+          "أقرأ النص قراءة متأنية ثم أستخرج الفكرة العامة المناسبة له.",
+          "أشرح الكلمات المسطرة حسب سياقها في النص وأوظفها في جمل مفيدة.",
+          "أعرب الكلمات المطلوبة وأبيّن سبب رسم الهمزة في الكلمات المحددة."
+        ],
+        solution: [
+          "الفكرة العامة: إبراز أهمية التعاون والعمل الجماعي في خدمة المجتمع.",
+          "معايير التملك (أ، ب، ج، د): يُراعى في فهم المكتوب استخراج المعنى الصريح والضمني بدقة.",
+          "الإعراب والظواهر اللغوية: تطبيق قواعد الإعراب السليمة والالتزام بالرسم الإملائي الصحيح."
+        ]
       },
       {
         title: "نموذج تقييم المكتسبات في الرياضيات — حل المشكلات",
@@ -311,7 +465,17 @@
         subject: "math",
         type: "assessment",
         typeLabel: "تقييم المكتسبات",
-        fileUrl: "#download-g5-math-assessment"
+        fileUrl: "files/g5-math-assessment.pdf",
+        questions: [
+          "أنجز العمليات الحسابية عمودياً على الأعداد الكبيرة والكسور العشرية.",
+          "أحل الوضعية الإدماجية المتعلقة بحساب المساحة والكلفة الإجمالية.",
+          "أرسم الشكل الهندسي بدقة وفق المعطيات المحددة."
+        ],
+        solution: [
+          "مراعاة ترتيب المنازل والاحتفاظ والفاصلة العشرية بدقة.",
+          "الوضعية الإدماجية: كتابة العملية أفقياً وعمودياً مع وضع الوحدة المناسبة في النتيجة.",
+          "الهندسة: احترام الزوايا والأطوال المطلوبة واستعمال الأدوات الهندسية بوضوح."
+        ]
       },
       {
         title: "ورقة عمل: تخطيط وكتابة الحروف الهجائية والتلوين",
@@ -321,7 +485,16 @@
         subject: "arabic",
         type: "worksheet",
         typeLabel: "ورقة عمل",
-        fileUrl: "#download-prep-letters"
+        fileUrl: "files/prep-letters.pdf",
+        questions: [
+          "أتتبع النقاط لكتابة الحرف من الأعلى إلى الأسفل.",
+          "ألون الرسم المرتبط بالحرف بألوان هادئة داخل الإطار.",
+          "أضع دائرة حول الحرف نفسه داخل الكلمات المصورة."
+        ],
+        solution: [
+          "الهدف التربوي: تدريب الطفل على اتجاه الكتابة الصحيح وتحسين التناسق البصري الحركي.",
+          "ملاحظة للولي: يُشجّع الطفل على المحاولة بهدوء دون ضغط أو استعجال."
+        ]
       },
       {
         title: "اختبار الفصل الأول في الرياضيات مع الحل",
@@ -331,7 +504,17 @@
         subject: "math",
         type: "exam",
         typeLabel: "اختبار فصلي",
-        fileUrl: "#download-g3-math-exam"
+        fileUrl: "files/g3-math-exam.pdf",
+        questions: [
+          "أفكك الأعداد إلى مئات وعشرات ووحدات وأكتبها بالحروف.",
+          "أرتب الأعداد تصاعدياً من الأصغر إلى الأكبر.",
+          "أحل المسألة الحسابية بمرحلتين (جمع ثم طرح)."
+        ],
+        solution: [
+          "التفكيك: كل رقم يُنسب إلى مرتبته (مئات، عشرات، وحدات) بدقة.",
+          "الترتيب التصاعدي: مقارنة المئات أولاً ثم العشرات ثم الوحدات.",
+          "الحل: توضيح العملية والنتيجة والجواب الكامل لكل سؤال."
+        ]
       },
       {
         title: "سلسلة تمارين الكسور العشرية والأعداد العشرية",
@@ -341,7 +524,16 @@
         subject: "math",
         type: "worksheet",
         typeLabel: "ورقة عمل",
-        fileUrl: "#download-g4-fractions"
+        fileUrl: "files/g4-fractions.pdf",
+        questions: [
+          "أحوّل الكسور العشرية (على 10 وعلى 100) إلى كتابة عشرية.",
+          "أقارن بين عددين عشريين باستعمال الرموز (<، >، =).",
+          "أحدد الجزء الصحيح والجزء العشري لكل عدد."
+        ],
+        solution: [
+          "الكسور العشرية: القسمة على 10 تحرك الفاصلة مرتبة واحدة نحو اليسار، وعلى 100 مرتبتين.",
+          "المقارنة: موازنة الجزء الصحيح أولاً ثم الجزء من عشرة ثم الجزء من مئة."
+        ]
       },
       {
         title: "اختبار الفصل الثاني في اللغة الإنجليزية",
@@ -351,7 +543,16 @@
         subject: "english",
         type: "exam",
         typeLabel: "اختبار فصلي",
-        fileUrl: "#download-g3-english"
+        fileUrl: "files/g3-english-exam.pdf",
+        questions: [
+          "Match the color words with the right items.",
+          "Count the objects and write the correct number.",
+          "Complete the family member names with missing letters."
+        ],
+        solution: [
+          "Colors & Numbers: matching each word accurately to its visual item.",
+          "Family members: mother, father, brother, sister with correct spelling."
+        ]
       }
     ];
 
@@ -363,11 +564,56 @@
     const subjectFilter = document.getElementById("subjectFilter");
     const typeFilter = document.getElementById("typeFilter");
 
+    const modal = document.getElementById("previewModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBadges = document.getElementById("modalBadges");
+    const modalQuestions = document.getElementById("modalQuestions");
+    const modalSolution = document.getElementById("modalSolution");
+    const solutionBox = document.getElementById("solutionBox");
+    const toggleSolutionBtn = document.getElementById("toggleSolutionBtn");
+    const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+
     function getBadgeClass(type) {
       if (type === "worksheet") return "badge-worksheet";
       if (type === "exam") return "badge-exam";
       return "badge-assessment";
     }
+
+    function openPreviewModal(item) {
+      modalTitle.textContent = item.title;
+      modalBadges.innerHTML = `
+        <span class="badge badge-grade">${item.gradeLabel}</span>
+        <span class="badge ${getBadgeClass(item.type)}">${item.typeLabel}</span>
+      `;
+
+      modalQuestions.innerHTML = (item.questions || ["أسئلة وأنشطة تطبيقية شاملة داخل ملف PDF."])
+        .map(q => `<li>${q}</li>`).join("");
+
+      modalSolution.innerHTML = (item.solution || ["الحل النموذجي متوفر ضمن الملف الكامل."])
+        .map(s => `<li>${s}</li>`).join("");
+
+      solutionBox.classList.remove("visible");
+      toggleSolutionBtn.textContent = "عرض الحل النموذجي";
+      modalDownloadBtn.href = item.fileUrl;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closePreviewModal() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    toggleSolutionBtn.addEventListener("click", () => {
+      const isVisible = solutionBox.classList.toggle("visible");
+      toggleSolutionBtn.textContent = isVisible ? "إخفاء الحل النموذجي" : "عرض الحل النموذجي";
+    });
+
+    closeModalBtn.addEventListener("click", closePreviewModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closePreviewModal();
+    });
 
     function renderCards() {
       const search = searchInput.value.trim().toLowerCase();
@@ -406,9 +652,10 @@
           </div>
           <div class="card-footer">
             <a href="${item.fileUrl}" class="btn btn-download" download>تحميل PDF</a>
-            <a href="${item.fileUrl}" class="btn btn-preview" target="_blank">معاينة</a>
+            <button type="button" class="btn btn-preview">معاينة</button>
           </div>
         `;
+        card.querySelector(".btn-preview").addEventListener("click", () => openPreviewModal(item));
         grid.appendChild(card);
       });
     }
