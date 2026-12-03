@@ -23,6 +23,74 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 @media(max-width:900px){.nav-links{gap:12px}.nav-links a{font-size:10px}.hero-content{gap:20px}.tools-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.navbar{min-height:69px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:69px;right:0;left:0;background:var(--navy);padding:18px 5%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #ffffff20}.nav-links.show{display:flex}.nav-links a{display:block;padding:9px 0;font-size:12px}.nav-actions .btn-outline{display:none}.nav-actions .btn{padding:8px 11px;font-size:10px}.brand-name{font-size:16px}.brand-icon{width:41px;height:41px}.hero{padding:55px 0 70px}.hero-content{grid-template-columns:1fr}.hero h1{font-size:34px}.hero-description{font-size:12px}.hero-visual{min-height:290px}.visual-card{width:255px}.floating.one{right:4px}.floating.two{left:4px}section{padding:60px 0}.stats-grid{grid-template-columns:repeat(2,1fr);gap:17px 0}.stat:nth-child(2){border-left:0}.stat strong{font-size:21px}.spaces-grid,.resources-grid{grid-template-columns:1fr}.space-card p{min-height:auto}.library-toolbar{align-items:stretch}.search-box{max-width:none}.grade-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}.filter-btn{flex-shrink:0}.about-box{grid-template-columns:1fr;padding:27px}.about-symbol{display:none}.footer-grid{grid-template-columns:1fr 1fr;gap:22px}.footer-about{grid-column:1/-1}}
 @media(max-width:380px){.hero h1{font-size:29px}.tools-grid,.footer-grid{grid-template-columns:1fr}.footer-about{grid-column:auto}}
+
+/* Rafiq Teacher Dashboard */
+.teacher-dashboard {
+  display:none;
+  min-height:85vh;
+  background:#f5f4ef;
+  padding:25px 0 50px;
+}
+.teacher-dashboard.show {display:block}
+.teacher-welcome {
+  background:linear-gradient(120deg,#10283b,#193b50);
+  color:white;border-radius:20px;padding:28px;
+  margin-bottom:22px;
+}
+.teacher-welcome h2 {font-size:24px;margin-bottom:5px}
+.teacher-welcome p {font-size:12px;color:#c2d0d8}
+.teacher-layout {
+  display:grid;grid-template-columns:230px 1fr;
+  gap:20px;align-items:start;
+}
+.teacher-sidebar,.teacher-content {
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:18px;
+}
+.teacher-sidebar h3 {
+  color:var(--navy);font-size:15px;margin-bottom:13px;
+}
+.teacher-menu {
+  display:grid;gap:7px;
+}
+.teacher-menu button {
+  border:0;background:#f5f7f7;color:#405563;
+  padding:11px;border-radius:10px;text-align:right;
+  font-size:12px;font-weight:800;
+}
+.teacher-menu button.active,
+.teacher-menu button:hover {
+  background:var(--navy);color:white;
+}
+.teacher-content h2 {
+  color:var(--navy);font-size:20px;margin-bottom:8px;
+}
+.teacher-content p {
+  color:var(--muted);font-size:12px;line-height:2;
+}
+.teacher-cards {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-top:20px;
+}
+.teacher-card {
+  background:#f7f8f7;border:1px solid var(--border);
+  border-radius:13px;padding:17px;
+}
+.teacher-card span {font-size:23px}
+.teacher-card h4 {color:var(--navy);font-size:13px;margin:8px 0 4px}
+.teacher-card p {font-size:10px}
+.teacher-return {
+  border:0;background:var(--gold);color:var(--navy);
+  padding:10px 16px;border-radius:10px;
+  font-weight:900;font-size:12px;margin-top:15px;
+}
+@media(max-width:700px) {
+  .teacher-layout {grid-template-columns:1fr}
+  .teacher-menu {grid-template-columns:repeat(2,1fr)}
+  .teacher-menu button {font-size:10px}
+  .teacher-cards {grid-template-columns:repeat(2,1fr)}
+  .teacher-welcome h2 {font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -57,6 +125,79 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 </div></div></section>
 <section class="about-section" id="about"><div class="container"><div class="about-box"><div><h2>رفيقك في كل خطوة تعليمية</h2><p>نسعى إلى بناء بيئة تعليمية جزائرية تجمع الموارد والأدوات والخدمات في مكان واحد، وتساعد الأستاذ والولي والتلميذ على تحقيق تجربة تعليمية أفضل.</p></div><div class="about-symbol">✦</div></div></div></section>
 </main>
+
+<div class="teacher-dashboard" id="teacherDashboard">
+  <div class="container">
+
+    <div class="teacher-welcome">
+      <h2>مرحباً بك في فضاء الأستاذ 👩‍🏫</h2>
+      <p>كل أدواتك التربوية وتنظيم عملك في مكان واحد.</p>
+      <button class="teacher-return" onclick="returnToHome()">
+        العودة إلى الصفحة الرئيسية
+      </button>
+    </div>
+
+    <div class="teacher-layout">
+
+      <aside class="teacher-sidebar">
+        <h3>القائمة الرئيسية</h3>
+        <div class="teacher-menu">
+          <button class="active" onclick="openTeacherSection('home',this)">🏠 الرئيسية</button>
+          <button onclick="openTeacherSection('classes',this)">🏫 أقسامي وتلاميذي</button>
+          <button onclick="openTeacherSection('worksheets',this)">📄 أوراق العمل</button>
+          <button onclick="openTeacherSection('exams',this)">📝 الاختبارات والفروض</button>
+          <button onclick="openTeacherSection('evaluation',this)">📊 تقييم المكتسبات</button>
+          <button onclick="openTeacherSection('library',this)">📚 المكتبة التعليمية</button>
+          <button onclick="openTeacherSection('results',this)">📈 نتائج التلاميذ</button>
+          <button onclick="openTeacherSection('upload',this)">📤 إرسال مورد تعليمي</button>
+          <button onclick="openTeacherSection('profile',this)">👤 ملفي الشخصي</button>
+        </div>
+      </aside>
+
+      <div class="teacher-content">
+        <div id="teacherSectionContent">
+          <h2>لوحة التحكم الرئيسية</h2>
+          <p>مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.</p>
+
+          <div class="teacher-cards">
+            <div class="teacher-card">
+              <span>🏫</span>
+              <h4>أقسامي</h4>
+              <p>تنظيم الأقسام والتلاميذ.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📄</span>
+              <h4>أوراق العمل</h4>
+              <p>إعداد وتنظيم أوراق العمل.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📝</span>
+              <h4>الاختبارات</h4>
+              <p>إعداد الفروض والاختبارات.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📊</span>
+              <h4>التقييم</h4>
+              <p>متابعة مكتسبات التلاميذ.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📚</span>
+              <h4>المكتبة</h4>
+              <p>تصفح الموارد التعليمية.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📈</span>
+              <h4>النتائج</h4>
+              <p>متابعة النتائج الدراسية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="brand"><div class="brand-icon">ر</div><div class="brand-name">رفيق الابتدائي<small>منصتك التعليمية المتكاملة</small></div></div><p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div><div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div></div><div class="copyright">© 2026 رفيق الابتدائي — جميع الحقوق محفوظة</div></div></footer>
 <div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">ر</div><h2>مرحباً بك في رفيق الابتدائي</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
 <div class="auth-tabs"><button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button><button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button></div>
@@ -297,6 +438,47 @@ window.alert = function(message) {
   );
 };
 
+function openTeacherDashboard() {
+  document.querySelector('main').hidden = true;
+  document.querySelector('footer').hidden = true;
+  document.getElementById('teacherDashboard').classList.add('show');
+  document.getElementById('navLinks').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function returnToHome() {
+  document.getElementById('teacherDashboard').classList.remove('show');
+  document.querySelector('main').hidden = false;
+  document.querySelector('footer').hidden = false;
+  document.getElementById('navLinks').style.display = '';
+  window.scrollTo(0, 0);
+}
+
+function openTeacherSection(section, button) {
+  document.querySelectorAll('.teacher-menu button').forEach(item => {
+    item.classList.remove('active');
+  });
+  button.classList.add('active');
+
+  const sections = {
+    home: ['لوحة التحكم الرئيسية', 'مرحباً بك في فضاء الأستاذ.'],
+    classes: ['أقسامي وتلاميذي', 'هنا سنضيف الأقسام وننظم قوائم التلاميذ.'],
+    worksheets: ['أوراق العمل', 'هنا سنجهز أدوات إنشاء أوراق العمل وتنظيمها.'],
+    exams: ['الاختبارات والفروض', 'هنا سنبني منشئ الاختبارات والفروض.'],
+    evaluation: ['تقييم المكتسبات', 'هنا سنضيف شبكات تقييم مكتسبات التلاميذ.'],
+    library: ['المكتبة التعليمية', 'هنا ستظهر الموارد التعليمية المتاحة للأستاذ.'],
+    results: ['نتائج التلاميذ', 'هنا سنعرض نتائج التلاميذ بعد ربطها بالبيانات.'],
+    upload: ['إرسال مورد تعليمي', 'هنا سنضيف نموذج إرسال الموارد للمراجعة والنشر.'],
+    profile: ['ملفي الشخصي', 'هنا ستظهر معلومات حساب الأستاذ وإعداداته.']
+  };
+
+  const selected = sections[section];
+
+  document.getElementById('teacherSectionContent').innerHTML =
+    '<h2>' + selected[0] + '</h2>' +
+    '<p>' + selected[1] + '</p>';
+}
+
 async function openUserSpace(role, user) {
   const { data: profile, error } = await supabaseClient
     .from('profiles')
@@ -325,7 +507,14 @@ async function openUserSpace(role, user) {
   pendingSpaceRole = null;
   closeAuth();
 
-  showElegantMessage('success', 'تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!');
+  if (role === 'teacher') {
+    openTeacherDashboard();
+  } else {
+    showElegantMessage(
+      'success',
+      'تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!'
+    );
+  }
 }
 function openAuth(mode = 'login') {
   authOverlay.classList.add('show');
@@ -577,6 +766,10 @@ async function logoutUser() {
     return;
   }
   await refreshAuthUI(null);
+  document.getElementById('teacherDashboard').classList.remove('show');
+  document.querySelector('main').hidden = false;
+  document.querySelector('footer').hidden = false;
+  document.getElementById('navLinks').style.display = '';
   showElegantMessage('success', 'تم تسجيل الخروج بنجاح. نراك قريباً!');
 }
 
