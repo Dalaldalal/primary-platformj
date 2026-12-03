@@ -236,25 +236,27 @@ async function openUserSpace(role, user) {
     .from('profiles')
     .select('account_type')
     .eq('user_id', user.id)
-    .single();
+    .maybeSingle();
 
   if (error) {
+    pendingSpaceRole = null;
     alert('خطأ في قراءة الحساب: ' + error.message);
     return;
   }
 
   if (!profile) {
-    alert('لم يتم العثور على بيانات حسابك في profiles.');
+    pendingSpaceRole = null;
+    alert('لم يتم العثور على بيانات حسابك.');
     return;
   }
 
   if (profile.account_type !== role) {
-    alert('هذا الفضاء غير مخصص لنوع حسابك.');
+    pendingSpaceRole = null;
+    alert('اختبار رفيق 123 - هذا الفضاء غير مخصص لنوع حسابك.');
     return;
   }
 
   pendingSpaceRole = null;
-
   closeAuth();
 
   alert('تم الدخول بنجاح. فضاء ' +
