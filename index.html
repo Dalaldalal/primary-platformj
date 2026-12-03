@@ -37,9 +37,9 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 <div class="hero-visual"><div class="floating one">📚 مكتبة تعليمية متجددة</div><div class="visual-card"><div class="visual-top"><div class="visual-logo">ر</div><span class="visual-label">رفيق الابتدائي</span></div><h3>رحلتك التعليمية تبدأ هنا</h3><p>كل ما تحتاجه للتعلم والتميز في مكان واحد.</p><div class="visual-progress"><span></span></div><div class="visual-mini"><div>👩‍🏫<small>الأستاذ</small></div><div>👨‍👩‍👧<small>الولي</small></div><div>🎓<small>التلميذ</small></div></div></div><div class="floating two">✨ تعلم بطريقة أفضل</div></div></div></section>
 <div class="container stats"><div class="stats-grid"><div class="stat"><strong>3</strong><span>فضاءات تعليمية</span></div><div class="stat"><strong>5</strong><span>مستويات دراسية</span></div><div class="stat"><strong>9+</strong><span>مواد تعليمية</span></div><div class="stat"><strong>∞</strong><span>فرص للتعلم</span></div></div></div>
 <section id="spaces"><div class="container"><div class="section-heading"><span class="overline">فضاءاتنا التعليمية</span><h2>مساحة تناسب احتياجاتك</h2><p>اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.</p></div><div class="spaces-grid">
-<article class="space-card teacher"><div class="space-icon">👩‍🏫</div><h3>فضاء الأستاذ</h3><p>موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.</p><a href="#" class="space-link" onclick="openAuth('login');return false">الدخول إلى فضاء الأستاذ ←</a></article>
-<article class="space-card parent"><div class="space-icon">👨‍👩‍👧</div><h3>فضاء الولي</h3><p>تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.</p><a href="#" class="space-link" onclick="openAuth('login');return false">الدخول إلى فضاء الولي ←</a></article>
-<article class="space-card student"><div class="space-icon">🎓</div><h3>فضاء التلميذ</h3><p>دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.</p><a href="#" class="space-link" onclick="openAuth('login');return false">الدخول إلى فضاء التلميذ ←</a></article>
+<article class="space-card teacher"><div class="space-icon">👩‍🏫</div><h3>فضاء الأستاذ</h3><p>موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.</p><a href="#" class="space-link" onclick="enterSpace('teacher');return false">الدخول إلى فضاء الأستاذ ←</a></article>
+<article class="space-card parent"><div class="space-icon">👨‍👩‍👧</div><h3>فضاء الولي</h3><p>تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.</p><a href="#" class="space-link" onclick="enterSpace('parent');return false">الدخول إلى فضاء الولي ←</a></article>
+<article class="space-card student"><div class="space-icon">🎓</div><h3>فضاء التلميذ</h3><p>دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.</p><a href="#" class="space-link" onclick="enterSpace('student');return false">الدخول إلى فضاء التلميذ ←</a></article>
 </div></div></section>
 <section class="library-section" id="library"><div class="container"><div class="section-heading"><span class="overline">المكتبة التعليمية</span><h2>المعرفة بين يديك</h2><p>اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.</p></div>
 <div class="library-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="resourceSearch" placeholder="ابحث عن درس، تمرين، اختبار..."></div><div class="grade-filters">
@@ -210,12 +210,52 @@ document.getElementById('resendConfirmation').addEventListener('click', async ()
   }
 });
 let authMode = 'login';
+let pendingSpaceRole = null;
 
 function showAuthMessage(message, success = true) {
   authMessage.textContent = message;
   authMessage.style.display = 'block';
   authMessage.style.background = success ? '#e5f4f1' : '#fdeaea';
   authMessage.style.color = success ? '#167c80' : '#b42318';
+}
+async function enterSpace(role) {
+  pendingSpaceRole = role;
+
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    openAuth('login');
+    return;
+  }
+
+  await openUserSpace(role, data.session.user);
+}
+
+async function openUserSpace(role, user) {
+  const { data: profile, error } = await supabaseClient
+    .from('profiles')
+    .select('account_type')
+    .eq('id', user.id)
+    .single();
+
+  if (error || !profile) {
+    alert('تعذر تحديد نوع حسابك.');
+    return;
+  }
+
+  if (profile.account_type !== role) {
+    alert('هذا الفضاء غير مخصص لنوع حسابك.');
+    return;
+  }
+
+  pendingSpaceRole = null;
+
+  closeAuth();
+
+  alert('تم الدخول بنجاح. فضاء ' +
+    (role === 'teacher' ? 'الأستاذ' :
+     role === 'parent' ? 'الولي' : 'التلميذ') +
+    '، وسنربطه بصفحته الخاصة.');
 }
 function openAuth(mode = 'login') {
   authOverlay.classList.add('show');
@@ -328,23 +368,25 @@ async function signUpUser() {
 async function loginUser() {
   const email = authEmail.value.trim();
   const password = authPassword.value;
+
   authSubmit.disabled = true;
   authSubmit.textContent = 'جارٍ تسجيل الدخول...';
+
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({ email, password });
+
     if (error) throw error;
 
-    // Profile may already have been created by a database trigger.
-    // This upsert also repairs a missing profile when RLS permits it.
-    try {
-      await saveProfile(data.user);
-    } catch (profileError) {
-      console.warn('Profile sync skipped:', profileError);
+    await refreshAuthUI(data.user);
+
+    if (pendingSpaceRole) {
+      await openUserSpace(pendingSpaceRole, data.user);
+    } else {
+      showAuthMessage('تم تسجيل الدخول بنجاح. مرحباً بك!');
+      setTimeout(closeAuth, 1200);
     }
 
-    showAuthMessage('تم تسجيل الدخول بنجاح. مرحباً بك!');
-    await refreshAuthUI(data.user);
-    setTimeout(closeAuth, 1200);
   } catch (error) {
     console.error('Login error:', error);
     showAuthMessage(authErrorMessage(error), false);
