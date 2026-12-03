@@ -757,6 +757,86 @@ midadObserver.observe(document.body, {
   subtree: true
 });
 
+// MIDAD: Fix teacher sidebar translations
+(function () {
+    const menuTranslations = {
+        fr: {
+            "الرئيسية": "Accueil",
+            "أقسامي وتلاميذي": "Mes classes et mes élèves",
+            "أوراق العمل": "Fiches d’exercices",
+            "الاختبارات والفروض": "Examens et devoirs",
+            "تقييم المكتسبات": "Évaluation des acquis",
+            "المكتبة التعليمية": "Bibliothèque éducative",
+            "نتائج التلاميذ": "Résultats des élèves",
+            "إرسال مورد تعليمي": "Soumettre une ressource",
+            "ملفي الشخصي": "Mon profil"
+        },
+        en: {
+            "الرئيسية": "Home",
+            "أقسامي وتلاميذي": "My Classes and Students",
+            "أوراق العمل": "Worksheets",
+            "الاختبارات والفروض": "Tests and Exams",
+            "تقييم المكتسبات": "Learning Assessment",
+            "المكتبة التعليمية": "Educational Library",
+            "نتائج التلاميذ": "Student Results",
+            "إرسال مورد تعليمي": "Submit Educational Resource",
+            "ملفي الشخصي": "My Profile"
+        }
+    };
+
+    const originalMenuTexts = new WeakMap();
+
+    function translateTeacherMenu() {
+        const language =
+            document.getElementById("languageSwitcher")?.value || "ar";
+
+        const translations = menuTranslations[language];
+
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+
+        while ((node = walker.nextNode())) {
+            if (!originalMenuTexts.has(node)) {
+                originalMenuTexts.set(node, node.nodeValue);
+            }
+
+            const original = originalMenuTexts.get(node);
+
+            if (language === "ar" || !translations) {
+                node.nodeValue = original;
+                continue;
+            }
+
+            let translated = original;
+
+            for (const [arabic, target] of Object.entries(translations)) {
+                translated = translated.replaceAll(arabic, target);
+            }
+
+            node.nodeValue = translated;
+        }
+    }
+
+    document.getElementById("languageSwitcher")
+        ?.addEventListener("change", translateTeacherMenu);
+
+    translateTeacherMenu();
+
+    const menuObserver = new MutationObserver(() => {
+        translateTeacherMenu();
+    });
+
+    menuObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+})();
+
 // Mobile navigation
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
