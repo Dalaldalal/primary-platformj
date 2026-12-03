@@ -235,7 +235,7 @@ async function openUserSpace(role, user) {
   const { data: profile, error } = await supabaseClient
     .from('profiles')
     .select('account_type')
-    .eq('id', user.id)
+    .eq('user_id', user.id)
     .single();
 
   if (error || !profile) {
@@ -313,11 +313,15 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
 // to insert/update only their own id. Signup metadata is also stored in Auth.
 async function saveProfile(user, fullName, accountType) {
   const profile = {
-    id: user.id,
+    user_id: user.id,
     full_name: fullName || user.user_metadata?.full_name || '',
     account_type: accountType || user.user_metadata?.account_type || 'teacher'
   };
-  const { error } = await supabaseClient.from('profiles').upsert(profile, { onConflict: 'id' });
+
+  const { error } = await supabaseClient
+    .from('profiles')
+    .upsert(profile, { onConflict: 'user_id' });
+
   if (error) throw error;
 }
 
