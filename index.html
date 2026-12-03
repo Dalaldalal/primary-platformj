@@ -78,7 +78,6 @@ menuToggle.addEventListener('click', () => {
 navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   navLinks.classList.remove('show'); menuToggle.textContent = '☰';
 }));
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 // Library search and filters
 const searchInput = document.getElementById('resourceSearch');
 const resourceCards = [...document.querySelectorAll('.resource-card')];
