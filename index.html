@@ -83,6 +83,9 @@ style="display:block;width:100%;border:0;background:none;color:#168b89;font-size
     حفظ كلمة المرور الجديدة
   </button>
 </form>
+<button type="button" id="backToLogin" class="google-btn" hidden style="margin-top:10px">
+العودة إلى تسجيل الدخول
+</button>
 <button class="google-btn" id="resendConfirmation" type="button" style="margin-top:10px">
 إعادة إرسال رسالة التأكيد
 </button>
@@ -155,21 +158,34 @@ forgotPassword.addEventListener('click', async () => {
     return;
   }
 
-  forgotPassword.disabled = true;
-  forgotPassword.textContent = 'جارٍ إرسال الرابط...';
+  authPassword.parentElement.hidden = true;
+  authSubmit.hidden = true;
+  forgotPassword.hidden = true;
+  document.getElementById('backToLogin').hidden = false;
+  authTabs.forEach(tab => tab.hidden = true);
+  document.getElementById('resendConfirmation').hidden = true;
+  googleLogin.hidden = true;
+  document.querySelector('.auth-divider').hidden = true;
 
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: 'https://dalaldalal.github.io/primary-platformj/'
-  });
+  const heading = document.querySelector('.auth-heading h2');
+  const description = document.querySelector('.auth-heading p');
 
-  if (error) {
-    showAuthMessage('تعذر إرسال رسالة الاستعادة: ' + error.message, false);
-  } else {
-    showAuthMessage('إذا كان البريد مسجلاً، ستصلك رسالة لاستعادة كلمة المرور. تفقدي صندوق الوارد والرسائل غير المرغوب فيها.');
+  heading.textContent = 'استعادة كلمة المرور';
+  description.textContent = 'أدخلي بريدك الإلكتروني وسنرسل لك رابط الاستعادة';
+
+  showAuthMessage('جارٍ إرسال رابط الاستعادة...');
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://dalaldalal.github.io/primary-platformj/'
+    });
+
+    if (error) throw error;
+
+    showAuthMessage('تم طلب رابط الاستعادة. تفقدي بريدك الإلكتروني والرسائل غير المرغوب فيها.');
+  } catch (error) {
+    showAuthMessage('تعذر إرسال رابط الاستعادة: ' + error.message, false);
   }
-
-  forgotPassword.disabled = false;
-  forgotPassword.textContent = 'نسيت كلمة المرور؟';
 });
 document.getElementById('resendConfirmation').addEventListener('click', async () => {
   const email = authEmail.value.trim();
@@ -208,16 +224,47 @@ function openAuth(mode = 'login') {
 function closeAuth() { authOverlay.classList.remove('show'); }
 function setAuthMode(mode) {
   authMode = mode;
-  authTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
+
+  authForm.hidden = false;
+  document.getElementById('recoveryForm').hidden = true;
+  document.getElementById('backToLogin').hidden = true;
+
+  authPassword.parentElement.hidden = false;
+  authSubmit.hidden = false;
+  forgotPassword.hidden = false;
+
+  authTabs.forEach(tab => {
+    tab.hidden = false;
+    tab.classList.toggle('active', tab.dataset.mode === mode);
+  });
+
+  document.getElementById('resendConfirmation').hidden = false;
+  googleLogin.hidden = false;
+  document.querySelector('.auth-divider').hidden = false;
+
   nameField.hidden = mode !== 'signup';
   roleField.hidden = mode !== 'signup';
   authName.required = mode === 'signup';
-  authPassword.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
-  authSubmit.textContent = mode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+
+  authPassword.autocomplete =
+    mode === 'signup' ? 'new-password' : 'current-password';
+
+  authSubmit.textContent =
+    mode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+
+  document.querySelector('.auth-heading h2').textContent =
+    'مرحباً بك في رفيق الابتدائي';
+
+  document.querySelector('.auth-heading p').textContent =
+    'حسابك هو بوابتك إلى فضائك التعليمي';
+
   authMessage.style.display = 'none';
   authSubmit.disabled = false;
 }
 authTabs.forEach(tab => tab.addEventListener('click', () => setAuthMode(tab.dataset.mode)));
+document.getElementById('backToLogin').addEventListener('click', () => {
+  setAuthMode('login');
+});
 document.getElementById('authClose').addEventListener('click', closeAuth);
 authOverlay.addEventListener('click', event => { if (event.target === authOverlay) closeAuth(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAuth(); });
@@ -426,6 +473,7 @@ async function logoutUser() {
     refreshAuthUI(session?.user || null);
 
     if (event === 'PASSWORD_RECOVERY') {
+      document.getElementById('backToLogin').hidden = true;
       authOverlay.classList.add('show');
       authForm.hidden = true;
       document.getElementById('recoveryForm').hidden = false;
