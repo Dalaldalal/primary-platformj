@@ -231,6 +231,63 @@ async function enterSpace(role) {
   await openUserSpace(role, data.session.user);
 }
 
+function showElegantMessage(type, message) {
+  const old = document.getElementById('rafiqMessage');
+  if (old) old.remove();
+
+  const isSuccess = type === 'success';
+
+  const overlay = document.createElement('div');
+
+  overlay.innerHTML = `
+    <div style="
+      position:fixed; inset:0; z-index:99999;
+      background:rgba(10,25,40,.55);
+      display:flex; align-items:center;
+      justify-content:center; padding:20px;
+      direction:rtl;
+    ">
+      <div style="
+        background:#fff; width:100%; max-width:360px;
+        border-radius:22px; padding:28px 22px;
+        text-align:center;
+        box-shadow:0 15px 50px rgba(0,0,0,.2);
+        font-family:Cairo,sans-serif;
+      ">
+        <div style="
+          width:65px;height:65px;border-radius:50%;
+          margin:0 auto 15px;
+          display:flex;align-items:center;justify-content:center;
+          background:${isSuccess ? '#e7f5ed' : '#fff0ed'};
+          color:${isSuccess ? '#258653' : '#d45d4b'};
+          font-size:32px;font-weight:bold;
+        ">${isSuccess ? '✓' : '!'}</div>
+
+        <h3 style="margin:0 0 12px;color:#10283b;font-size:21px">
+          ${isSuccess ? 'تم بنجاح' : 'تنبيه'}
+        </h3>
+
+        <p style="color:#64748b;line-height:1.9;margin:0 0 22px">
+          ${message}
+        </p>
+
+        <button id="rafiqMessageClose" style="
+          border:0;border-radius:12px;padding:11px 35px;
+          background:${isSuccess ? '#258653' : '#d45d4b'};
+          color:white;font-family:Cairo,sans-serif;
+          font-size:15px;font-weight:bold;cursor:pointer;
+        ">حسناً</button>
+      </div>
+    </div>
+  `;
+
+  overlay.id = 'rafiqMessage';
+  document.body.appendChild(overlay);
+
+  document.getElementById('rafiqMessageClose')
+    .onclick = () => overlay.remove();
+}
+
 async function openUserSpace(role, user) {
   const { data: profile, error } = await supabaseClient
     .from('profiles')
@@ -240,29 +297,26 @@ async function openUserSpace(role, user) {
 
   if (error) {
     pendingSpaceRole = null;
-    alert('خطأ في قراءة الحساب: ' + error.message);
+    showElegantMessage('error', 'تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.');
     return;
   }
 
   if (!profile) {
     pendingSpaceRole = null;
-    alert('لم يتم العثور على بيانات حسابك.');
+    showElegantMessage('error', 'لم يتم العثور على بيانات حسابك.');
     return;
   }
 
   if (profile.account_type !== role) {
     pendingSpaceRole = null;
-    alert('اختبار رفيق 123 - هذا الفضاء غير مخصص لنوع حسابك.');
+    showElegantMessage('error', 'عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.');
     return;
   }
 
   pendingSpaceRole = null;
   closeAuth();
 
-  alert('تم الدخول بنجاح. فضاء ' +
-    (role === 'teacher' ? 'الأستاذ' :
-     role === 'parent' ? 'الولي' : 'التلميذ') +
-    '، وسنربطه بصفحته الخاصة.');
+  showElegantMessage('success', 'تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!');
 }
 function openAuth(mode = 'login') {
   authOverlay.classList.add('show');
