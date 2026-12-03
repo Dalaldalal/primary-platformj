@@ -122,6 +122,28 @@ const googleLogin = document.getElementById('googleLogin');
 const navLogin = document.getElementById('navLogin');
 const navSignup = document.getElementById('navSignup');
 const navLogout = document.getElementById('navLogout');
+document.getElementById('resendConfirmation').addEventListener('click', async () => {
+  const email = authEmail.value.trim();
+
+  if (!email) {
+    showAuthMessage('أدخلي بريدك الإلكتروني أولاً.', false);
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resend({
+    type: 'signup',
+    email,
+    options: {
+      emailRedirectTo: 'https://dalaldalal.github.io/primary-platformj/'
+    }
+  });
+
+  if (error) {
+    showAuthMessage('تعذر الإرسال: ' + error.message, false);
+  } else {
+    showAuthMessage('تم طلب رسالة تأكيد جديدة. تفقدي بريدك الإلكتروني.');
+  }
+});
 let authMode = 'login';
 
 function showAuthMessage(message, success = true) {
