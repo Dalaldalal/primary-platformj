@@ -245,43 +245,139 @@ const SUPABASE_URL = 'https://eyothhanmjfttgtehkqq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sbsMfupeiH1rOHSUcaD0og_CzTc2Tvg';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-// MIDAD multilingual interface
+// MIDAD multilingual interface - improved version
 const midadTranslations = {
   fr: {
+    "العربية": "Arabe",
     "مِداد": "MIDAD",
-    "منصتك التعليمية المتكاملة": "La plateforme éducative intégrée",
+    "منصتك التعليمية المتكاملة": "Votre plateforme éducative intégrée",
     "الرئيسية": "Accueil",
     "الفضاءات التعليمية": "Espaces éducatifs",
     "المكتبة": "Bibliothèque",
     "الأدوات الذكية": "Outils intelligents",
     "عن المنصة": "À propos",
     "تسجيل الدخول": "Connexion",
+    "إنشاء حساب": "Créer un compte",
     "إنشاء حساب ←": "Créer un compte ←",
+    "إنشاء حساب جديد": "Créer un nouveau compte",
     "تسجيل الخروج": "Déconnexion",
+    "القائمة": "Menu",
     "✦ بيئة تعليمية تجمع الجميع": "✦ Un environnement éducatif pour tous",
     "تعلّم، اكتشف،": "Apprenez, découvrez,",
     "واصنع": "et construisez",
     "مستقبلك": "votre avenir",
-    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD est une plateforme éducative qui rassemble enseignants, parents et élèves, avec des ressources et des outils pour accompagner chaque étape de l’apprentissage.",
+    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD est une plateforme éducative qui rassemble enseignants, parents et élèves, avec des ressources et des outils intelligents pour accompagner chaque étape de l’apprentissage.",
     "ابدأ رحلتك الآن ←": "Commencez maintenant ←",
     "تصفح المكتبة": "Explorer la bibliothèque",
+    "مكتبة تعليمية متجددة": "Une bibliothèque éducative évolutive",
+    "رحلتك التعليمية تبدأ هنا": "Votre parcours éducatif commence ici",
+    "كل ما تحتاجه للتعلم والتميز في مكان واحد.": "Tout ce dont vous avez besoin pour apprendre et réussir au même endroit.",
+    "الأستاذ": "Enseignant",
+    "الولي": "Parent",
+    "التلميذ": "Élève",
+    "تعلم بطريقة أفضل": "Apprenez mieux",
+    "فضاءات تعليمية": "Espaces éducatifs",
+    "مستويات دراسية": "Niveaux scolaires",
+    "مواد تعليمية": "Matières éducatives",
+    "فرص للتعلم": "Possibilités d’apprentissage",
     "فضاءاتنا التعليمية": "Nos espaces éducatifs",
     "مساحة تناسب احتياجاتك": "Un espace adapté à vos besoins",
+    "اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.": "Choisissez votre espace et profitez de contenus et de services adaptés à votre rôle dans l’apprentissage.",
     "فضاء الأستاذ": "Espace enseignant",
     "فضاء الولي": "Espace parent",
     "فضاء التلميذ": "Espace élève",
+    "موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.": "Ressources pédagogiques, préparation des cours, création d’examens, grilles d’évaluation et outils d’organisation.",
+    "تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.": "Suivez les progrès de votre enfant, accompagnez ses révisions et découvrez des activités et des conseils.",
+    "دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.": "Des leçons simples, des exercices interactifs, des jeux éducatifs et des tests pour progresser.",
     "الدخول إلى فضاء الأستاذ ←": "Accéder à l’espace enseignant ←",
     "الدخول إلى فضاء الولي ←": "Accéder à l’espace parent ←",
     "الدخول إلى فضاء التلميذ ←": "Accéder à l’espace élève ←",
     "المكتبة التعليمية": "Bibliothèque éducative",
     "المعرفة بين يديك": "Le savoir à portée de main",
+    "اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.": "Découvrez des ressources classées par niveau, matière et type de contenu.",
     "ابحث عن درس، تمرين، اختبار...": "Rechercher une leçon, un exercice, un examen...",
     "الكل": "Tout",
-    "عن المنصة": "À propos de la plateforme",
+    "التحضيري": "Préparatoire",
+    "الأولى": "Première année",
+    "الثانية": "Deuxième année",
+    "الثالثة": "Troisième année",
+    "الرابعة": "Quatrième année",
+    "الخامسة": "Cinquième année",
+    "السنة الأولى": "Première année",
+    "السنة الثانية": "Deuxième année",
+    "السنة الثالثة": "Troisième année",
+    "السنة الرابعة": "Quatrième année",
+    "السنة الخامسة": "Cinquième année",
+    "تمارين اللغة العربية": "Exercices de langue arabe",
+    "أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.": "Activités pour développer les compétences en lecture et en écriture.",
+    "اللغة العربية": "Langue arabe",
+    "تمارين": "Exercices",
+    "دروس الرياضيات": "Cours de mathématiques",
+    "مفاهيم أساسية وتطبيقات مبسطة في الحساب.": "Notions fondamentales et exercices simples de calcul.",
+    "الرياضيات": "Mathématiques",
+    "دروس": "Cours",
+    "اختبارات اللغة الفرنسية": "Tests de langue française",
+    "نماذج متنوعة للتدريب والاستعداد للتقييم.": "Différents modèles pour s’entraîner et se préparer aux évaluations.",
+    "الفرنسية": "Français",
+    "اختبارات": "Tests",
+    "ملخصات التربية الإسلامية": "Résumés d’éducation islamique",
+    "مراجعة منظمة لأهم المفاهيم والدروس.": "Révision organisée des notions et des leçons essentielles.",
+    "التربية الإسلامية": "Éducation islamique",
+    "ملخصات": "Résumés",
+    "اختبارات الرياضيات": "Tests de mathématiques",
+    "تدريبات متنوعة للتحضير للتقييمات والامتحانات.": "Exercices variés pour préparer les évaluations et les examens.",
+    "أنشطة تعليمية للتحضيري": "Activités éducatives préparatoires",
+    "أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.": "Activités ludiques pour développer l’observation, la concentration et préparer à l’école.",
+    "أنشطة": "Activités",
+    "لا توجد موارد مطابقة لعملية البحث.": "Aucune ressource ne correspond à votre recherche.",
+    "أدوات ذكية": "Outils intelligents",
+    "أنجز مهامك بسهولة": "Accomplissez vos tâches facilement",
+    "مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.": "Un ensemble d’outils pour faciliter le travail et l’apprentissage.",
     "منشئ الاختبارات": "Créateur d’évaluations",
+    "إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.": "Créer des tests et des exercices selon le niveau et la matière.",
     "شبكات التقييم": "Grilles d’évaluation",
-    "منظم الدروس": "Organisateur de cours",
+    "تنظيم تقييم المكتسبات ومتابعة النتائج.": "Organiser l’évaluation des acquis et suivre les résultats.",
+    "منظم الدروس": "Planificateur de cours",
+    "تخطيط الدروس والأنشطة ومتابعة الإنجاز.": "Planifier les cours et les activités et suivre leur réalisation.",
     "الألعاب التعليمية": "Jeux éducatifs",
+    "أنشطة تفاعلية تجعل التعلم أكثر متعة.": "Des activités interactives pour rendre l’apprentissage plus amusant.",
+    "عن المنصة": "À propos de la plateforme",
+    "مِداد منصة تعليمية متكاملة تجمع الموارد والخدمات والأدوات التعليمية لجميع المستويات الدراسية، وترافق الأستاذ والولي والتلميذ والمؤسسات في رحلة التعلم.": "MIDAD est une plateforme éducative qui rassemble des ressources, des services et des outils pour tous les niveaux scolaires et accompagne les enseignants, les parents, les élèves et les établissements.",
+    "روابط سريعة": "Liens rapides",
+    "فضاءات المنصة": "Espaces de la plateforme",
+    "جميع الحقوق محفوظة": "Tous droits réservés",
+    "مرحباً بك في مِداد": "Bienvenue sur MIDAD",
+    "حسابك هو بوابتك إلى فضائك التعليمي": "Votre compte est la porte d’accès à votre espace éducatif",
+    "الاسم الكامل": "Nom complet",
+    "أدخل اسمك الكامل": "Entrez votre nom complet",
+    "نوع الحساب": "Type de compte",
+    "أستاذ": "Enseignant",
+    "ولي": "Parent",
+    "تلميذ": "Élève",
+    "البريد الإلكتروني": "Adresse e-mail",
+    "كلمة المرور": "Mot de passe",
+    "ثمانية أحرف على الأقل": "Huit caractères minimum",
+    "نسيت كلمة المرور؟": "Mot de passe oublié ?",
+    "أدخلي بريدك الإلكتروني أولاً.": "Veuillez d’abord saisir votre adresse e-mail.",
+    "استعادة كلمة المرور": "Récupération du mot de passe",
+    "أدخلي بريدك الإلكتروني وسنرسل لك رابط الاستعادة": "Saisissez votre e-mail pour recevoir un lien de récupération.",
+    "جارٍ إرسال رابط الاستعادة...": "Envoi du lien de récupération...",
+    "تم طلب رابط الاستعادة. تفقدي بريدك الإلكتروني والرسائل غير المرغوب فيها.": "La demande a été envoyée. Vérifiez votre boîte e-mail et vos courriers indésirables.",
+    "تعذر إرسال رابط الاستعادة: ": "Impossible d’envoyer le lien de récupération : ",
+    "إعادة إرسال رسالة التأكيد": "Renvoyer l’e-mail de confirmation",
+    "تم طلب رسالة تأكيد جديدة. تفقدي بريدك الإلكتروني.": "Un nouvel e-mail de confirmation a été demandé. Vérifiez votre boîte e-mail.",
+    "تعذر الإرسال: ": "Échec de l’envoi : ",
+    "أو": "Ou",
+    "المتابعة باستخدام Google": "Continuer avec Google",
+    "بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.": "En créant un compte, vous acceptez les conditions d’utilisation et la politique de confidentialité.",
+    "أدخلي كلمة المرور الجديدة": "Saisissez le nouveau mot de passe",
+    "أعيدي إدخال كلمة المرور": "Confirmez le nouveau mot de passe",
+    "تأكيد كلمة المرور": "Confirmer le mot de passe",
+    "حفظ كلمة المرور الجديدة": "Enregistrer le nouveau mot de passe",
+    "العودة إلى تسجيل الدخول": "Retour à la connexion",
+    "تم بنجاح": "Terminé avec succès",
+    "تنبيه": "Attention",
+    "حسناً": "OK",
     "مرحباً بك في فضاء الأستاذ 👩‍🏫": "Bienvenue dans l’espace enseignant 👩‍🏫",
     "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "Tous vos outils pédagogiques et votre organisation au même endroit.",
     "العودة إلى الصفحة الرئيسية": "Retour à l’accueil",
@@ -291,28 +387,56 @@ const midadTranslations = {
     "الاختبارات والفروض": "Examens et devoirs",
     "تقييم المكتسبات": "Évaluation des acquis",
     "نتائج التلاميذ": "Résultats des élèves",
-    "إرسال مورد تعليمي": "Envoyer une ressource",
+    "إرسال مورد تعليمي": "Envoyer une ressource éducative",
     "ملفي الشخصي": "Mon profil",
-    "لوحة التحكم الرئيسية": "Tableau de bord",
+    "لوحة التحكم الرئيسية": "Tableau de bord principal",
     "مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.": "Bienvenue ! Accédez ici à tous vos outils pédagogiques.",
-    "تم بنجاح": "Terminé avec succès",
-    "تنبيه": "Attention",
-    "حسناً": "OK",
-    "حسابك هو بوابتك إلى فضائك التعليمي": "Votre compte est la porte d’accès à votre espace éducatif",
-    "إنشاء حساب": "Créer un compte",
-    "الاسم الكامل": "Nom complet",
-    "أستاذ": "Enseignant",
-    "ولي": "Parent",
-    "تلميذ": "Élève",
-    "البريد الإلكتروني": "Adresse e-mail",
-    "كلمة المرور": "Mot de passe",
-    "نسيت كلمة المرور؟": "Mot de passe oublié ?",
-    "المتابعة باستخدام Google": "Continuer avec Google",
-    "إعادة إرسال رسالة التأكيد": "Renvoyer l’e-mail de confirmation",
-    "رفيقك في كل خطوة تعليمية": "Votre partenaire à chaque étape éducative",
-    "نتعلّم • نبدع • نرتقي": "Apprendre • Créer • Progresser"
+    "هنا سنضيف الأقسام وننظم قوائم التلاميذ.": "Vous pourrez ici ajouter des classes et organiser les listes d’élèves.",
+    "هنا سنجهز أدوات إنشاء أوراق العمل وتنظيمها.": "Les outils de création et d’organisation des fiches seront disponibles ici.",
+    "هنا سنبني منشئ الاختبارات والفروض.": "Le créateur de tests et d’examens sera disponible ici.",
+    "هنا سنضيف شبكات تقييم مكتسبات التلاميذ.": "Les grilles d’évaluation des acquis seront ajoutées ici.",
+    "هنا ستظهر الموارد التعليمية المتاحة للأستاذ.": "Les ressources éducatives disponibles pour l’enseignant apparaîtront ici.",
+    "هنا سنعرض نتائج التلاميذ بعد ربطها بالبيانات.": "Les résultats des élèves seront affichés ici après leur connexion aux données.",
+    "هنا سنضيف نموذج إرسال الموارد للمراجعة والنشر.": "Un formulaire d’envoi des ressources pour vérification et publication sera ajouté ici.",
+    "هنا ستظهر معلومات حساب الأستاذ وإعداداته.": "Les informations et paramètres du compte enseignant apparaîtront ici.",
+    "أقسامي": "Mes classes",
+    "تنظيم الأقسام والتلاميذ.": "Organisation des classes et des élèves.",
+    "إعداد وتنظيم أوراق العمل.": "Créer et organiser les fiches d’exercices.",
+    "الاختبارات": "Examens",
+    "إعداد الفروض والاختبارات.": "Préparer les devoirs et les examens.",
+    "التقييم": "Évaluation",
+    "متابعة مكتسبات التلاميذ.": "Suivre les acquis des élèves.",
+    "المكتبة": "Bibliothèque",
+    "تصفح الموارد التعليمية.": "Consulter les ressources éducatives.",
+    "النتائج": "Résultats",
+    "متابعة النتائج الدراسية.": "Suivre les résultats scolaires.",
+    "تم إنشاء الحساب وحفظ بياناتك بنجاح.": "Votre compte a été créé et vos données ont été enregistrées.",
+    "تم إنشاء الحساب. افتحي رسالة التأكيد التي وصلتك إلى البريد الإلكتروني، ثم سجّلي الدخول.": "Votre compte a été créé. Ouvrez l’e-mail de confirmation, puis connectez-vous.",
+    "جارٍ إنشاء الحساب...": "Création du compte...",
+    "جارٍ تسجيل الدخول...": "Connexion en cours...",
+    "تم تسجيل الدخول بنجاح. مرحباً بك!": "Connexion réussie. Bienvenue !",
+    "تم تسجيل الخروج بنجاح. نراك قريباً!": "Déconnexion réussie. À bientôt !",
+    "يرجى إدخال الاسم الكامل.": "Veuillez saisir votre nom complet.",
+    "كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.": "Le mot de passe doit contenir au moins 8 caractères.",
+    "كلمة المرور يجب أن تكون 8 أحرف على الأقل.": "Le mot de passe doit contenir au moins 8 caractères.",
+    "كلمتا المرور غير متطابقتين.": "Les deux mots de passe ne correspondent pas.",
+    "جارٍ حفظ كلمة المرور...": "Enregistrement du mot de passe...",
+    "تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.": "Le mot de passe a été modifié. Vous pouvez maintenant vous connecter.",
+    "تعذر تغيير كلمة المرور: ": "Impossible de modifier le mot de passe : ",
+    "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Adresse e-mail ou mot de passe incorrect.",
+    "يجب تأكيد بريدك الإلكتروني أولاً من الرسالة المرسلة إليك.": "Veuillez d’abord confirmer votre adresse e-mail.",
+    "هذا البريد مسجل من قبل. جرّبي تسجيل الدخول.": "Cette adresse e-mail est déjà enregistrée. Essayez de vous connecter.",
+    "حدث خطأ غير متوقع.": "Une erreur inattendue s’est produite.",
+    "تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.": "Impossible de vérifier les données de votre compte. Veuillez réessayer.",
+    "لم يتم العثور على بيانات حسابك.": "Les données de votre compte sont introuvables.",
+    "عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.": "Désolé, cet espace n’est pas destiné à votre type de compte. Veuillez choisir l’espace approprié.",
+    "تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!": "Votre compte a été vérifié. Bienvenue dans votre espace éducatif !",
+    "تعذر تسجيل Google. تأكدي من تفعيل Google Provider وإعداد Redirect URLs في Supabase. ": "Impossible de lancer Google. Vérifiez l’activation du fournisseur Google et les URL de redirection dans Supabase. ",
+    "تعذر تسجيل الخروج: ": "Impossible de se déconnecter : "
   },
+
   en: {
+    "العربية": "Arabic",
     "مِداد": "MIDAD",
     "منصتك التعليمية المتكاملة": "Your Complete Learning Platform",
     "الرئيسية": "Home",
@@ -321,34 +445,129 @@ const midadTranslations = {
     "الأدوات الذكية": "Smart Tools",
     "عن المنصة": "About",
     "تسجيل الدخول": "Log in",
+    "إنشاء حساب": "Create Account",
     "إنشاء حساب ←": "Create Account ←",
+    "إنشاء حساب جديد": "Create New Account",
     "تسجيل الخروج": "Log out",
+    "القائمة": "Menu",
     "✦ بيئة تعليمية تجمع الجميع": "✦ A Learning Environment for Everyone",
     "تعلّم، اكتشف،": "Learn, discover,",
     "واصنع": "and shape",
     "مستقبلك": "your future",
-    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD is an integrated educational platform bringing together teachers, parents, and students, with learning resources and smart tools to support every step of the learning journey.",
+    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD is an integrated learning platform bringing together teachers, parents, and students, with educational resources and smart tools to support every step of the learning journey.",
     "ابدأ رحلتك الآن ←": "Start Your Journey ←",
     "تصفح المكتبة": "Explore the Library",
+    "مكتبة تعليمية متجددة": "An Evolving Learning Library",
+    "رحلتك التعليمية تبدأ هنا": "Your Learning Journey Starts Here",
+    "كل ما تحتاجه للتعلم والتميز في مكان واحد.": "Everything you need to learn and succeed in one place.",
+    "الأستاذ": "Teacher",
+    "الولي": "Parent",
+    "التلميذ": "Student",
+    "تعلم بطريقة أفضل": "Learn Better",
+    "فضاءات تعليمية": "Learning Spaces",
+    "مستويات دراسية": "School Levels",
+    "مواد تعليمية": "Learning Subjects",
+    "فرص للتعلم": "Learning Opportunities",
     "فضاءاتنا التعليمية": "Our Learning Spaces",
     "مساحة تناسب احتياجاتك": "A Space for Your Needs",
+    "اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.": "Choose your space and enjoy content and services designed for your role in education.",
     "فضاء الأستاذ": "Teacher Space",
     "فضاء الولي": "Parent Space",
     "فضاء التلميذ": "Student Space",
+    "موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.": "Teaching resources, lesson preparation, test creation, assessment grids, and work organization tools.",
+    "تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.": "Track your child's progress, help with revision, and discover activities and tips for home learning.",
+    "دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.": "Simple lessons, interactive exercises, educational games, and tests to help you improve.",
     "الدخول إلى فضاء الأستاذ ←": "Enter Teacher Space ←",
     "الدخول إلى فضاء الولي ←": "Enter Parent Space ←",
     "الدخول إلى فضاء التلميذ ←": "Enter Student Space ←",
     "المكتبة التعليمية": "Learning Library",
     "المعرفة بين يديك": "Knowledge at Your Fingertips",
+    "اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.": "Explore learning resources organized by level, subject, and content type.",
     "ابحث عن درس، تمرين، اختبار...": "Search for a lesson, exercise, or test...",
     "الكل": "All",
-    "عن المنصة": "About the Platform",
+    "التحضيري": "Preparatory",
+    "الأولى": "First Year",
+    "الثانية": "Second Year",
+    "الثالثة": "Third Year",
+    "الرابعة": "Fourth Year",
+    "الخامسة": "Fifth Year",
+    "السنة الأولى": "First Year",
+    "السنة الثانية": "Second Year",
+    "السنة الثالثة": "Third Year",
+    "السنة الرابعة": "Fourth Year",
+    "السنة الخامسة": "Fifth Year",
+    "تمارين اللغة العربية": "Arabic Language Exercises",
+    "أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.": "Activities and exercises to develop reading and writing skills.",
+    "اللغة العربية": "Arabic Language",
+    "تمارين": "Exercises",
+    "دروس الرياضيات": "Mathematics Lessons",
+    "مفاهيم أساسية وتطبيقات مبسطة في الحساب.": "Basic concepts and simple arithmetic exercises.",
+    "الرياضيات": "Mathematics",
+    "دروس": "Lessons",
+    "اختبارات اللغة الفرنسية": "French Language Tests",
+    "نماذج متنوعة للتدريب والاستعداد للتقييم.": "Various practice tests to prepare for assessments.",
+    "الفرنسية": "French",
+    "اختبارات": "Tests",
+    "ملخصات التربية الإسلامية": "Islamic Education Summaries",
+    "مراجعة منظمة لأهم المفاهيم والدروس.": "Organized revision of key concepts and lessons.",
+    "التربية الإسلامية": "Islamic Education",
+    "ملخصات": "Summaries",
+    "اختبارات الرياضيات": "Mathematics Tests",
+    "تدريبات متنوعة للتحضير للتقييمات والامتحانات.": "Various exercises to prepare for assessments and exams.",
+    "أنشطة تعليمية للتحضيري": "Preparatory Learning Activities",
+    "أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.": "Fun activities that develop observation and concentration and prepare children for school.",
+    "أنشطة": "Activities",
+    "لا توجد موارد مطابقة لعملية البحث.": "No resources match your search.",
+    "أدوات ذكية": "Smart Tools",
+    "أنجز مهامك بسهولة": "Get Things Done Easily",
+    "مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.": "A collection of tools to make teaching and learning easier.",
     "منشئ الاختبارات": "Test Creator",
+    "إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.": "Create tests and exercises organized by level and subject.",
     "شبكات التقييم": "Assessment Grids",
+    "تنظيم تقييم المكتسبات ومتابعة النتائج.": "Organize learning assessments and track results.",
     "منظم الدروس": "Lesson Planner",
+    "تخطيط الدروس والأنشطة ومتابعة الإنجاز.": "Plan lessons and activities and track progress.",
     "الألعاب التعليمية": "Educational Games",
+    "أنشطة تفاعلية تجعل التعلم أكثر متعة.": "Interactive activities that make learning more enjoyable.",
+    "عن المنصة": "About the Platform",
+    "مِداد منصة تعليمية متكاملة تجمع الموارد والخدمات والأدوات التعليمية لجميع المستويات الدراسية، وترافق الأستاذ والولي والتلميذ والمؤسسات في رحلة التعلم.": "MIDAD is an integrated learning platform providing resources, services, and educational tools for all school levels, supporting teachers, parents, students, and institutions throughout the learning journey.",
+    "روابط سريعة": "Quick Links",
+    "فضاءات المنصة": "Platform Spaces",
+    "جميع الحقوق محفوظة": "All Rights Reserved",
+    "مرحباً بك في مِداد": "Welcome to MIDAD",
+    "حسابك هو بوابتك إلى فضائك التعليمي": "Your account is your gateway to your learning space",
+    "الاسم الكامل": "Full Name",
+    "أدخل اسمك الكامل": "Enter your full name",
+    "نوع الحساب": "Account Type",
+    "أستاذ": "Teacher",
+    "ولي": "Parent",
+    "تلميذ": "Student",
+    "البريد الإلكتروني": "Email Address",
+    "كلمة المرور": "Password",
+    "ثمانية أحرف على الأقل": "At least 8 characters",
+    "نسيت كلمة المرور؟": "Forgot Password?",
+    "أدخلي بريدك الإلكتروني أولاً.": "Please enter your email address first.",
+    "استعادة كلمة المرور": "Password Recovery",
+    "أدخلي بريدك الإلكتروني وسنرسل لك رابط الاستعادة": "Enter your email and we will send you a recovery link.",
+    "جارٍ إرسال رابط الاستعادة...": "Sending recovery link...",
+    "تم طلب رابط الاستعادة. تفقدي بريدك الإلكتروني والرسائل غير المرغوب فيها.": "The recovery link has been requested. Check your inbox and spam folder.",
+    "تعذر إرسال رابط الاستعادة: ": "Unable to send recovery link: ",
+    "إعادة إرسال رسالة التأكيد": "Resend Confirmation Email",
+    "تم طلب رسالة تأكيد جديدة. تفقدي بريدك الإلكتروني.": "A new confirmation email has been requested. Check your inbox.",
+    "تعذر الإرسال: ": "Unable to send: ",
+    "أو": "Or",
+    "المتابعة باستخدام Google": "Continue with Google",
+    "بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.": "By creating an account, you agree to the Terms of Use and Privacy Policy.",
+    "أدخلي كلمة المرور الجديدة": "Enter your new password",
+    "أعيدي إدخال كلمة المرور": "Re-enter your password",
+    "تأكيد كلمة المرور": "Confirm Password",
+    "حفظ كلمة المرور الجديدة": "Save New Password",
+    "العودة إلى تسجيل الدخول": "Back to Log In",
+    "تم بنجاح": "Success",
+    "تنبيه": "Notice",
+    "حسناً": "OK",
     "مرحباً بك في فضاء الأستاذ 👩‍🏫": "Welcome to Teacher Space 👩‍🏫",
-    "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "All your teaching tools and organization in one place.",
+    "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "All your teaching tools and work organization in one place.",
     "العودة إلى الصفحة الرئيسية": "Back to Home",
     "القائمة الرئيسية": "Main Menu",
     "أقسامي وتلاميذي": "My Classes and Students",
@@ -360,45 +579,78 @@ const midadTranslations = {
     "ملفي الشخصي": "My Profile",
     "لوحة التحكم الرئيسية": "Main Dashboard",
     "مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.": "Welcome! Access all your educational tools here.",
-    "تم بنجاح": "Success",
-    "تنبيه": "Notice",
-    "حسناً": "OK",
-    "حسابك هو بوابتك إلى فضائك التعليمي": "Your account is your gateway to your learning space",
-    "إنشاء حساب": "Create Account",
-    "الاسم الكامل": "Full Name",
-    "أستاذ": "Teacher",
-    "ولي": "Parent",
-    "تلميذ": "Student",
-    "البريد الإلكتروني": "Email Address",
-    "كلمة المرور": "Password",
-    "نسيت كلمة المرور؟": "Forgot Password?",
-    "المتابعة باستخدام Google": "Continue with Google",
-    "إعادة إرسال رسالة التأكيد": "Resend Confirmation Email",
-    "رفيقك في كل خطوة تعليمية": "Your Partner in Every Learning Step",
-    "نتعلّم • نبدع • نرتقي": "Learn • Create • Progress"
+    "هنا سنضيف الأقسام وننظم قوائم التلاميذ.": "You will be able to add classes and organize student lists here.",
+    "هنا سنجهز أدوات إنشاء أوراق العمل وتنظيمها.": "Worksheet creation and organization tools will be available here.",
+    "هنا سنبني منشئ الاختبارات والفروض.": "The test and exam creator will be available here.",
+    "هنا سنضيف شبكات تقييم مكتسبات التلاميذ.": "Student learning assessment grids will be added here.",
+    "هنا ستظهر الموارد التعليمية المتاحة للأستاذ.": "Educational resources available to teachers will appear here.",
+    "هنا سنعرض نتائج التلاميذ بعد ربطها بالبيانات.": "Student results will appear here once connected to the data.",
+    "هنا سنضيف نموذج إرسال الموارد للمراجعة والنشر.": "A resource submission form for review and publishing will be added here.",
+    "هنا ستظهر معلومات حساب الأستاذ وإعداداته.": "Teacher account information and settings will appear here.",
+    "أقسامي": "My Classes",
+    "تنظيم الأقسام والتلاميذ.": "Organize classes and students.",
+    "إعداد وتنظيم أوراق العمل.": "Create and organize worksheets.",
+    "الاختبارات": "Tests",
+    "إعداد الفروض والاختبارات.": "Prepare assignments and tests.",
+    "التقييم": "Assessment",
+    "متابعة مكتسبات التلاميذ.": "Track student learning progress.",
+    "تصفح الموارد التعليمية.": "Browse educational resources.",
+    "النتائج": "Results",
+    "متابعة النتائج الدراسية.": "Track academic results.",
+    "تم إنشاء الحساب وحفظ بياناتك بنجاح.": "Your account was created and your information was saved successfully.",
+    "تم إنشاء الحساب. افتحي رسالة التأكيد التي وصلتك إلى البريد الإلكتروني، ثم سجّلي الدخول.": "Your account has been created. Open the confirmation email, then log in.",
+    "جارٍ إنشاء الحساب...": "Creating account...",
+    "جارٍ تسجيل الدخول...": "Logging in...",
+    "تم تسجيل الدخول بنجاح. مرحباً بك!": "Logged in successfully. Welcome!",
+    "تم تسجيل الخروج بنجاح. نراك قريباً!": "Logged out successfully. See you soon!",
+    "يرجى إدخال الاسم الكامل.": "Please enter your full name.",
+    "كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.": "Password must contain at least 8 characters.",
+    "كلمة المرور يجب أن تكون 8 أحرف على الأقل.": "Password must be at least 8 characters.",
+    "كلمتا المرور غير متطابقتين.": "The passwords do not match.",
+    "جارٍ حفظ كلمة المرور...": "Saving password...",
+    "تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.": "Password changed successfully. You can now log in.",
+    "تعذر تغيير كلمة المرور: ": "Unable to change password: ",
+    "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Incorrect email address or password.",
+    "يجب تأكيد بريدك الإلكتروني أولاً من الرسالة المرسلة إليك.": "Please confirm your email address first using the message sent to you.",
+    "هذا البريد مسجل من قبل. جرّبي تسجيل الدخول.": "This email is already registered. Try logging in.",
+    "حدث خطأ غير متوقع.": "An unexpected error occurred.",
+    "تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.": "Unable to verify your account information. Please try again.",
+    "لم يتم العثور على بيانات حسابك.": "Your account information could not be found.",
+    "عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.": "Sorry, this space is not intended for your account type. Please choose the correct space.",
+    "تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!": "Your account has been verified. Welcome to your learning space!",
+    "تعذر تسجيل Google. تأكدي من تفعيل Google Provider وإعداد Redirect URLs في Supabase. ": "Unable to start Google sign-in. Check that Google Provider and Redirect URLs are configured in Supabase. ",
+    "تعذر تسجيل الخروج: ": "Unable to log out: "
   }
 };
 
 const midadOriginalTexts = new WeakMap();
+let midadObserver = null;
 
 function applyMidadLanguage(language) {
   const lang = ['ar', 'fr', 'en'].includes(language) ? language : 'ar';
   const dictionary = midadTranslations[lang] || {};
 
+  // Stop the observer while translating to avoid repeated updates.
+  if (midadObserver) midadObserver.disconnect();
+
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
 
   const switcher = document.getElementById('languageSwitcher');
-  if (switcher && switcher.value !== lang) switcher.value = lang;
+  if (switcher && switcher.value !== lang) {
+    switcher.value = lang;
+  }
 
+  // Translate all normal text nodes, including dynamically created content.
   const walker = document.createTreeWalker(
     document.body,
     NodeFilter.SHOW_TEXT
   );
 
   let node;
-  while (node = walker.nextNode()) {
+  while ((node = walker.nextNode())) {
     if (!midadOriginalTexts.has(node)) {
       midadOriginalTexts.set(node, node.nodeValue);
     }
@@ -406,43 +658,98 @@ function applyMidadLanguage(language) {
     const original = midadOriginalTexts.get(node);
     const trimmed = original.trim();
 
+    if (!trimmed) continue;
+
     if (lang === 'ar') {
       node.nodeValue = original;
     } else if (dictionary[trimmed]) {
-      node.nodeValue = original.replace(trimmed, dictionary[trimmed]);
+      const start = original.indexOf(trimmed);
+      node.nodeValue =
+        original.substring(0, start) +
+        dictionary[trimmed] +
+        original.substring(start + trimmed.length);
     }
   }
 
-  document.querySelectorAll('[placeholder]').forEach(element => {
-    if (!element.dataset.originalPlaceholder) {
-      element.dataset.originalPlaceholder = element.placeholder;
-    }
-    element.placeholder = lang === 'ar'
-      ? element.dataset.originalPlaceholder
-      : (dictionary[element.dataset.originalPlaceholder] || element.dataset.originalPlaceholder);
+  // Translate placeholders, accessibility labels and titles.
+  document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(element => {
+    ['placeholder', 'aria-label', 'title'].forEach(attribute => {
+      if (!element.hasAttribute(attribute)) return;
+
+      const dataName = 'original' + attribute.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+
+      if (!element.dataset[dataName]) {
+        element.dataset[dataName] = element.getAttribute(attribute);
+      }
+
+      const original = element.dataset[dataName];
+
+      element.setAttribute(
+        attribute,
+        lang === 'ar' ? original : (dictionary[original] || original)
+      );
+    });
   });
 
-  document.querySelectorAll('[aria-label]').forEach(element => {
-    if (!element.dataset.originalAria) {
-      element.dataset.originalAria = element.getAttribute('aria-label');
+  // Translate input button values when present.
+  document.querySelectorAll('input[type="button"], input[type="submit"]').forEach(element => {
+    if (!element.dataset.originalValue) {
+      element.dataset.originalValue = element.value;
     }
-    element.setAttribute('aria-label',
-      lang === 'ar' ? element.dataset.originalAria :
-      (dictionary[element.dataset.originalAria] || element.dataset.originalAria)
-    );
+
+    element.value = lang === 'ar'
+      ? element.dataset.originalValue
+      : (dictionary[element.dataset.originalValue] || element.dataset.originalValue);
   });
+
+  // Update the direction of the teacher dashboard and authentication window.
+  const authBox = document.querySelector('.auth-box');
+  if (authBox) authBox.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const teacherDashboard = document.getElementById('teacherDashboard');
+  if (teacherDashboard) {
+    teacherDashboard.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  // Save the selected interface language.
+  try {
+    localStorage.setItem('midad_language', lang);
+  } catch (error) {
+    console.warn('Could not save language preference.');
+  }
+
+  // Observe new content after translation is complete.
+  if (midadObserver) {
+    midadObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
 }
 
+// Language selector
 document.getElementById('languageSwitcher').addEventListener('change', event => {
   applyMidadLanguage(event.target.value);
 });
 
-applyMidadLanguage('ar');
+// Restore the last selected language.
+let savedMidadLanguage = 'ar';
+try {
+  savedMidadLanguage = localStorage.getItem('midad_language') || 'ar';
+} catch (error) {
+  savedMidadLanguage = 'ar';
+}
 
-// Translate content added later, such as teacher dashboard sections
-const midadObserver = new MutationObserver(() => {
-  const lang = document.getElementById('languageSwitcher')?.value || 'ar';
-  if (lang !== 'ar') applyMidadLanguage(lang);
+applyMidadLanguage(savedMidadLanguage);
+
+// Automatically translate content added later by JavaScript.
+midadObserver = new MutationObserver(() => {
+  const switcher = document.getElementById('languageSwitcher');
+  const currentLanguage = switcher ? switcher.value : 'ar';
+
+  if (currentLanguage !== 'ar') {
+    applyMidadLanguage(currentLanguage);
+  }
 });
 
 midadObserver.observe(document.body, {
