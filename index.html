@@ -60,7 +60,29 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 <footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="brand"><div class="brand-icon">ر</div><div class="brand-name">رفيق الابتدائي<small>منصتك التعليمية المتكاملة</small></div></div><p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div><div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div></div><div class="copyright">© 2026 رفيق الابتدائي — جميع الحقوق محفوظة</div></div></footer>
 <div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">ر</div><h2>مرحباً بك في رفيق الابتدائي</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
 <div class="auth-tabs"><button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button><button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button></div>
-<form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option></select></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button></form>
+<form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option></select></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button><button type="button" id="forgotPassword"
+style="display:block;width:100%;border:0;background:none;color:#168b89;font-size:11px;font-weight:800;margin-top:12px">
+نسيت كلمة المرور؟
+</button></form>
+<form id="recoveryForm" hidden>
+  <div class="auth-field">
+    <label for="newPassword">كلمة المرور الجديدة</label>
+    <input id="newPassword" type="password"
+      minlength="8" required autocomplete="new-password"
+      placeholder="أدخلي كلمة المرور الجديدة">
+  </div>
+
+  <div class="auth-field">
+    <label for="confirmNewPassword">تأكيد كلمة المرور</label>
+    <input id="confirmNewPassword" type="password"
+      minlength="8" required autocomplete="new-password"
+      placeholder="أعيدي إدخال كلمة المرور">
+  </div>
+
+  <button class="auth-submit" type="submit">
+    حفظ كلمة المرور الجديدة
+  </button>
+</form>
 <button class="google-btn" id="resendConfirmation" type="button" style="margin-top:10px">
 إعادة إرسال رسالة التأكيد
 </button>
@@ -122,6 +144,33 @@ const googleLogin = document.getElementById('googleLogin');
 const navLogin = document.getElementById('navLogin');
 const navSignup = document.getElementById('navSignup');
 const navLogout = document.getElementById('navLogout');
+const forgotPassword = document.getElementById('forgotPassword');
+
+forgotPassword.addEventListener('click', async () => {
+  const email = authEmail.value.trim();
+
+  if (!email) {
+    showAuthMessage('أدخلي بريدك الإلكتروني أولاً.', false);
+    authEmail.focus();
+    return;
+  }
+
+  forgotPassword.disabled = true;
+  forgotPassword.textContent = 'جارٍ إرسال الرابط...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://dalaldalal.github.io/primary-platformj/'
+  });
+
+  if (error) {
+    showAuthMessage('تعذر إرسال رسالة الاستعادة: ' + error.message, false);
+  } else {
+    showAuthMessage('إذا كان البريد مسجلاً، ستصلك رسالة لاستعادة كلمة المرور. تفقدي صندوق الوارد والرسائل غير المرغوب فيها.');
+  }
+
+  forgotPassword.disabled = false;
+  forgotPassword.textContent = 'نسيت كلمة المرور؟';
+});
 document.getElementById('resendConfirmation').addEventListener('click', async () => {
   const email = authEmail.value.trim();
 
@@ -274,6 +323,72 @@ authForm.addEventListener('submit', async event => {
   else await loginUser();
 });
 
+const recoveryForm = document.getElementById('recoveryForm');
+
+recoveryForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const newPassword = document.getElementById('newPassword').value;
+  const confirmPassword = document.getElementById('confirmNewPassword').value;
+  const submitButton = recoveryForm.querySelector('button[type="submit"]');
+
+  if (newPassword.length < 8) {
+    showAuthMessage('كلمة المرور يجب أن تكون 8 أحرف على الأقل.', false);
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showAuthMessage('كلمتا المرور غير متطابقتين.', false);
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'جارٍ حفظ كلمة المرور...';
+
+  try {
+    const { error } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    let successMessage = 'تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.';
+
+    const { error: signOutError } = await supabaseClient.auth.signOut();
+
+    if (signOutError) {
+      successMessage = 'تم تغيير كلمة المرور بنجاح، لكن تعذر إنهاء الجلسة تلقائياً.';
+    }
+
+    recoveryForm.hidden = true;
+    authForm.hidden = false;
+
+    document.getElementById('resendConfirmation').hidden = false;
+    googleLogin.hidden = false;
+    document.querySelector('.auth-divider').hidden = false;
+    authTabs.forEach(tab => tab.hidden = false);
+
+    document.querySelector('.auth-heading h2').textContent =
+      'مرحباً بك في رفيق الابتدائي';
+
+    document.querySelector('.auth-heading p').textContent =
+      'حسابك هو بوابتك إلى فضائك التعليمي';
+
+    setAuthMode('login');
+    showAuthMessage(successMessage, true);
+
+  } catch (error) {
+    console.error('Password recovery error:', error);
+    showAuthMessage(
+      'تعذر تغيير كلمة المرور: ' + (error.message || 'تحققي من اتصال الإنترنت وحاولي مجدداً.'),
+      false
+    );
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'حفظ كلمة المرور الجديدة';
+  }
+});
+
 // Google OAuth. Enable Google provider and configure redirect URLs in Supabase first.
 googleLogin.addEventListener('click', async () => {
   googleLogin.disabled = true;
@@ -311,8 +426,21 @@ async function logoutUser() {
   const { data, error } = await supabaseClient.auth.getSession();
   if (error) console.error('Session restore error:', error);
   await refreshAuthUI(data?.session?.user || null);
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
     refreshAuthUI(session?.user || null);
+
+    if (event === 'PASSWORD_RECOVERY') {
+      authOverlay.classList.add('show');
+      authForm.hidden = true;
+      document.getElementById('recoveryForm').hidden = false;
+      document.getElementById('resendConfirmation').hidden = true;
+      googleLogin.hidden = true;
+      document.querySelector('.auth-divider').hidden = true;
+      authTabs.forEach(tab => tab.hidden = true);
+
+      document.querySelector('.auth-heading h2').textContent = 'تعيين كلمة مرور جديدة';
+      document.querySelector('.auth-heading p').textContent = 'أدخلي كلمة المرور الجديدة لحسابك';
+    }
   });
 })();
 </script>
