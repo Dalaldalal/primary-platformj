@@ -63,11 +63,11 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 <form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option></select></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button></form>
 <div class="auth-divider">أو</div><button class="google-btn" id="googleLogin" type="button">🌐 المتابعة باستخدام Google</button><div class="auth-message" id="authMessage" role="status"></div><p class="auth-note">بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.</p></div></div>
 <script>
+// Mobile navigation
 // Supabase connection: use only the public publishable key in browser code.
 const SUPABASE_URL = 'https://eyothhanmjfttgtehkqq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sbsMfupeiH1rOHSUcaD0og_CzTc2Tvg';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
 // Mobile navigation
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
@@ -78,7 +78,7 @@ menuToggle.addEventListener('click', () => {
 navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   navLinks.classList.remove('show'); menuToggle.textContent = '☰';
 }));
-
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 // Library search and filters
 const searchInput = document.getElementById('resourceSearch');
 const resourceCards = [...document.querySelectorAll('.resource-card')];
