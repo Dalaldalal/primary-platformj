@@ -61,6 +61,9 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 <div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">ر</div><h2>مرحباً بك في رفيق الابتدائي</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
 <div class="auth-tabs"><button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button><button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button></div>
 <form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option></select></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button></form>
+<button class="google-btn" id="resendConfirmation" type="button" style="margin-top:10px">
+إعادة إرسال رسالة التأكيد
+</button>
 <div class="auth-divider">أو</div><button class="google-btn" id="googleLogin" type="button">🌐 المتابعة باستخدام Google</button><div class="auth-message" id="authMessage" role="status"></div><p class="auth-note">بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.</p></div></div>
 <script>
 // Mobile navigation
@@ -293,4 +296,3 @@ async function logoutUser() {
 </script>
 </body>
 </html>
-
