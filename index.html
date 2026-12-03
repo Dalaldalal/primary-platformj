@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10283b">
-<title>رفيق الابتدائي | منصتك التعليمية المتكاملة</title>
+<title>مِداد MIDAD | منصة المعرفة والتعلّم</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -95,14 +95,21 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 </head>
 <body>
 <header><div class="container navbar">
-<a href="#home" class="brand"><div class="brand-icon">ر</div><div class="brand-name">رفيق الابتدائي<small>منصتك التعليمية المتكاملة</small></div></a>
+<a href="#home" class="brand"><div class="brand-icon">م</div><div class="brand-name">مِداد<small>منصتك التعليمية المتكاملة</small></div></a>
 <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
 <ul class="nav-links" id="navLinks"><li><a href="#home">الرئيسية</a></li><li><a href="#spaces">الفضاءات التعليمية</a></li><li><a href="#library">المكتبة</a></li><li><a href="#tools">الأدوات الذكية</a></li><li><a href="#about">عن المنصة</a></li></ul>
-<div class="nav-actions"><button class="btn btn-outline" id="navLogin" onclick="openAuth('login')">تسجيل الدخول</button><button class="btn btn-gold" id="navSignup" onclick="openAuth('signup')">إنشاء حساب ←</button><button class="btn btn-outline" id="navLogout" style="display:none" onclick="logoutUser()">تسجيل الخروج</button></div>
+<div class="nav-actions">
+<select id="languageSwitcher" aria-label="لغة الموقع"
+style="background:#193b50;color:white;border:1px solid #ffffff55;border-radius:9px;padding:8px;font-size:11px;max-width:105px">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+<button class="btn btn-outline" id="navLogin" onclick="openAuth('login')">تسجيل الدخول</button><button class="btn btn-gold" id="navSignup" onclick="openAuth('signup')">إنشاء حساب ←</button><button class="btn btn-outline" id="navLogout" style="display:none" onclick="logoutUser()">تسجيل الخروج</button></div>
 </div></header>
 <main>
-<section class="hero" id="home"><div class="container hero-content"><div><div class="eyebrow">✦ بيئة تعليمية تجمع الجميع</div><h1>تعلّم، اكتشف،<br>واصنع <span>مستقبلك</span></h1><p class="hero-description">رفيق الابتدائي فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.</p><div class="hero-buttons"><button class="btn btn-gold" onclick="openAuth('signup')">ابدأ رحلتك الآن ←</button><a href="#library" class="btn btn-outline">تصفح المكتبة</a></div></div>
-<div class="hero-visual"><div class="floating one">📚 مكتبة تعليمية متجددة</div><div class="visual-card"><div class="visual-top"><div class="visual-logo">ر</div><span class="visual-label">رفيق الابتدائي</span></div><h3>رحلتك التعليمية تبدأ هنا</h3><p>كل ما تحتاجه للتعلم والتميز في مكان واحد.</p><div class="visual-progress"><span></span></div><div class="visual-mini"><div>👩‍🏫<small>الأستاذ</small></div><div>👨‍👩‍👧<small>الولي</small></div><div>🎓<small>التلميذ</small></div></div></div><div class="floating two">✨ تعلم بطريقة أفضل</div></div></div></section>
+<section class="hero" id="home"><div class="container hero-content"><div><div class="eyebrow">✦ بيئة تعليمية تجمع الجميع</div><h1>تعلّم، اكتشف،<br>واصنع <span>مستقبلك</span></h1><p class="hero-description">مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.</p><div class="hero-buttons"><button class="btn btn-gold" onclick="openAuth('signup')">ابدأ رحلتك الآن ←</button><a href="#library" class="btn btn-outline">تصفح المكتبة</a></div></div>
+<div class="hero-visual"><div class="floating one">📚 مكتبة تعليمية متجددة</div><div class="visual-card"><div class="visual-top"><div class="visual-logo">م</div><span class="visual-label">مِداد</span></div><h3>رحلتك التعليمية تبدأ هنا</h3><p>كل ما تحتاجه للتعلم والتميز في مكان واحد.</p><div class="visual-progress"><span></span></div><div class="visual-mini"><div>👩‍🏫<small>الأستاذ</small></div><div>👨‍👩‍👧<small>الولي</small></div><div>🎓<small>التلميذ</small></div></div></div><div class="floating two">✨ تعلم بطريقة أفضل</div></div></div></section>
 <div class="container stats"><div class="stats-grid"><div class="stat"><strong>3</strong><span>فضاءات تعليمية</span></div><div class="stat"><strong>5</strong><span>مستويات دراسية</span></div><div class="stat"><strong>9+</strong><span>مواد تعليمية</span></div><div class="stat"><strong>∞</strong><span>فرص للتعلم</span></div></div></div>
 <section id="spaces"><div class="container"><div class="section-heading"><span class="overline">فضاءاتنا التعليمية</span><h2>مساحة تناسب احتياجاتك</h2><p>اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.</p></div><div class="spaces-grid">
 <article class="space-card teacher"><div class="space-icon">👩‍🏫</div><h3>فضاء الأستاذ</h3><p>موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.</p><a href="#" class="space-link" onclick="enterSpace('teacher');return false">الدخول إلى فضاء الأستاذ ←</a></article>
@@ -123,7 +130,7 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
 <section id="tools"><div class="container"><div class="section-heading"><span class="overline">أدوات ذكية</span><h2>أنجز مهامك بسهولة</h2><p>مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.</p></div><div class="tools-grid">
 <article class="tool-card"><div class="tool-icon">📝</div><h3>منشئ الاختبارات</h3><p>إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.</p></article><article class="tool-card"><div class="tool-icon">📊</div><h3>شبكات التقييم</h3><p>تنظيم تقييم المكتسبات ومتابعة النتائج.</p></article><article class="tool-card"><div class="tool-icon">📅</div><h3>منظم الدروس</h3><p>تخطيط الدروس والأنشطة ومتابعة الإنجاز.</p></article><article class="tool-card"><div class="tool-icon">🎮</div><h3>الألعاب التعليمية</h3><p>أنشطة تفاعلية تجعل التعلم أكثر متعة.</p></article>
 </div></div></section>
-<section class="about-section" id="about"><div class="container"><div class="about-box"><div><h2>رفيقك في كل خطوة تعليمية</h2><p>نسعى إلى بناء بيئة تعليمية جزائرية تجمع الموارد والأدوات والخدمات في مكان واحد، وتساعد الأستاذ والولي والتلميذ على تحقيق تجربة تعليمية أفضل.</p></div><div class="about-symbol">✦</div></div></div></section>
+<section class="about-section" id="about"><div class="container"><div class="about-box"><div><h2>عن المنصة</h2><p>مِداد منصة تعليمية متكاملة تجمع الموارد والخدمات والأدوات التعليمية لجميع المستويات الدراسية، وترافق الأستاذ والولي والتلميذ والمؤسسات في رحلة التعلم.</p></div><div class="about-symbol">✦</div></div></div></section>
 </main>
 
 <div class="teacher-dashboard" id="teacherDashboard">
@@ -198,8 +205,8 @@ footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:g
   </div>
 </div>
 
-<footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="brand"><div class="brand-icon">ر</div><div class="brand-name">رفيق الابتدائي<small>منصتك التعليمية المتكاملة</small></div></div><p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div><div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div></div><div class="copyright">© 2026 رفيق الابتدائي — جميع الحقوق محفوظة</div></div></footer>
-<div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">ر</div><h2>مرحباً بك في رفيق الابتدائي</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
+<footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="brand"><div class="brand-icon">م</div><div class="brand-name">مِداد<small>منصتك التعليمية المتكاملة</small></div></div><p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div><div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div></div><div class="copyright">© 2026 مِداد — جميع الحقوق محفوظة</div></div></footer>
+<div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">م</div><h2>مرحباً بك في مِداد</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
 <div class="auth-tabs"><button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button><button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button></div>
 <form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option></select></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button><button type="button" id="forgotPassword"
 style="display:block;width:100%;border:0;background:none;color:#168b89;font-size:11px;font-weight:800;margin-top:12px">
@@ -237,6 +244,212 @@ style="display:block;width:100%;border:0;background:none;color:#168b89;font-size
 const SUPABASE_URL = 'https://eyothhanmjfttgtehkqq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sbsMfupeiH1rOHSUcaD0og_CzTc2Tvg';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+// MIDAD multilingual interface
+const midadTranslations = {
+  fr: {
+    "مِداد": "MIDAD",
+    "منصتك التعليمية المتكاملة": "La plateforme éducative intégrée",
+    "الرئيسية": "Accueil",
+    "الفضاءات التعليمية": "Espaces éducatifs",
+    "المكتبة": "Bibliothèque",
+    "الأدوات الذكية": "Outils intelligents",
+    "عن المنصة": "À propos",
+    "تسجيل الدخول": "Connexion",
+    "إنشاء حساب ←": "Créer un compte ←",
+    "تسجيل الخروج": "Déconnexion",
+    "✦ بيئة تعليمية تجمع الجميع": "✦ Un environnement éducatif pour tous",
+    "تعلّم، اكتشف،": "Apprenez, découvrez,",
+    "واصنع": "et construisez",
+    "مستقبلك": "votre avenir",
+    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD est une plateforme éducative qui rassemble enseignants, parents et élèves, avec des ressources et des outils pour accompagner chaque étape de l’apprentissage.",
+    "ابدأ رحلتك الآن ←": "Commencez maintenant ←",
+    "تصفح المكتبة": "Explorer la bibliothèque",
+    "فضاءاتنا التعليمية": "Nos espaces éducatifs",
+    "مساحة تناسب احتياجاتك": "Un espace adapté à vos besoins",
+    "فضاء الأستاذ": "Espace enseignant",
+    "فضاء الولي": "Espace parent",
+    "فضاء التلميذ": "Espace élève",
+    "الدخول إلى فضاء الأستاذ ←": "Accéder à l’espace enseignant ←",
+    "الدخول إلى فضاء الولي ←": "Accéder à l’espace parent ←",
+    "الدخول إلى فضاء التلميذ ←": "Accéder à l’espace élève ←",
+    "المكتبة التعليمية": "Bibliothèque éducative",
+    "المعرفة بين يديك": "Le savoir à portée de main",
+    "ابحث عن درس، تمرين، اختبار...": "Rechercher une leçon, un exercice, un examen...",
+    "الكل": "Tout",
+    "عن المنصة": "À propos de la plateforme",
+    "منشئ الاختبارات": "Créateur d’évaluations",
+    "شبكات التقييم": "Grilles d’évaluation",
+    "منظم الدروس": "Organisateur de cours",
+    "الألعاب التعليمية": "Jeux éducatifs",
+    "مرحباً بك في فضاء الأستاذ 👩‍🏫": "Bienvenue dans l’espace enseignant 👩‍🏫",
+    "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "Tous vos outils pédagogiques et votre organisation au même endroit.",
+    "العودة إلى الصفحة الرئيسية": "Retour à l’accueil",
+    "القائمة الرئيسية": "Menu principal",
+    "أقسامي وتلاميذي": "Mes classes et mes élèves",
+    "أوراق العمل": "Fiches d’exercices",
+    "الاختبارات والفروض": "Examens et devoirs",
+    "تقييم المكتسبات": "Évaluation des acquis",
+    "نتائج التلاميذ": "Résultats des élèves",
+    "إرسال مورد تعليمي": "Envoyer une ressource",
+    "ملفي الشخصي": "Mon profil",
+    "لوحة التحكم الرئيسية": "Tableau de bord",
+    "مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.": "Bienvenue ! Accédez ici à tous vos outils pédagogiques.",
+    "تم بنجاح": "Terminé avec succès",
+    "تنبيه": "Attention",
+    "حسناً": "OK",
+    "حسابك هو بوابتك إلى فضائك التعليمي": "Votre compte est la porte d’accès à votre espace éducatif",
+    "إنشاء حساب": "Créer un compte",
+    "الاسم الكامل": "Nom complet",
+    "أستاذ": "Enseignant",
+    "ولي": "Parent",
+    "تلميذ": "Élève",
+    "البريد الإلكتروني": "Adresse e-mail",
+    "كلمة المرور": "Mot de passe",
+    "نسيت كلمة المرور؟": "Mot de passe oublié ?",
+    "المتابعة باستخدام Google": "Continuer avec Google",
+    "إعادة إرسال رسالة التأكيد": "Renvoyer l’e-mail de confirmation",
+    "رفيقك في كل خطوة تعليمية": "Votre partenaire à chaque étape éducative",
+    "نتعلّم • نبدع • نرتقي": "Apprendre • Créer • Progresser"
+  },
+  en: {
+    "مِداد": "MIDAD",
+    "منصتك التعليمية المتكاملة": "Your Complete Learning Platform",
+    "الرئيسية": "Home",
+    "الفضاءات التعليمية": "Learning Spaces",
+    "المكتبة": "Library",
+    "الأدوات الذكية": "Smart Tools",
+    "عن المنصة": "About",
+    "تسجيل الدخول": "Log in",
+    "إنشاء حساب ←": "Create Account ←",
+    "تسجيل الخروج": "Log out",
+    "✦ بيئة تعليمية تجمع الجميع": "✦ A Learning Environment for Everyone",
+    "تعلّم، اكتشف،": "Learn, discover,",
+    "واصنع": "and shape",
+    "مستقبلك": "your future",
+    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD is an integrated educational platform bringing together teachers, parents, and students, with learning resources and smart tools to support every step of the learning journey.",
+    "ابدأ رحلتك الآن ←": "Start Your Journey ←",
+    "تصفح المكتبة": "Explore the Library",
+    "فضاءاتنا التعليمية": "Our Learning Spaces",
+    "مساحة تناسب احتياجاتك": "A Space for Your Needs",
+    "فضاء الأستاذ": "Teacher Space",
+    "فضاء الولي": "Parent Space",
+    "فضاء التلميذ": "Student Space",
+    "الدخول إلى فضاء الأستاذ ←": "Enter Teacher Space ←",
+    "الدخول إلى فضاء الولي ←": "Enter Parent Space ←",
+    "الدخول إلى فضاء التلميذ ←": "Enter Student Space ←",
+    "المكتبة التعليمية": "Learning Library",
+    "المعرفة بين يديك": "Knowledge at Your Fingertips",
+    "ابحث عن درس، تمرين، اختبار...": "Search for a lesson, exercise, or test...",
+    "الكل": "All",
+    "عن المنصة": "About the Platform",
+    "منشئ الاختبارات": "Test Creator",
+    "شبكات التقييم": "Assessment Grids",
+    "منظم الدروس": "Lesson Planner",
+    "الألعاب التعليمية": "Educational Games",
+    "مرحباً بك في فضاء الأستاذ 👩‍🏫": "Welcome to Teacher Space 👩‍🏫",
+    "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "All your teaching tools and organization in one place.",
+    "العودة إلى الصفحة الرئيسية": "Back to Home",
+    "القائمة الرئيسية": "Main Menu",
+    "أقسامي وتلاميذي": "My Classes and Students",
+    "أوراق العمل": "Worksheets",
+    "الاختبارات والفروض": "Tests and Exams",
+    "تقييم المكتسبات": "Learning Assessment",
+    "نتائج التلاميذ": "Student Results",
+    "إرسال مورد تعليمي": "Submit a Learning Resource",
+    "ملفي الشخصي": "My Profile",
+    "لوحة التحكم الرئيسية": "Main Dashboard",
+    "مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.": "Welcome! Access all your educational tools here.",
+    "تم بنجاح": "Success",
+    "تنبيه": "Notice",
+    "حسناً": "OK",
+    "حسابك هو بوابتك إلى فضائك التعليمي": "Your account is your gateway to your learning space",
+    "إنشاء حساب": "Create Account",
+    "الاسم الكامل": "Full Name",
+    "أستاذ": "Teacher",
+    "ولي": "Parent",
+    "تلميذ": "Student",
+    "البريد الإلكتروني": "Email Address",
+    "كلمة المرور": "Password",
+    "نسيت كلمة المرور؟": "Forgot Password?",
+    "المتابعة باستخدام Google": "Continue with Google",
+    "إعادة إرسال رسالة التأكيد": "Resend Confirmation Email",
+    "رفيقك في كل خطوة تعليمية": "Your Partner in Every Learning Step",
+    "نتعلّم • نبدع • نرتقي": "Learn • Create • Progress"
+  }
+};
+
+const midadOriginalTexts = new WeakMap();
+
+function applyMidadLanguage(language) {
+  const lang = ['ar', 'fr', 'en'].includes(language) ? language : 'ar';
+  const dictionary = midadTranslations[lang] || {};
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const switcher = document.getElementById('languageSwitcher');
+  if (switcher && switcher.value !== lang) switcher.value = lang;
+
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  while (node = walker.nextNode()) {
+    if (!midadOriginalTexts.has(node)) {
+      midadOriginalTexts.set(node, node.nodeValue);
+    }
+
+    const original = midadOriginalTexts.get(node);
+    const trimmed = original.trim();
+
+    if (lang === 'ar') {
+      node.nodeValue = original;
+    } else if (dictionary[trimmed]) {
+      node.nodeValue = original.replace(trimmed, dictionary[trimmed]);
+    }
+  }
+
+  document.querySelectorAll('[placeholder]').forEach(element => {
+    if (!element.dataset.originalPlaceholder) {
+      element.dataset.originalPlaceholder = element.placeholder;
+    }
+    element.placeholder = lang === 'ar'
+      ? element.dataset.originalPlaceholder
+      : (dictionary[element.dataset.originalPlaceholder] || element.dataset.originalPlaceholder);
+  });
+
+  document.querySelectorAll('[aria-label]').forEach(element => {
+    if (!element.dataset.originalAria) {
+      element.dataset.originalAria = element.getAttribute('aria-label');
+    }
+    element.setAttribute('aria-label',
+      lang === 'ar' ? element.dataset.originalAria :
+      (dictionary[element.dataset.originalAria] || element.dataset.originalAria)
+    );
+  });
+}
+
+document.getElementById('languageSwitcher').addEventListener('change', event => {
+  applyMidadLanguage(event.target.value);
+});
+
+applyMidadLanguage('ar');
+
+// Translate content added later, such as teacher dashboard sections
+const midadObserver = new MutationObserver(() => {
+  const lang = document.getElementById('languageSwitcher')?.value || 'ar';
+  if (lang !== 'ar') applyMidadLanguage(lang);
+});
+
+midadObserver.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
 // Mobile navigation
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
@@ -552,7 +765,7 @@ function setAuthMode(mode) {
     mode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
 
   document.querySelector('.auth-heading h2').textContent =
-    'مرحباً بك في رفيق الابتدائي';
+    'مرحباً بك في مِداد';
 
   document.querySelector('.auth-heading p').textContent =
     'حسابك هو بوابتك إلى فضائك التعليمي';
@@ -713,7 +926,7 @@ recoveryForm.addEventListener('submit', async event => {
     authTabs.forEach(tab => tab.hidden = false);
 
     document.querySelector('.auth-heading h2').textContent =
-      'مرحباً بك في رفيق الابتدائي';
+      'مرحباً بك في مِداد';
 
     document.querySelector('.auth-heading p').textContent =
       'حسابك هو بوابتك إلى فضائك التعليمي';
