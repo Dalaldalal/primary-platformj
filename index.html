@@ -175,7 +175,7 @@ async function signUpUser() {
       email, password,
       options: {
         data: { full_name: fullName, account_type: accountType },
-        emailRedirectTo: window.location.origin
+        emailRedirectTo: 'https://dalaldalal.github.io/primary-platformj/'
       }
     });
     if (error) throw error;
@@ -256,7 +256,7 @@ googleLogin.addEventListener('click', async () => {
   try {
     const { error } = await supabaseClient.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.origin }
+      options: { redirectTo: 'https://dalaldalal.github.io/primary-platformj/' }
     });
     if (error) throw error;
   } catch (error) {
