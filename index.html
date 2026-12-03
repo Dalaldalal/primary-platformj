@@ -352,14 +352,6 @@ recoveryForm.addEventListener('submit', async event => {
 
     if (error) throw error;
 
-    let successMessage = 'تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.';
-
-    const { error: signOutError } = await supabaseClient.auth.signOut();
-
-    if (signOutError) {
-      successMessage = 'تم تغيير كلمة المرور بنجاح، لكن تعذر إنهاء الجلسة تلقائياً.';
-    }
-
     recoveryForm.hidden = true;
     authForm.hidden = false;
 
@@ -375,12 +367,16 @@ recoveryForm.addEventListener('submit', async event => {
       'حسابك هو بوابتك إلى فضائك التعليمي';
 
     setAuthMode('login');
-    showAuthMessage(successMessage, true);
+
+    showAuthMessage(
+      'تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.',
+      true
+    );
 
   } catch (error) {
     console.error('Password recovery error:', error);
     showAuthMessage(
-      'تعذر تغيير كلمة المرور: ' + (error.message || 'تحققي من اتصال الإنترنت وحاولي مجدداً.'),
+      'تعذر تغيير كلمة المرور: ' + (error.message || 'حاولي مجدداً.'),
       false
     );
   } finally {
