@@ -238,8 +238,13 @@ async function openUserSpace(role, user) {
     .eq('user_id', user.id)
     .single();
 
-  if (error || !profile) {
-    alert('تعذر تحديد نوع حسابك.');
+  if (error) {
+    alert('خطأ في قراءة الحساب: ' + error.message);
+    return;
+  }
+
+  if (!profile) {
+    alert('لم يتم العثور على بيانات حسابك في profiles.');
     return;
   }
 
