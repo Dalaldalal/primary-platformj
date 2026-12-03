@@ -568,7 +568,7 @@ async function logoutUser() {
     return;
   }
   await refreshAuthUI(null);
-  alert('تم تسجيل الخروج.');
+  showElegantMessage('success', 'تم تسجيل الخروج بنجاح. نراك قريباً!');
 }
 
 // Restore session after page reload and respond to auth changes.
