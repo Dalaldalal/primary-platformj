@@ -288,6 +288,15 @@ function showElegantMessage(type, message) {
     .onclick = () => overlay.remove();
 }
 
+window.alert = function(message) {
+  const msg = String(message);
+
+  showElegantMessage(
+    msg.includes('تعذر') ? 'error' : 'success',
+    msg
+  );
+};
+
 async function openUserSpace(role, user) {
   const { data: profile, error } = await supabaseClient
     .from('profiles')
