@@ -1,1358 +1,1601 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#d97757">
-  <title>مِداد | MIDAD - منصتك التعليمية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10283b">
+<title>مِداد MIDAD | منصة المعرفة والتعلّم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#10283b;--navy2:#193b50;--teal:#168b89;--gold:#d5ad64;--cream:#f5f4ef;--white:#fff;--text:#243746;--muted:#71808b;--border:#e7e9e8;--shadow:0 12px 35px rgba(16,40,59,.08)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);line-height:1.8}button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.container{width:min(1160px,92%);margin:auto}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px #0002}.navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:25px;font-weight:900}.brand-name{font-size:19px;font-weight:900;line-height:1.3}.brand-name small{display:block;font-size:10px;color:#b8cbd3;font-weight:500}.nav-links{display:flex;align-items:center;gap:22px;list-style:none;font-size:12px;color:#d5e0e5}.nav-links a:hover{color:var(--gold)}.nav-actions{display:flex;align-items:center;gap:9px}.btn{border:0;border-radius:11px;padding:10px 17px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#e6c783;transform:translateY(-2px)}.btn-outline{background:transparent;border:1px solid #ffffff55;color:white}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}.menu-toggle{display:none;background:none;border:0;color:white;font-size:26px}
+.hero{background:radial-gradient(circle at 15% 25%,#168b8938,transparent 28%),radial-gradient(circle at 85% 90%,#d5ad6420,transparent 25%),var(--navy);color:white;padding:78px 0 90px;overflow:hidden}.hero-content{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}.eyebrow{display:inline-block;background:#168b8930;color:#8ce0d5;border:1px solid #8ce0d533;padding:6px 14px;border-radius:30px;font-size:12px;margin-bottom:20px}.hero h1{font-size:clamp(34px,5vw,53px);line-height:1.45;font-weight:900;margin-bottom:17px}.hero h1 span{color:var(--gold)}.hero-description{color:#c2d0d8;font-size:14px;max-width:570px;margin-bottom:27px;line-height:2.1}.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}.hero-buttons .btn{padding:13px 22px}.hero-visual{min-height:320px;display:flex;align-items:center;justify-content:center;position:relative}.visual-card{width:290px;min-height:265px;background:linear-gradient(145deg,#1c4659,#153448);border:1px solid #ffffff24;border-radius:26px;padding:24px;box-shadow:0 30px 70px #0004;transform:rotate(-3deg)}.visual-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.visual-logo{width:42px;height:42px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px}.visual-label{color:#9db6c1;font-size:11px}.visual-card h3{font-size:21px;margin-bottom:7px}.visual-card p{font-size:12px;color:#b8cbd3;margin-bottom:18px}.visual-progress{background:#ffffff19;height:8px;border-radius:10px;overflow:hidden;margin-bottom:17px}.visual-progress span{display:block;width:72%;height:100%;background:var(--gold)}.visual-mini{display:flex;gap:9px}.visual-mini div{flex:1;padding:10px 5px;background:#ffffff12;border-radius:12px;text-align:center;font-size:19px}.visual-mini small{display:block;font-size:9px;color:#b8cbd3}.floating{position:absolute;background:white;color:var(--navy);border-radius:13px;padding:10px 15px;box-shadow:var(--shadow);font-size:11px;font-weight:800}.floating.one{top:15px;right:0}.floating.two{bottom:10px;left:0}
+.stats{margin-top:-32px;position:relative;z-index:2}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:19px;box-shadow:var(--shadow);padding:22px 12px}.stat{text-align:center;border-left:1px solid var(--border)}.stat:last-child{border:0}.stat strong{display:block;font-size:24px;color:var(--teal);font-weight:900}.stat span{font-size:11px;color:var(--muted)}
+section{padding:78px 0}.section-heading{text-align:center;margin-bottom:38px}.section-heading .overline{color:var(--teal);font-size:12px;font-weight:800}.section-heading h2{color:var(--navy);font-size:clamp(25px,3vw,33px);font-weight:900;margin:7px 0}.section-heading p{color:var(--muted);font-size:12px;max-width:600px;margin:auto}
+.spaces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}.space-card{background:white;padding:28px 24px;border-radius:19px;border:1px solid var(--border);transition:.25s}.space-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}.space-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}.teacher .space-icon{background:#e7f1f5}.parent .space-icon{background:#f8eee1}.student .space-icon{background:#e5f4f1}.space-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}.space-card p{color:var(--muted);font-size:12px;min-height:54px;margin-bottom:15px}.space-link{color:var(--teal);font-size:12px;font-weight:900}
+.library-section{background:#edf1f1}.library-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:23px}.search-box{display:flex;align-items:center;gap:9px;background:white;border:1px solid var(--border);border-radius:12px;padding:0 14px;flex:1;max-width:420px}.search-box input{border:0;outline:0;width:100%;padding:12px 0;background:transparent;font-size:12px}.grade-filters{display:flex;gap:7px;flex-wrap:wrap}.filter-btn{border:1px solid #dce3e3;background:white;color:var(--muted);padding:7px 12px;border-radius:9px;font-size:10px;font-weight:800}.filter-btn.active,.filter-btn:hover{background:var(--navy);color:white;border-color:var(--navy)}.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.resource-card{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.2s}.resource-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.resource-cover{height:130px;display:grid;place-items:center;font-size:42px;position:relative}.cover-blue{background:#e5eef5}.cover-green{background:#e4f1eb}.cover-gold{background:#f5eee0}.cover-purple{background:#eeeaf5}.cover-pink{background:#f7e9ed}.cover-teal{background:#e2f1f0}.resource-tag{position:absolute;top:11px;right:11px;background:white;padding:3px 9px;border-radius:20px;font-size:10px;color:var(--teal);font-weight:800}.resource-info{padding:15px}.resource-info h3{color:var(--navy);font-size:13px;margin-bottom:5px}.resource-info p{color:var(--muted);font-size:11px;margin-bottom:12px}.resource-meta{border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.resource-meta strong{color:var(--teal)}.empty-state{display:none;text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tool-card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px 16px;transition:.2s}.tool-card:hover{border-color:var(--teal);transform:translateY(-4px)}.tool-icon{font-size:25px;margin-bottom:10px}.tool-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}.tool-card p{font-size:11px;color:var(--muted)}
+.about-section{padding-top:10px}.about-box{background:var(--navy);border-radius:23px;padding:40px;color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}.about-box h2{font-size:24px;margin-bottom:9px}.about-box p{color:#bdcbd3;font-size:12px;max-width:650px}.about-symbol{font-size:80px;color:var(--gold)}
+footer{background:#0b1d2b;color:white;padding:42px 0 18px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:30px}.footer-about p{color:#aebdc6;font-size:11px;max-width:350px;margin-top:12px}.footer-col h4{color:var(--gold);font-size:13px;margin-bottom:12px}.footer-col a{display:block;color:#b7c4cc;font-size:11px;margin:6px 0}.footer-col a:hover{color:white}.copyright{border-top:1px solid #ffffff1a;padding-top:16px;text-align:center;color:#83949f;font-size:10px}
+.auth-overlay{position:fixed;inset:0;z-index:1000;background:#05131ecc;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}.auth-overlay.show{display:flex}.auth-box{background:white;width:100%;max-width:450px;border-radius:23px;padding:28px;position:relative;margin:auto;box-shadow:0 25px 80px #0004}.auth-close{position:absolute;left:16px;top:14px;border:0;background:#f0f3f3;color:var(--navy);width:33px;height:33px;border-radius:50%;font-size:20px}.auth-heading{text-align:center;margin-bottom:20px}.auth-logo{width:53px;height:53px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:16px;font-size:26px;font-weight:900;margin:0 auto 10px}.auth-heading h2{color:var(--navy);font-size:20px}.auth-heading p{color:var(--muted);font-size:11px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#edf1f1;border-radius:11px;padding:4px;margin-bottom:18px}.auth-tab{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:8px;font-weight:800;font-size:12px}.auth-tab.active{background:var(--navy);color:white}.auth-field{margin-bottom:12px}.auth-field label{display:block;color:var(--text);font-size:11px;font-weight:800;margin-bottom:5px}.auth-field input,.auth-field select{width:100%;border:1px solid #dfe5e5;border-radius:10px;padding:11px;outline:none;background:white;color:var(--text);font-size:12px}.auth-field input:focus,.auth-field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #168b891a}.auth-submit{width:100%;border:0;border-radius:10px;padding:12px;background:var(--navy);color:white;font-weight:900;margin-top:6px;font-size:13px}.auth-submit:hover{background:var(--teal)}.auth-submit:disabled{opacity:.6;cursor:wait}.auth-divider{display:flex;align-items:center;gap:12px;color:#9aa5aa;font-size:10px;margin:16px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e5e9e9;flex:1}.google-btn{width:100%;padding:11px;border:1px solid #dfe5e5;background:white;color:var(--text);border-radius:10px;font-weight:800;font-size:12px}.auth-message{display:none;padding:10px;border-radius:9px;background:#e5f4f1;color:#167c80;font-size:11px;margin-top:12px;text-align:center;overflow-wrap:anywhere}.auth-note{color:#8a969d;font-size:9px;text-align:center;margin-top:14px}
+@media(max-width:900px){.nav-links{gap:12px}.nav-links a{font-size:10px}.hero-content{gap:20px}.tools-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.navbar{min-height:69px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:69px;right:0;left:0;background:var(--navy);padding:18px 5%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #ffffff20}.nav-links.show{display:flex}.nav-links a{display:block;padding:9px 0;font-size:12px}.nav-actions .btn-outline{display:none}.nav-actions .btn{padding:8px 11px;font-size:10px}.brand-name{font-size:16px}.brand-icon{width:41px;height:41px}.hero{padding:55px 0 70px}.hero-content{grid-template-columns:1fr}.hero h1{font-size:34px}.hero-description{font-size:12px}.hero-visual{min-height:290px}.visual-card{width:255px}.floating.one{right:4px}.floating.two{left:4px}section{padding:60px 0}.stats-grid{grid-template-columns:repeat(2,1fr);gap:17px 0}.stat:nth-child(2){border-left:0}.stat strong{font-size:21px}.spaces-grid,.resources-grid{grid-template-columns:1fr}.space-card p{min-height:auto}.library-toolbar{align-items:stretch}.search-box{max-width:none}.grade-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}.filter-btn{flex-shrink:0}.about-box{grid-template-columns:1fr;padding:27px}.about-symbol{display:none}.footer-grid{grid-template-columns:1fr 1fr;gap:22px}.footer-about{grid-column:1/-1}}
+@media(max-width:380px){.hero h1{font-size:29px}.tools-grid,.footer-grid{grid-template-columns:1fr}.footer-about{grid-column:auto}}
 
-  <style>
-    :root {
-      --primary: #d97757;
-      --primary-dark: #bd6043;
-      --secondary: #4a7c59;
-      --accent: #b88b1e;
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --text: #302d2a;
-      --muted: #77716b;
-      --border: #eee5dc;
-      --shadow: 0 12px 35px rgba(65, 45, 30, .08);
-      --radius: 18px;
-    }
+/* Rafiq Teacher Dashboard */
+.teacher-dashboard {
+  display:none;
+  min-height:85vh;
+  background:#f5f4ef;
+  padding:25px 0 50px;
+}
+.teacher-dashboard.show {display:block}
+.teacher-welcome {
+  background:linear-gradient(120deg,#10283b,#193b50);
+  color:white;border-radius:20px;padding:28px;
+  margin-bottom:22px;
+}
+.teacher-welcome h2 {font-size:24px;margin-bottom:5px}
+.teacher-welcome p {font-size:12px;color:#c2d0d8}
+.teacher-layout {
+  display:grid;grid-template-columns:230px 1fr;
+  gap:20px;align-items:start;
+}
+.teacher-sidebar,.teacher-content {
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:18px;
+}
+.teacher-sidebar h3 {
+  color:var(--navy);font-size:15px;margin-bottom:13px;
+}
+.teacher-menu {
+  display:grid;gap:7px;
+}
+.teacher-menu button {
+  border:0;background:#f5f7f7;color:#405563;
+  padding:11px;border-radius:10px;text-align:right;
+  font-size:12px;font-weight:800;
+}
+.teacher-menu button.active,
+.teacher-menu button:hover {
+  background:var(--navy);color:white;
+}
+.teacher-content h2 {
+  color:var(--navy);font-size:20px;margin-bottom:8px;
+}
+.teacher-content p {
+  color:var(--muted);font-size:12px;line-height:2;
+}
+.teacher-cards {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-top:20px;
+}
+.teacher-card {
+  background:#f7f8f7;border:1px solid var(--border);
+  border-radius:13px;padding:17px;
+}
+.teacher-card span {font-size:23px}
+.teacher-card h4 {color:var(--navy);font-size:13px;margin:8px 0 4px}
+.teacher-card p {font-size:10px}
+.teacher-return {
+  border:0;background:var(--gold);color:var(--navy);
+  padding:10px 16px;border-radius:10px;
+  font-weight:900;font-size:12px;margin-top:15px;
+}
+@media(max-width:700px) {
+  .teacher-layout {grid-template-columns:1fr}
+  .teacher-menu {grid-template-columns:repeat(2,1fr)}
+  .teacher-menu button {font-size:10px}
+  .teacher-cards {grid-template-columns:repeat(2,1fr)}
+  .teacher-welcome h2 {font-size:20px}
+}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Cairo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
-    }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1160px, 92%); margin: auto; }
-    .hidden { display: none !important; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(250,247,242,.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: var(--primary);
-      color: white;
-      font-size: 1.3rem;
-    }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a { color: var(--muted); font-weight: 600; }
-    .nav-links a:hover { color: var(--primary-dark); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .language-select {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: white;
-      padding: 8px;
-      color: var(--text);
-    }
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: transparent;
-      font-size: 1.4rem;
-      color: var(--text);
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 12px;
-      padding: 10px 20px;
-      font-weight: 700;
-      transition: .2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: var(--secondary); color: white; }
-    .btn-light { background: #f5eee7; color: var(--text); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--primary);
-      color: var(--primary-dark);
-    }
-    .btn-block { width: 100%; }
-
-    .hero { padding: 76px 0 65px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 45px;
-    }
-    .hero-label {
-      display: inline-block;
-      color: var(--secondary);
-      background: #eaf1e9;
-      padding: 5px 14px;
-      border-radius: 30px;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.45;
-      margin: 0 0 18px;
-      font-weight: 800;
-    }
-    .hero h1 span { color: var(--primary); }
-    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 620px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
-    .hero-visual {
-      min-height: 330px;
-      border-radius: 30px;
-      background: linear-gradient(145deg, #f1dfd2, #e8eee4);
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-visual-icon {
-      width: 170px;
-      height: 170px;
-      display: grid;
-      place-items: center;
-      border-radius: 48px;
-      background: white;
-      color: var(--primary);
-      font-size: 5rem;
-      box-shadow: var(--shadow);
-      transform: rotate(-7deg);
-    }
-    .floating-note {
-      position: absolute;
-      background: white;
-      padding: 12px 18px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      font-weight: 700;
-    }
-    .note-one { top: 35px; right: 25px; }
-    .note-two { bottom: 35px; left: 25px; color: var(--secondary); }
-
-    .section { padding: 65px 0; }
-    .section-heading { text-align: center; margin-bottom: 35px; }
-    .section-heading h2 { font-size: 2rem; margin: 0 0 8px; }
-    .section-heading p { color: var(--muted); margin: 0; }
-    .feature-grid, .spaces-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .feature-card, .space-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 25px;
-      box-shadow: var(--shadow);
-    }
-    .feature-icon, .space-icon {
-      width: 54px;
-      height: 54px;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      background: #f8e9e1;
-      color: var(--primary-dark);
-      font-size: 1.45rem;
-      margin-bottom: 15px;
-    }
-    .feature-card h3, .space-card h3 { margin: 0 0 8px; }
-    .feature-card p, .space-card p { color: var(--muted); margin: 0 0 18px; }
-    .space-card { display: flex; flex-direction: column; }
-    .space-card .btn { margin-top: auto; }
-    .space-card.institution .space-icon { background: #e8f0e8; color: var(--secondary); }
-    .space-card.student .space-icon { background: #f8f0dc; color: var(--accent); }
-
-    .site-footer {
-      background: #302d2a;
-      color: #f8f2eb;
-      padding: 35px 0;
-      margin-top: 35px;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .site-footer p { margin: 0; color: #d8cec4; }
-
-    /* Authentication */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: rgba(25,22,19,.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow-y: auto;
-    }
-    .modal-overlay.show { display: flex; }
-    .auth-modal {
-      width: min(470px, 100%);
-      background: white;
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 25px 80px rgba(0,0,0,.2);
-      position: relative;
-      margin: auto;
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      border: 0;
-      background: #f5eee7;
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-    }
-    .auth-modal h2 { margin: 0 0 5px; }
-    .auth-subtitle { color: var(--muted); margin: 0 0 20px; }
-    .auth-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-    .auth-tab {
-      flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
-      background: white;
-      font-weight: 700;
-    }
-    .auth-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-weight: 700; margin-bottom: 5px; }
-    .form-control {
-      width: 100%;
-      border: 1px solid #e5ddd5;
-      border-radius: 11px;
-      padding: 11px 13px;
-      outline: none;
-      background: #fff;
-    }
-    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #d977571c; }
-    .auth-extra {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-      font-size: .9rem;
-    }
-    .text-link { color: var(--primary-dark); font-weight: 700; }
-    .auth-divider { display: flex; align-items: center; gap: 12px; color: #999; margin: 16px 0; }
-    .auth-divider::before, .auth-divider::after { content: ""; height: 1px; background: var(--border); flex: 1; }
-    .google-btn {
-      width: 100%;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px;
-      font-weight: 700;
-    }
-    .google-btn i { color: #4285f4; margin-left: 8px; }
-    .form-message { font-size: .9rem; margin-top: 12px; color: var(--primary-dark); }
-
-    /* Dashboards */
-    .dashboard { display: none; min-height: 70vh; padding: 35px 0 60px; }
-    .dashboard.show { display: block; }
-    .dashboard-header {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-    .dashboard-header h2 { margin: 0; }
-    .dashboard-header p { color: var(--muted); margin: 3px 0 0; }
-    .dashboard-layout {
-      display: grid;
-      grid-template-columns: 245px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .dashboard-sidebar, .dashboard-content {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-    .dashboard-menu { display: grid; gap: 8px; }
-    .dashboard-menu button {
-      width: 100%;
-      text-align: right;
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 13px;
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-    }
-    .dashboard-menu button:hover,
-    .dashboard-menu button.active {
-      background: #f8e9e1;
-      color: var(--primary-dark);
-    }
-    .dashboard-content { min-height: 330px; }
-    .dashboard-content h3 { margin-top: 0; }
-    .dashboard-placeholder {
-      border: 1px dashed #dfd2c7;
-      border-radius: 14px;
-      padding: 25px;
-      color: var(--muted);
-      background: #fdfbf8;
-    }
-    .dashboard-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 17px;
-      background: #fffdfa;
-    }
-    .stat-card strong { display: block; font-size: 1.5rem; color: var(--primary-dark); }
-    .stat-card span { color: var(--muted); font-size: .9rem; }
-
-    .toast {
-      position: fixed;
-      z-index: 1000;
-      bottom: 20px;
-      left: 20px;
-      max-width: min(420px, calc(100% - 40px));
-      background: #302d2a;
-      color: white;
-      border-radius: 12px;
-      padding: 12px 18px;
-      box-shadow: var(--shadow);
-      display: none;
-    }
-    .toast.show { display: block; }
-
-    [dir="ltr"] .dashboard-menu button { text-align: left; }
-    [dir="ltr"] .modal-close { left: auto; right: 14px; }
-
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-visual { min-height: 260px; }
-      .feature-grid, .spaces-grid { grid-template-columns: repeat(2, 1fr); }
-      .dashboard-layout { grid-template-columns: 1fr; }
-      .dashboard-menu { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .nav { min-height: 65px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        right: 4%;
-        left: 4%;
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 15px;
-        box-shadow: var(--shadow);
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .nav-links.open { display: flex; }
-      .nav-actions { gap: 6px; }
-      .nav-actions .btn { padding: 8px 11px; font-size: .85rem; }
-      .language-select { max-width: 78px; padding: 6px 3px; }
-      .hero { padding: 48px 0; }
-      .hero h1 { font-size: 2rem; }
-      .hero-visual { min-height: 220px; }
-      .hero-visual-icon { width: 125px; height: 125px; font-size: 3.8rem; }
-      .section { padding: 45px 0; }
-      .feature-grid, .spaces-grid { grid-template-columns: 1fr; }
-      .dashboard-cards { grid-template-columns: 1fr; }
-      .dashboard-header { padding: 16px; }
-      .dashboard-menu { grid-template-columns: 1fr 1fr; }
-      .auth-modal { padding: 24px 18px; }
-    }
-  </style>
+/* MIDAD Super Admin Dashboard */
+.admin-dashboard {
+  display:none;
+  min-height:85vh;
+  background:#edf1f1;
+  padding:25px 0 50px;
+}
+.admin-dashboard.show {display:block}
+.admin-welcome {
+  background:linear-gradient(120deg,#10283b,#168b89);
+  color:white;
+  border-radius:20px;
+  padding:28px;
+  margin-bottom:22px;
+}
+.admin-welcome h2 {font-size:24px;margin-bottom:5px}
+.admin-welcome p {font-size:12px;color:#d5e5e8}
+.admin-layout {
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:20px;
+  align-items:start;
+}
+.admin-sidebar,.admin-content {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+}
+.admin-sidebar h3 {
+  color:var(--navy);
+  font-size:15px;
+  margin-bottom:13px;
+}
+.admin-menu {display:grid;gap:7px}
+.admin-menu button {
+  border:0;
+  background:#f5f7f7;
+  color:#405563;
+  padding:11px;
+  border-radius:10px;
+  text-align:right;
+  font-size:12px;
+  font-weight:800;
+}
+.admin-menu button:hover,
+.admin-menu button.active {
+  background:var(--navy);
+  color:white;
+}
+.admin-content h2 {
+  color:var(--navy);
+  font-size:20px;
+  margin-bottom:8px;
+}
+.admin-content p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.admin-cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin-top:20px;
+}
+.admin-card {
+  background:#f7f8f7;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+}
+.admin-card span {font-size:25px}
+.admin-card h4 {
+  color:var(--navy);
+  font-size:13px;
+  margin:8px 0 4px;
+}
+.admin-card p {font-size:10px}
+.admin-return {
+  border:0;
+  background:var(--gold);
+  color:var(--navy);
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:900;
+  font-size:12px;
+  margin-top:15px;
+}
+@media(max-width:700px) {
+  .admin-layout {grid-template-columns:1fr}
+  .admin-menu {grid-template-columns:repeat(2,1fr)}
+  .admin-menu button {font-size:10px}
+  .admin-welcome h2 {font-size:20px}
+}
+</style>
 </head>
-
 <body>
-  <header class="site-header" id="siteHeader">
-    <div class="container nav">
-      <a href="#" class="brand" onclick="returnToHome(); return false;">
-        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
-        <span>مِداد</span>
-      </a>
+<header><div class="container navbar">
+<a href="#home" class="brand"><div class="brand-icon">م</div><div class="brand-name">مِداد<small>منصتك التعليمية المتكاملة</small></div></a>
+<button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+<ul class="nav-links" id="navLinks"><li><a href="#home">الرئيسية</a></li><li><a href="#spaces">الفضاءات التعليمية</a></li><li><a href="#library">المكتبة</a></li><li><a href="#tools">الأدوات الذكية</a></li><li><a href="#about">عن المنصة</a></li></ul>
+<div class="nav-actions">
+<select id="languageSwitcher" aria-label="لغة الموقع"
+style="background:#193b50;color:white;border:1px solid #ffffff55;border-radius:9px;padding:8px;font-size:11px;max-width:105px">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+<button class="btn btn-outline" id="navLogin" onclick="openAuth('login')">تسجيل الدخول</button><button class="btn btn-gold" id="navSignup" onclick="openAuth('signup')">إنشاء حساب ←</button><button class="btn btn-outline" id="navLogout" style="display:none" onclick="logoutUser()">تسجيل الخروج</button>
+<button class="btn btn-gold" id="navAdmin" style="display:none" onclick="openAdminDashboard()">⚙️ إدارة المنصة</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-content"><div><div class="eyebrow">✦ بيئة تعليمية تجمع الجميع</div><h1>تعلّم، اكتشف،<br>واصنع <span>مستقبلك</span></h1><p class="hero-description">مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.</p><div class="hero-buttons"><button class="btn btn-gold" onclick="openAuth('signup')">ابدأ رحلتك الآن ←</button><a href="#library" class="btn btn-outline">تصفح المكتبة</a></div></div>
+<div class="hero-visual"><div class="floating one">📚 مكتبة تعليمية متجددة</div><div class="visual-card"><div class="visual-top"><div class="visual-logo">م</div><span class="visual-label">مِداد</span></div><h3>رحلتك التعليمية تبدأ هنا</h3><p>كل ما تحتاجه للتعلم والتميز في مكان واحد.</p><div class="visual-progress"><span></span></div><div class="visual-mini"><div>👩‍🏫<small>الأستاذ</small></div><div>👨‍👩‍👧<small>الولي</small></div><div>🎓<small>التلميذ</small></div></div></div><div class="floating two">✨ تعلم بطريقة أفضل</div></div></div></section>
+<div class="container stats"><div class="stats-grid"><div class="stat"><strong>3</strong><span>فضاءات تعليمية</span></div><div class="stat"><strong>5</strong><span>مستويات دراسية</span></div><div class="stat"><strong>9+</strong><span>مواد تعليمية</span></div><div class="stat"><strong>∞</strong><span>فرص للتعلم</span></div></div></div>
+<section id="spaces"><div class="container"><div class="section-heading"><span class="overline">فضاءاتنا التعليمية</span><h2>مساحة تناسب احتياجاتك</h2><p>اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.</p></div><div class="spaces-grid">
+<article class="space-card teacher"><div class="space-icon">👩‍🏫</div><h3>فضاء الأستاذ</h3><p>موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.</p><a href="#" class="space-link" onclick="enterSpace('teacher');return false">الدخول إلى فضاء الأستاذ ←</a></article>
+<article class="space-card parent"><div class="space-icon">👨‍👩‍👧</div><h3>فضاء الولي</h3><p>تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.</p><a href="#" class="space-link" onclick="enterSpace('parent');return false">الدخول إلى فضاء الولي ←</a></article>
+<article class="space-card student"><div class="space-icon">🎓</div><h3>فضاء التلميذ</h3><p>دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.</p><a href="#" class="space-link" onclick="enterSpace('student');return false">الدخول إلى فضاء التلميذ ←</a></article>
+</div></div></section>
+<section class="library-section" id="library"><div class="container"><div class="section-heading"><span class="overline">المكتبة التعليمية</span><h2>المعرفة بين يديك</h2><p>اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.</p></div>
+<div class="library-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="resourceSearch" placeholder="ابحث عن درس، تمرين، اختبار..."></div><div class="grade-filters">
+<button class="filter-btn active" data-grade="all">الكل</button><button class="filter-btn" data-grade="prep">التحضيري</button><button class="filter-btn" data-grade="1">الأولى</button><button class="filter-btn" data-grade="2">الثانية</button><button class="filter-btn" data-grade="3">الثالثة</button><button class="filter-btn" data-grade="4">الرابعة</button><button class="filter-btn" data-grade="5">الخامسة</button></div></div>
+<div class="resources-grid" id="resourcesGrid">
+<article class="resource-card" data-grade="1" data-title="تمارين اللغة العربية السنة الأولى ابتدائي"><div class="resource-cover cover-blue"><span class="resource-tag">السنة الأولى</span>📖</div><div class="resource-info"><h3>تمارين اللغة العربية</h3><p>أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.</p><div class="resource-meta"><span>📚 اللغة العربية</span><strong>تمارين</strong></div></div></article>
+<article class="resource-card" data-grade="2" data-title="دروس الرياضيات السنة الثانية ابتدائي"><div class="resource-cover cover-green"><span class="resource-tag">السنة الثانية</span>🔢</div><div class="resource-info"><h3>دروس الرياضيات</h3><p>مفاهيم أساسية وتطبيقات مبسطة في الحساب.</p><div class="resource-meta"><span>📐 الرياضيات</span><strong>دروس</strong></div></div></article>
+<article class="resource-card" data-grade="3" data-title="اختبارات اللغة الفرنسية السنة الثالثة ابتدائي"><div class="resource-cover cover-gold"><span class="resource-tag">السنة الثالثة</span>🇫🇷</div><div class="resource-info"><h3>اختبارات اللغة الفرنسية</h3><p>نماذج متنوعة للتدريب والاستعداد للتقييم.</p><div class="resource-meta"><span>🌍 الفرنسية</span><strong>اختبارات</strong></div></div></article>
+<article class="resource-card" data-grade="4" data-title="ملخصات التربية الإسلامية السنة الرابعة"><div class="resource-cover cover-purple"><span class="resource-tag">السنة الرابعة</span>☪️</div><div class="resource-info"><h3>ملخصات التربية الإسلامية</h3><p>مراجعة منظمة لأهم المفاهيم والدروس.</p><div class="resource-meta"><span>📘 التربية الإسلامية</span><strong>ملخصات</strong></div></div></article>
+<article class="resource-card" data-grade="5" data-title="اختبارات الرياضيات السنة الخامسة ابتدائي"><div class="resource-cover cover-pink"><span class="resource-tag">السنة الخامسة</span>✏️</div><div class="resource-info"><h3>اختبارات الرياضيات</h3><p>تدريبات متنوعة للتحضير للتقييمات والامتحانات.</p><div class="resource-meta"><span>📐 الرياضيات</span><strong>اختبارات</strong></div></div></article>
+<article class="resource-card" data-grade="prep" data-title="أنشطة تعليمية تحضيري"><div class="resource-cover cover-teal"><span class="resource-tag">التحضيري</span>🧩</div><div class="resource-info"><h3>أنشطة تعليمية للتحضيري</h3><p>أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.</p><div class="resource-meta"><span>🎨 أنشطة</span><strong>تحضيري</strong></div></div></article>
+<div class="empty-state" id="emptyState">لا توجد موارد مطابقة لعملية البحث.</div></div></div></section>
+<section id="tools"><div class="container"><div class="section-heading"><span class="overline">أدوات ذكية</span><h2>أنجز مهامك بسهولة</h2><p>مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.</p></div><div class="tools-grid">
+<article class="tool-card"><div class="tool-icon">📝</div><h3>منشئ الاختبارات</h3><p>إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.</p></article><article class="tool-card"><div class="tool-icon">📊</div><h3>شبكات التقييم</h3><p>تنظيم تقييم المكتسبات ومتابعة النتائج.</p></article><article class="tool-card"><div class="tool-icon">📅</div><h3>منظم الدروس</h3><p>تخطيط الدروس والأنشطة ومتابعة الإنجاز.</p></article><article class="tool-card"><div class="tool-icon">🎮</div><h3>الألعاب التعليمية</h3><p>أنشطة تفاعلية تجعل التعلم أكثر متعة.</p></article>
+</div></div></section>
+<section class="about-section" id="about"><div class="container"><div class="about-box"><div><h2>عن المنصة</h2><p>مِداد منصة تعليمية متكاملة تجمع الموارد والخدمات والأدوات التعليمية لجميع المستويات الدراسية، وترافق الأستاذ والولي والتلميذ والمؤسسات في رحلة التعلم.</p></div><div class="about-symbol">✦</div></div></div></section>
+</main>
 
-      <nav class="nav-links" id="mainNav">
-        <a href="#home" data-i18n="navHome">الرئيسية</a>
-        <a href="#features" data-i18n="navFeatures">المميزات</a>
-        <a href="#spaces" data-i18n="navSpaces">الفضاءات</a>
-      </nav>
+<div class="teacher-dashboard" id="teacherDashboard">
+  <div class="container">
 
-      <div class="nav-actions">
-        <select class="language-select" id="languageSelect" aria-label="Language">
-          <option value="ar">العربية</option>
-          <option value="fr">Français</option>
-          <option value="en">English</option>
-        </select>
-        <button class="btn btn-primary" id="headerLoginBtn" onclick="openAuth('login')" data-i18n="login">دخول</button>
-        <button class="menu-toggle" onclick="toggleMobileNav()" aria-label="Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="homePage">
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <span class="hero-label" data-i18n="heroLabel">فضاء تعليمي متكامل</span>
-          <h1 data-i18n="heroTitle">مِداد... طريقك نحو <span>تعليم أفضل</span></h1>
-          <p data-i18n="heroText">منصة تعليمية تجمع الأستاذ والمؤسسة والمتعلم في فضاء واحد، لتنظيم الموارد التعليمية ومتابعة المسار الدراسي.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" onclick="openAuth('signup')" data-i18n="startNow">ابدأ الآن</button>
-            <a class="btn btn-light" href="#spaces" data-i18n="discoverSpaces">اكتشف الفضاءات</a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <span class="floating-note note-one"><i class="fa-solid fa-graduation-cap"></i> تعلّم وتقدّم</span>
-          <div class="hero-visual-icon"><i class="fa-solid fa-book-open-reader"></i></div>
-          <span class="floating-note note-two"><i class="fa-solid fa-lightbulb"></i> المعرفة تصنع الفرق</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="featuresTitle">ماذا تقدم مِداد؟</h2>
-          <p data-i18n="featuresSubtitle">أدوات ومساحات تساعد على تنظيم العملية التعليمية</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-file-circle-check"></i></div>
-            <h3 data-i18n="featureOneTitle">موارد تعليمية</h3>
-            <p data-i18n="featureOneText">مساحة لتنظيم ومشاركة الموارد والوثائق التعليمية.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
-            <h3 data-i18n="featureTwoTitle">فضاءات متعددة</h3>
-            <p data-i18n="featureTwoText">فضاءات مخصصة للأستاذ والمؤسسة وبقية المستخدمين.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
-            <h3 data-i18n="featureThreeTitle">متابعة منظمة</h3>
-            <p data-i18n="featureThreeText">تهيئة بيئة تساعد على متابعة الأنشطة والنتائج.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="spaces">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="spacesTitle">اختر فضاءك في مِداد</h2>
-          <p data-i18n="spacesSubtitle">سجّل الدخول أو أنشئ حسابًا للمتابعة</p>
-        </div>
-        <div class="spaces-grid">
-          <article class="space-card">
-            <div class="space-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-            <h3 data-i18n="teacherSpace">فضاء الأستاذ</h3>
-            <p data-i18n="teacherSpaceText">لإدارة الموارد والأنشطة التعليمية الخاصة بالأستاذ.</p>
-            <button class="btn btn-primary" onclick="enterSpace('teacher')" data-i18n="enterSpace">الدخول إلى الفضاء</button>
-          </article>
-
-          <article class="space-card institution">
-            <div class="space-icon"><i class="fa-solid fa-school"></i></div>
-            <h3 data-i18n="institutionSpace">فضاء المؤسسة</h3>
-            <p data-i18n="institutionSpaceText">فضاء خاص بالمؤسسات لتنظيم العمل ومتابعة المستخدمين.</p>
-            <button class="btn btn-secondary" onclick="enterSpace('institution')" data-i18n="enterSpace">الدخول إلى الفضاء</button>
-          </article>
-
-          <article class="space-card student">
-            <div class="space-icon"><i class="fa-solid fa-user-graduate"></i></div>
-            <h3 data-i18n="learnerSpace">فضاء المتعلم وولي الأمر</h3>
-            <p data-i18n="learnerSpaceText">لمتابعة المسار التعليمي والاطلاع على المحتوى المتاح.</p>
-            <button class="btn btn-outline" onclick="enterSpace('student')" data-i18n="enterSpace">الدخول إلى الفضاء</button>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Authentication modal -->
-  <div class="modal-overlay" id="authModal">
-    <div class="auth-modal">
-      <button class="modal-close" onclick="closeAuth()" aria-label="Close">×</button>
-      <h2 id="authTitle">مرحبًا بك في مِداد</h2>
-      <p class="auth-subtitle" id="authSubtitle">سجّل الدخول للمتابعة</p>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="loginTab" onclick="switchAuthMode('login')">تسجيل الدخول</button>
-        <button class="auth-tab" id="signupTab" onclick="switchAuthMode('signup')">إنشاء حساب</button>
-      </div>
-
-      <form id="authForm" onsubmit="handleAuthSubmit(event)">
-        <div class="form-group hidden" id="fullNameGroup">
-          <label for="fullName">الاسم الكامل</label>
-          <input class="form-control" id="fullName" type="text" autocomplete="name" placeholder="أدخل اسمك الكامل">
-        </div>
-
-        <div class="form-group">
-          <label for="authEmail">البريد الإلكتروني</label>
-          <input class="form-control" id="authEmail" type="email" autocomplete="email" required placeholder="example@email.com">
-        </div>
-
-        <div class="form-group">
-          <label for="authPassword">كلمة المرور</label>
-          <input class="form-control" id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="أدخل كلمة المرور">
-        </div>
-
-        <div class="form-group hidden" id="accountTypeGroup">
-          <label for="accountType">نوع الحساب</label>
-          <select class="form-control" id="accountType" onchange="handleAccountTypeChange()">
-            <option value="teacher">أستاذ</option>
-            <option value="parent">ولي أمر</option>
-            <option value="student">متعلم</option>
-            <option value="institution">مؤسسة</option>
-          </select>
-        </div>
-
-        <div class="form-group hidden" id="institutionNameGroup">
-          <label for="institutionName">اسم المؤسسة</label>
-          <input class="form-control" id="institutionName" type="text" placeholder="أدخل اسم المؤسسة">
-        </div>
-
-        <div class="auth-extra" id="authExtra">
-          <a class="text-link" href="#" onclick="sendPasswordReset(); return false;">نسيت كلمة المرور؟</a>
-        </div>
-
-        <button class="btn btn-primary btn-block" id="authSubmitBtn" type="submit">تسجيل الدخول</button>
-        <div class="form-message" id="authMessage" role="status"></div>
-      </form>
-
-      <div class="auth-divider">أو</div>
-      <button class="google-btn" onclick="signInWithGoogle()">
-        <i class="fa-brands fa-google"></i> المتابعة باستخدام Google
+    <div class="teacher-welcome">
+      <h2>مرحباً بك في فضاء الأستاذ 👩‍🏫</h2>
+      <p>كل أدواتك التربوية وتنظيم عملك في مكان واحد.</p>
+      <button class="teacher-return" onclick="returnToHome()">
+        العودة إلى الصفحة الرئيسية
       </button>
     </div>
+
+    <div class="teacher-layout">
+
+      <aside class="teacher-sidebar">
+        <h3>القائمة الرئيسية</h3>
+        <div class="teacher-menu">
+          <button class="active" onclick="openTeacherSection('home',this)">🏠 الرئيسية</button>
+          <button onclick="openTeacherSection('classes',this)">🏫 أقسامي وتلاميذي</button>
+          <button onclick="openTeacherSection('worksheets',this)">📄 أوراق العمل</button>
+          <button onclick="openTeacherSection('exams',this)">📝 الاختبارات والفروض</button>
+          <button onclick="openTeacherSection('evaluation',this)">📊 تقييم المكتسبات</button>
+          <button onclick="openTeacherSection('library',this)">📚 المكتبة التعليمية</button>
+          <button onclick="openTeacherSection('results',this)">📈 نتائج التلاميذ</button>
+          <button onclick="openTeacherSection('upload',this)">📤 إرسال مورد تعليمي</button>
+          <button onclick="openTeacherSection('profile',this)">👤 ملفي الشخصي</button>
+        </div>
+      </aside>
+
+      <div class="teacher-content">
+        <div id="teacherSectionContent">
+          <h2>لوحة التحكم الرئيسية</h2>
+          <p>مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.</p>
+
+          <div class="teacher-cards">
+            <div class="teacher-card">
+              <span>🏫</span>
+              <h4>أقسامي</h4>
+              <p>تنظيم الأقسام والتلاميذ.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📄</span>
+              <h4>أوراق العمل</h4>
+              <p>إعداد وتنظيم أوراق العمل.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📝</span>
+              <h4>الاختبارات</h4>
+              <p>إعداد الفروض والاختبارات.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📊</span>
+              <h4>التقييم</h4>
+              <p>متابعة مكتسبات التلاميذ.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📚</span>
+              <h4>المكتبة</h4>
+              <p>تصفح الموارد التعليمية.</p>
+            </div>
+            <div class="teacher-card">
+              <span>📈</span>
+              <h4>النتائج</h4>
+              <p>متابعة النتائج الدراسية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MIDAD Super Admin Dashboard -->
+<div class="admin-dashboard" id="adminDashboard">
+  <div class="container">
+
+    <div class="admin-welcome">
+      <h2>مرحباً بك في إدارة منصة مِداد 👑</h2>
+      <p>لوحة التحكم الخاصة بمالك المنصة وإدارة جميع خدماتها.</p>
+      <button class="admin-return" onclick="returnFromAdminDashboard()">
+        العودة إلى الصفحة الرئيسية
+      </button>
+    </div>
+
+    <div class="admin-layout">
+
+      <aside class="admin-sidebar">
+        <h3>إدارة المنصة</h3>
+        <div class="admin-menu">
+          <button class="active" onclick="openAdminSection('home',this)">🏠 الرئيسية</button>
+          <button onclick="openAdminSection('workspaces',this)">🏢 المؤسسات</button>
+          <button onclick="openAdminSection('subscriptions',this)">💳 الاشتراكات</button>
+          <button onclick="openAdminSection('users',this)">👥 المستخدمون</button>
+          <button onclick="openAdminSection('resources',this)">📚 الموارد التعليمية</button>
+          <button onclick="openAdminSection('payments',this)">💰 المدفوعات</button>
+          <button onclick="openAdminSection('referrals',this)">🤝 الإحالات والعمولات</button>
+          <button onclick="openAdminSection('settings',this)">⚙️ إعدادات المنصة</button>
+        </div>
+      </aside>
+
+      <div class="admin-content" id="adminSectionContent">
+        <h2>لوحة التحكم الرئيسية</h2>
+        <p>مرحباً بك في لوحة إدارة مِداد. من هنا ستتمكنين من إدارة المنصة وخدماتها.</p>
+
+        <div class="admin-cards">
+          <div class="admin-card">
+            <span>🏢</span>
+            <h4>المؤسسات</h4>
+            <p>إدارة فضاءات المؤسسات والعملاء.</p>
+          </div>
+          <div class="admin-card">
+            <span>💳</span>
+            <h4>الاشتراكات</h4>
+            <p>متابعة التجارب والاشتراكات المدفوعة.</p>
+          </div>
+          <div class="admin-card">
+            <span>👥</span>
+            <h4>المستخدمون</h4>
+            <p>متابعة حسابات المنصة وصلاحياتها.</p>
+          </div>
+          <div class="admin-card">
+            <span>💰</span>
+            <h4>المدفوعات</h4>
+            <p>متابعة عمليات الدفع والتحصيل.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="brand"><div class="brand-icon">م</div><div class="brand-name">مِداد<small>منصتك التعليمية المتكاملة</small></div></div><p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div><div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div></div><div class="copyright">© 2026 مِداد — جميع الحقوق محفوظة</div></div></footer>
+<div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">م</div><h2>مرحباً بك في مِداد</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
+<div class="auth-tabs"><button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button><button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button></div>
+<form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option><option value="institution">مؤسسة</option></select></div><div class="auth-field" id="orgField" hidden><label for="authOrgName">اسم المؤسسة</label><input id="authOrgName" type="text" placeholder="اسم المؤسسة"></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button><button type="button" id="forgotPassword"
+style="display:block;width:100%;border:0;background:none;color:#168b89;font-size:11px;font-weight:800;margin-top:12px">
+نسيت كلمة المرور؟
+</button></form>
+<form id="recoveryForm" hidden>
+  <div class="auth-field">
+    <label for="newPassword">كلمة المرور الجديدة</label>
+    <input id="newPassword" type="password"
+      minlength="8" required autocomplete="new-password"
+      placeholder="أدخلي كلمة المرور الجديدة">
   </div>
 
-  <!-- Teacher dashboard -->
-  <section class="dashboard" id="teacherDashboard">
-    <div class="container">
-      <div class="dashboard-header">
-        <div>
-          <h2>فضاء الأستاذ</h2>
-          <p id="teacherWelcome">مرحبًا بك في فضائك التعليمي</p>
-        </div>
-        <button class="btn btn-light" onclick="returnToHome()"><i class="fa-solid fa-house"></i> الرئيسية</button>
-      </div>
-      <div class="dashboard-layout">
-        <aside class="dashboard-sidebar">
-          <div class="dashboard-menu" id="teacherMenu">
-            <button class="active" onclick="openTeacherSection('home', this)"> <i class="fa-solid fa-house"></i> الرئيسية</button>
-            <button onclick="openTeacherSection('resources', this)"><i class="fa-solid fa-folder-open"></i> مواردي</button>
-            <button onclick="openTeacherSection('add', this)"><i class="fa-solid fa-circle-plus"></i> إضافة مورد</button>
-            <button onclick="openTeacherSection('profile', this)"><i class="fa-solid fa-user"></i> ملفي الشخصي</button>
-          </div>
-          <button class="btn btn-light btn-block" style="margin-top:18px" onclick="logoutUser()">تسجيل الخروج</button>
-        </aside>
-        <div class="dashboard-content" id="teacherSectionContent">
-          <h3>مرحبًا بك</h3>
-          <div class="dashboard-placeholder">فضاء الأستاذ جاهز. ستظهر هنا الأدوات المتاحة لحسابك.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="auth-field">
+    <label for="confirmNewPassword">تأكيد كلمة المرور</label>
+    <input id="confirmNewPassword" type="password"
+      minlength="8" required autocomplete="new-password"
+      placeholder="أعيدي إدخال كلمة المرور">
+  </div>
 
-  <!-- Institution dashboard -->
-  <section class="dashboard" id="institutionDashboard">
-    <div class="container">
-      <div class="dashboard-header">
-        <div>
-          <h2>فضاء المؤسسة</h2>
-          <p id="institutionWelcome">إدارة فضاء مؤسستك من مكان واحد</p>
-        </div>
-        <button class="btn btn-light" onclick="returnToHome()"><i class="fa-solid fa-house"></i> الرئيسية</button>
-      </div>
-      <div class="dashboard-layout">
-        <aside class="dashboard-sidebar">
-          <div class="dashboard-menu" id="institutionMenu">
-            <button class="active" onclick="openInstitutionSection('home', this)"> <i class="fa-solid fa-house"></i> الرئيسية</button>
-            <button onclick="openInstitutionSection('teachers', this)"><i class="fa-solid fa-chalkboard-user"></i> الأساتذة</button>
-            <button onclick="openInstitutionSection('classes', this)"><i class="fa-solid fa-users"></i> الأقسام</button>
-            <button onclick="openInstitutionSection('resources', this)"><i class="fa-solid fa-folder-open"></i> الموارد</button>
-            <button onclick="openInstitutionSection('results', this)"><i class="fa-solid fa-chart-column"></i> النتائج</button>
-            <button onclick="openInstitutionSection('subscription', this)"><i class="fa-solid fa-credit-card"></i> الاشتراك</button>
-            <button onclick="openInstitutionSection('settings', this)"><i class="fa-solid fa-gear"></i> الإعدادات</button>
-          </div>
-          <button class="btn btn-light btn-block" style="margin-top:18px" onclick="logoutUser()">تسجيل الخروج</button>
-        </aside>
-        <div class="dashboard-content" id="institutionSectionContent">
-          <h3>مرحبًا بمؤسستك</h3>
-          <div class="dashboard-placeholder">يتم إعداد مساحة المؤسسة الخاصة بك.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <button class="auth-submit" type="submit">
+    حفظ كلمة المرور الجديدة
+  </button>
+</form>
+<button type="button" id="backToLogin" class="google-btn" hidden style="margin-top:10px">
+العودة إلى تسجيل الدخول
+</button>
+<button class="google-btn" id="resendConfirmation" type="button" style="margin-top:10px">
+إعادة إرسال رسالة التأكيد
+</button>
+<div class="auth-divider">أو</div><button class="google-btn" id="googleLogin" type="button">🌐 المتابعة باستخدام Google</button><div class="auth-message" id="authMessage" role="status"></div><p class="auth-note">بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.</p></div></div>
+<script>
+// Mobile navigation
+// Supabase connection: use only the public publishable key in browser code.
+const SUPABASE_URL = 'https://eyothhanmjfttgtehkqq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sbsMfupeiH1rOHSUcaD0og_CzTc2Tvg';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  <!-- Platform administration dashboard -->
-  <section class="dashboard" id="adminDashboard">
-    <div class="container">
-      <div class="dashboard-header">
-        <div>
-          <h2>إدارة منصة مِداد</h2>
-          <p>لوحة الإدارة المركزية</p>
-        </div>
-        <button class="btn btn-light" onclick="returnToHome()"><i class="fa-solid fa-house"></i> الرئيسية</button>
-      </div>
-      <div class="dashboard-layout">
-        <aside class="dashboard-sidebar">
-          <div class="dashboard-menu" id="adminMenu">
-            <button class="active" onclick="openAdminSection('home', this)"> <i class="fa-solid fa-gauge"></i> الرئيسية</button>
-            <button onclick="openAdminSection('users', this)"><i class="fa-solid fa-users"></i> المستخدمون</button>
-            <button onclick="openAdminSection('institutions', this)"><i class="fa-solid fa-school"></i> المؤسسات</button>
-            <button onclick="openAdminSection('subscriptions', this)"><i class="fa-solid fa-credit-card"></i> الاشتراكات</button>
-            <button onclick="openAdminSection('resources', this)"><i class="fa-solid fa-folder-open"></i> الموارد</button>
-            <button onclick="openAdminSection('settings', this)"><i class="fa-solid fa-gear"></i> الإعدادات</button>
-          </div>
-          <button class="btn btn-light btn-block" style="margin-top:18px" onclick="logoutUser()">تسجيل الخروج</button>
-        </aside>
-        <div class="dashboard-content" id="adminSectionContent">
-          <h3>مرحبًا بك في إدارة المنصة</h3>
-          <div class="dashboard-placeholder">هذه المساحة مخصصة لإدارة منصة مِداد.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+// MIDAD multilingual interface - improved version
+const midadTranslations = {
+  fr: {
+    "العربية": "Arabe",
+    "مِداد": "MIDAD",
+    "منصتك التعليمية المتكاملة": "Votre plateforme éducative intégrée",
+    "الرئيسية": "Accueil",
+    "الفضاءات التعليمية": "Espaces éducatifs",
+    "المكتبة": "Bibliothèque",
+    "الأدوات الذكية": "Outils intelligents",
+    "عن المنصة": "À propos",
+    "تسجيل الدخول": "Connexion",
+    "إنشاء حساب": "Créer un compte",
+    "إنشاء حساب ←": "Créer un compte ←",
+    "إنشاء حساب جديد": "Créer un nouveau compte",
+    "تسجيل الخروج": "Déconnexion",
+    "القائمة": "Menu",
+    "✦ بيئة تعليمية تجمع الجميع": "✦ Un environnement éducatif pour tous",
+    "تعلّم، اكتشف،": "Apprenez, découvrez,",
+    "واصنع": "et construisez",
+    "مستقبلك": "votre avenir",
+    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD est une plateforme éducative qui rassemble enseignants, parents et élèves, avec des ressources et des outils intelligents pour accompagner chaque étape de l’apprentissage.",
+    "ابدأ رحلتك الآن ←": "Commencez maintenant ←",
+    "تصفح المكتبة": "Explorer la bibliothèque",
+    "مكتبة تعليمية متجددة": "Une bibliothèque éducative évolutive",
+    "رحلتك التعليمية تبدأ هنا": "Votre parcours éducatif commence ici",
+    "كل ما تحتاجه للتعلم والتميز في مكان واحد.": "Tout ce dont vous avez besoin pour apprendre et réussir au même endroit.",
+    "الأستاذ": "Enseignant",
+    "الولي": "Parent",
+    "التلميذ": "Élève",
+    "تعلم بطريقة أفضل": "Apprenez mieux",
+    "فضاءات تعليمية": "Espaces éducatifs",
+    "مستويات دراسية": "Niveaux scolaires",
+    "مواد تعليمية": "Matières éducatives",
+    "فرص للتعلم": "Possibilités d’apprentissage",
+    "فضاءاتنا التعليمية": "Nos espaces éducatifs",
+    "مساحة تناسب احتياجاتك": "Un espace adapté à vos besoins",
+    "اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.": "Choisissez votre espace et profitez de contenus et de services adaptés à votre rôle dans l’apprentissage.",
+    "فضاء الأستاذ": "Espace enseignant",
+    "فضاء الولي": "Espace parent",
+    "فضاء التلميذ": "Espace élève",
+    "موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.": "Ressources pédagogiques, préparation des cours, création d’examens, grilles d’évaluation et outils d’organisation.",
+    "تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.": "Suivez les progrès de votre enfant, accompagnez ses révisions et découvrez des activités et des conseils.",
+    "دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.": "Des leçons simples, des exercices interactifs, des jeux éducatifs et des tests pour progresser.",
+    "الدخول إلى فضاء الأستاذ ←": "Accéder à l’espace enseignant ←",
+    "الدخول إلى فضاء الولي ←": "Accéder à l’espace parent ←",
+    "الدخول إلى فضاء التلميذ ←": "Accéder à l’espace élève ←",
+    "المكتبة التعليمية": "Bibliothèque éducative",
+    "المعرفة بين يديك": "Le savoir à portée de main",
+    "اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.": "Découvrez des ressources classées par niveau, matière et type de contenu.",
+    "ابحث عن درس، تمرين، اختبار...": "Rechercher une leçon, un exercice, un examen...",
+    "الكل": "Tout",
+    "التحضيري": "Préparatoire",
+    "الأولى": "Première année",
+    "الثانية": "Deuxième année",
+    "الثالثة": "Troisième année",
+    "الرابعة": "Quatrième année",
+    "الخامسة": "Cinquième année",
+    "السنة الأولى": "Première année",
+    "السنة الثانية": "Deuxième année",
+    "السنة الثالثة": "Troisième année",
+    "السنة الرابعة": "Quatrième année",
+    "السنة الخامسة": "Cinquième année",
+    "تمارين اللغة العربية": "Exercices de langue arabe",
+    "أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.": "Activités pour développer les compétences en lecture et en écriture.",
+    "اللغة العربية": "Langue arabe",
+    "تمارين": "Exercices",
+    "دروس الرياضيات": "Cours de mathématiques",
+    "مفاهيم أساسية وتطبيقات مبسطة في الحساب.": "Notions fondamentales et exercices simples de calcul.",
+    "الرياضيات": "Mathématiques",
+    "دروس": "Cours",
+    "اختبارات اللغة الفرنسية": "Tests de langue française",
+    "نماذج متنوعة للتدريب والاستعداد للتقييم.": "Différents modèles pour s’entraîner et se préparer aux évaluations.",
+    "الفرنسية": "Français",
+    "اختبارات": "Tests",
+    "ملخصات التربية الإسلامية": "Résumés d’éducation islamique",
+    "مراجعة منظمة لأهم المفاهيم والدروس.": "Révision organisée des notions et des leçons essentielles.",
+    "التربية الإسلامية": "Éducation islamique",
+    "ملخصات": "Résumés",
+    "اختبارات الرياضيات": "Tests de mathématiques",
+    "تدريبات متنوعة للتحضير للتقييمات والامتحانات.": "Exercices variés pour préparer les évaluations et les examens.",
+    "أنشطة تعليمية للتحضيري": "Activités éducatives préparatoires",
+    "أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.": "Activités ludiques pour développer l’observation, la concentration et préparer à l’école.",
+    "أنشطة": "Activités",
+    "لا توجد موارد مطابقة لعملية البحث.": "Aucune ressource ne correspond à votre recherche.",
+    "أدوات ذكية": "Outils intelligents",
+    "أنجز مهامك بسهولة": "Accomplissez vos tâches facilement",
+    "مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.": "Un ensemble d’outils pour faciliter le travail et l’apprentissage.",
+    "منشئ الاختبارات": "Créateur d’évaluations",
+    "إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.": "Créer des tests et des exercices selon le niveau et la matière.",
+    "شبكات التقييم": "Grilles d’évaluation",
+    "تنظيم تقييم المكتسبات ومتابعة النتائج.": "Organiser l’évaluation des acquis et suivre les résultats.",
+    "منظم الدروس": "Planificateur de cours",
+    "تخطيط الدروس والأنشطة ومتابعة الإنجاز.": "Planifier les cours et les activités et suivre leur réalisation.",
+    "الألعاب التعليمية": "Jeux éducatifs",
+    "أنشطة تفاعلية تجعل التعلم أكثر متعة.": "Des activités interactives pour rendre l’apprentissage plus amusant.",
+    "عن المنصة": "À propos de la plateforme",
+    "مِداد منصة تعليمية متكاملة تجمع الموارد والخدمات والأدوات التعليمية لجميع المستويات الدراسية، وترافق الأستاذ والولي والتلميذ والمؤسسات في رحلة التعلم.": "MIDAD est une plateforme éducative qui rassemble des ressources, des services et des outils pour tous les niveaux scolaires et accompagne les enseignants, les parents, les élèves et les établissements.",
+    "روابط سريعة": "Liens rapides",
+    "فضاءات المنصة": "Espaces de la plateforme",
+    "جميع الحقوق محفوظة": "Tous droits réservés",
+    "مرحباً بك في مِداد": "Bienvenue sur MIDAD",
+    "حسابك هو بوابتك إلى فضائك التعليمي": "Votre compte est la porte d’accès à votre espace éducatif",
+    "الاسم الكامل": "Nom complet",
+    "أدخل اسمك الكامل": "Entrez votre nom complet",
+    "نوع الحساب": "Type de compte",
+    "أستاذ": "Enseignant",
+    "ولي": "Parent",
+    "تلميذ": "Élève",
+    "البريد الإلكتروني": "Adresse e-mail",
+    "كلمة المرور": "Mot de passe",
+    "ثمانية أحرف على الأقل": "Huit caractères minimum",
+    "نسيت كلمة المرور؟": "Mot de passe oublié ?",
+    "أدخلي بريدك الإلكتروني أولاً.": "Veuillez d’abord saisir votre adresse e-mail.",
+    "استعادة كلمة المرور": "Récupération du mot de passe",
+    "أدخلي بريدك الإلكتروني وسنرسل لك رابط الاستعادة": "Saisissez votre e-mail pour recevoir un lien de récupération.",
+    "جارٍ إرسال رابط الاستعادة...": "Envoi du lien de récupération...",
+    "تم طلب رابط الاستعادة. تفقدي بريدك الإلكتروني والرسائل غير المرغوب فيها.": "La demande a été envoyée. Vérifiez votre boîte e-mail et vos courriers indésirables.",
+    "تعذر إرسال رابط الاستعادة: ": "Impossible d’envoyer le lien de récupération : ",
+    "إعادة إرسال رسالة التأكيد": "Renvoyer l’e-mail de confirmation",
+    "تم طلب رسالة تأكيد جديدة. تفقدي بريدك الإلكتروني.": "Un nouvel e-mail de confirmation a été demandé. Vérifiez votre boîte e-mail.",
+    "تعذر الإرسال: ": "Échec de l’envoi : ",
+    "أو": "Ou",
+    "المتابعة باستخدام Google": "Continuer avec Google",
+    "بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.": "En créant un compte, vous acceptez les conditions d’utilisation et la politique de confidentialité.",
+    "أدخلي كلمة المرور الجديدة": "Saisissez le nouveau mot de passe",
+    "أعيدي إدخال كلمة المرور": "Confirmez le nouveau mot de passe",
+    "تأكيد كلمة المرور": "Confirmer le mot de passe",
+    "حفظ كلمة المرور الجديدة": "Enregistrer le nouveau mot de passe",
+    "العودة إلى تسجيل الدخول": "Retour à la connexion",
+    "تم بنجاح": "Terminé avec succès",
+    "تنبيه": "Attention",
+    "حسناً": "OK",
+    "مرحباً بك في فضاء الأستاذ 👩‍🏫": "Bienvenue dans l’espace enseignant 👩‍🏫",
+    "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "Tous vos outils pédagogiques et votre organisation au même endroit.",
+    "العودة إلى الصفحة الرئيسية": "Retour à l’accueil",
+    "القائمة الرئيسية": "Menu principal",
+    "أقسامي وتلاميذي": "Mes classes et mes élèves",
+    "أوراق العمل": "Fiches d’exercices",
+    "الاختبارات والفروض": "Examens et devoirs",
+    "تقييم المكتسبات": "Évaluation des acquis",
+    "نتائج التلاميذ": "Résultats des élèves",
+    "إرسال مورد تعليمي": "Envoyer une ressource éducative",
+    "ملفي الشخصي": "Mon profil",
+    "لوحة التحكم الرئيسية": "Tableau de bord principal",
+    "مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.": "Bienvenue ! Accédez ici à tous vos outils pédagogiques.",
+    "هنا سنضيف الأقسام وننظم قوائم التلاميذ.": "Vous pourrez ici ajouter des classes et organiser les listes d’élèves.",
+    "هنا سنجهز أدوات إنشاء أوراق العمل وتنظيمها.": "Les outils de création et d’organisation des fiches seront disponibles ici.",
+    "هنا سنبني منشئ الاختبارات والفروض.": "Le créateur de tests et d’examens sera disponible ici.",
+    "هنا سنضيف شبكات تقييم مكتسبات التلاميذ.": "Les grilles d’évaluation des acquis seront ajoutées ici.",
+    "هنا ستظهر الموارد التعليمية المتاحة للأستاذ.": "Les ressources éducatives disponibles pour l’enseignant apparaîtront ici.",
+    "هنا سنعرض نتائج التلاميذ بعد ربطها بالبيانات.": "Les résultats des élèves seront affichés ici après leur connexion aux données.",
+    "هنا سنضيف نموذج إرسال الموارد للمراجعة والنشر.": "Un formulaire d’envoi des ressources pour vérification et publication sera ajouté ici.",
+    "هنا ستظهر معلومات حساب الأستاذ وإعداداته.": "Les informations et paramètres du compte enseignant apparaîtront ici.",
+    "أقسامي": "Mes classes",
+    "تنظيم الأقسام والتلاميذ.": "Organisation des classes et des élèves.",
+    "إعداد وتنظيم أوراق العمل.": "Créer et organiser les fiches d’exercices.",
+    "الاختبارات": "Examens",
+    "إعداد الفروض والاختبارات.": "Préparer les devoirs et les examens.",
+    "التقييم": "Évaluation",
+    "متابعة مكتسبات التلاميذ.": "Suivre les acquis des élèves.",
+    "المكتبة": "Bibliothèque",
+    "تصفح الموارد التعليمية.": "Consulter les ressources éducatives.",
+    "النتائج": "Résultats",
+    "متابعة النتائج الدراسية.": "Suivre les résultats scolaires.",
+    "تم إنشاء الحساب وحفظ بياناتك بنجاح.": "Votre compte a été créé et vos données ont été enregistrées.",
+    "تم إنشاء الحساب. افتحي رسالة التأكيد التي وصلتك إلى البريد الإلكتروني، ثم سجّلي الدخول.": "Votre compte a été créé. Ouvrez l’e-mail de confirmation, puis connectez-vous.",
+    "جارٍ إنشاء الحساب...": "Création du compte...",
+    "جارٍ تسجيل الدخول...": "Connexion en cours...",
+    "تم تسجيل الدخول بنجاح. مرحباً بك!": "Connexion réussie. Bienvenue !",
+    "تم تسجيل الخروج بنجاح. نراك قريباً!": "Déconnexion réussie. À bientôt !",
+    "يرجى إدخال الاسم الكامل.": "Veuillez saisir votre nom complet.",
+    "كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.": "Le mot de passe doit contenir au moins 8 caractères.",
+    "كلمة المرور يجب أن تكون 8 أحرف على الأقل.": "Le mot de passe doit contenir au moins 8 caractères.",
+    "كلمتا المرور غير متطابقتين.": "Les deux mots de passe ne correspondent pas.",
+    "جارٍ حفظ كلمة المرور...": "Enregistrement du mot de passe...",
+    "تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.": "Le mot de passe a été modifié. Vous pouvez maintenant vous connecter.",
+    "تعذر تغيير كلمة المرور: ": "Impossible de modifier le mot de passe : ",
+    "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Adresse e-mail ou mot de passe incorrect.",
+    "يجب تأكيد بريدك الإلكتروني أولاً من الرسالة المرسلة إليك.": "Veuillez d’abord confirmer votre adresse e-mail.",
+    "هذا البريد مسجل من قبل. جرّبي تسجيل الدخول.": "Cette adresse e-mail est déjà enregistrée. Essayez de vous connecter.",
+    "حدث خطأ غير متوقع.": "Une erreur inattendue s’est produite.",
+    "تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.": "Impossible de vérifier les données de votre compte. Veuillez réessayer.",
+    "لم يتم العثور على بيانات حسابك.": "Les données de votre compte sont introuvables.",
+    "عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.": "Désolé, cet espace n’est pas destiné à votre type de compte. Veuillez choisir l’espace approprié.",
+    "تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!": "Votre compte a été vérifié. Bienvenue dans votre espace éducatif !",
+    "تعذر تسجيل Google. تأكدي من تفعيل Google Provider وإعداد Redirect URLs في Supabase. ": "Impossible de lancer Google. Vérifiez l’activation du fournisseur Google et les URL de redirection dans Supabase. ",
+    "تعذر تسجيل الخروج: ": "Impossible de se déconnecter : "
+  },
 
-  <div class="toast" id="toastMessage" role="status"></div>
-    <footer class="site-footer" id="siteFooter">
-    <div class="container footer-inner">
-      <div>
-        <div class="brand" style="color:white">
-          <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
-          <span>مِداد | MIDAD</span>
-        </div>
-        <p data-i18n="footerText">منصة تعليمية تجمعنا من أجل تعليم أفضل.</p>
-      </div>
-      <p>© <span id="currentYear"></span> MIDAD. All rights reserved.</p>
-    </div>
-  </footer>
+  en: {
+    "العربية": "Arabic",
+    "مِداد": "MIDAD",
+    "منصتك التعليمية المتكاملة": "Your Complete Learning Platform",
+    "الرئيسية": "Home",
+    "الفضاءات التعليمية": "Learning Spaces",
+    "المكتبة": "Library",
+    "الأدوات الذكية": "Smart Tools",
+    "عن المنصة": "About",
+    "تسجيل الدخول": "Log in",
+    "إنشاء حساب": "Create Account",
+    "إنشاء حساب ←": "Create Account ←",
+    "إنشاء حساب جديد": "Create New Account",
+    "تسجيل الخروج": "Log out",
+    "القائمة": "Menu",
+    "✦ بيئة تعليمية تجمع الجميع": "✦ A Learning Environment for Everyone",
+    "تعلّم، اكتشف،": "Learn, discover,",
+    "واصنع": "and shape",
+    "مستقبلك": "your future",
+    "مِداد فضاء تعليمي متكامل يجمع الأستاذ والولي والتلميذ، ويوفر الموارد التعليمية والأدوات الذكية لدعم رحلة التعلم في كل خطوة.": "MIDAD is an integrated learning platform bringing together teachers, parents, and students, with educational resources and smart tools to support every step of the learning journey.",
+    "ابدأ رحلتك الآن ←": "Start Your Journey ←",
+    "تصفح المكتبة": "Explore the Library",
+    "مكتبة تعليمية متجددة": "An Evolving Learning Library",
+    "رحلتك التعليمية تبدأ هنا": "Your Learning Journey Starts Here",
+    "كل ما تحتاجه للتعلم والتميز في مكان واحد.": "Everything you need to learn and succeed in one place.",
+    "الأستاذ": "Teacher",
+    "الولي": "Parent",
+    "التلميذ": "Student",
+    "تعلم بطريقة أفضل": "Learn Better",
+    "فضاءات تعليمية": "Learning Spaces",
+    "مستويات دراسية": "School Levels",
+    "مواد تعليمية": "Learning Subjects",
+    "فرص للتعلم": "Learning Opportunities",
+    "فضاءاتنا التعليمية": "Our Learning Spaces",
+    "مساحة تناسب احتياجاتك": "A Space for Your Needs",
+    "اختر الفضاء المناسب لك واستفد من محتوى وخدمات مصممة خصيصاً لدورك في العملية التعليمية.": "Choose your space and enjoy content and services designed for your role in education.",
+    "فضاء الأستاذ": "Teacher Space",
+    "فضاء الولي": "Parent Space",
+    "فضاء التلميذ": "Student Space",
+    "موارد تربوية، تحضير الدروس، إعداد الاختبارات، شبكات التقييم وأدوات تنظيم العمل.": "Teaching resources, lesson preparation, test creation, assessment grids, and work organization tools.",
+    "تابع تقدم طفلك، ساعده على المراجعة، واكتشف أنشطة ونصائح لدعمه في المنزل.": "Track your child's progress, help with revision, and discover activities and tips for home learning.",
+    "دروس مبسطة، تمارين تفاعلية، ألعاب تعليمية واختبارات تساعدك على تطوير مستواك.": "Simple lessons, interactive exercises, educational games, and tests to help you improve.",
+    "الدخول إلى فضاء الأستاذ ←": "Enter Teacher Space ←",
+    "الدخول إلى فضاء الولي ←": "Enter Parent Space ←",
+    "الدخول إلى فضاء التلميذ ←": "Enter Student Space ←",
+    "المكتبة التعليمية": "Learning Library",
+    "المعرفة بين يديك": "Knowledge at Your Fingertips",
+    "اكتشف الموارد التعليمية المنظمة حسب المستوى والمادة ونوع المحتوى.": "Explore learning resources organized by level, subject, and content type.",
+    "ابحث عن درس، تمرين، اختبار...": "Search for a lesson, exercise, or test...",
+    "الكل": "All",
+    "التحضيري": "Preparatory",
+    "الأولى": "First Year",
+    "الثانية": "Second Year",
+    "الثالثة": "Third Year",
+    "الرابعة": "Fourth Year",
+    "الخامسة": "Fifth Year",
+    "السنة الأولى": "First Year",
+    "السنة الثانية": "Second Year",
+    "السنة الثالثة": "Third Year",
+    "السنة الرابعة": "Fourth Year",
+    "السنة الخامسة": "Fifth Year",
+    "تمارين اللغة العربية": "Arabic Language Exercises",
+    "أنشطة وتطبيقات لدعم مهارات القراءة والكتابة.": "Activities and exercises to develop reading and writing skills.",
+    "اللغة العربية": "Arabic Language",
+    "تمارين": "Exercises",
+    "دروس الرياضيات": "Mathematics Lessons",
+    "مفاهيم أساسية وتطبيقات مبسطة في الحساب.": "Basic concepts and simple arithmetic exercises.",
+    "الرياضيات": "Mathematics",
+    "دروس": "Lessons",
+    "اختبارات اللغة الفرنسية": "French Language Tests",
+    "نماذج متنوعة للتدريب والاستعداد للتقييم.": "Various practice tests to prepare for assessments.",
+    "الفرنسية": "French",
+    "اختبارات": "Tests",
+    "ملخصات التربية الإسلامية": "Islamic Education Summaries",
+    "مراجعة منظمة لأهم المفاهيم والدروس.": "Organized revision of key concepts and lessons.",
+    "التربية الإسلامية": "Islamic Education",
+    "ملخصات": "Summaries",
+    "اختبارات الرياضيات": "Mathematics Tests",
+    "تدريبات متنوعة للتحضير للتقييمات والامتحانات.": "Various exercises to prepare for assessments and exams.",
+    "أنشطة تعليمية للتحضيري": "Preparatory Learning Activities",
+    "أنشطة ممتعة لتنمية الملاحظة والتركيز والاستعداد للمدرسة.": "Fun activities that develop observation and concentration and prepare children for school.",
+    "أنشطة": "Activities",
+    "لا توجد موارد مطابقة لعملية البحث.": "No resources match your search.",
+    "أدوات ذكية": "Smart Tools",
+    "أنجز مهامك بسهولة": "Get Things Done Easily",
+    "مجموعة من الأدوات المساعدة لتسهيل العمل والتعلم.": "A collection of tools to make teaching and learning easier.",
+    "منشئ الاختبارات": "Test Creator",
+    "إعداد اختبارات وتمارين منظمة حسب المستوى والمادة.": "Create tests and exercises organized by level and subject.",
+    "شبكات التقييم": "Assessment Grids",
+    "تنظيم تقييم المكتسبات ومتابعة النتائج.": "Organize learning assessments and track results.",
+    "منظم الدروس": "Lesson Planner",
+    "تخطيط الدروس والأنشطة ومتابعة الإنجاز.": "Plan lessons and activities and track progress.",
+    "الألعاب التعليمية": "Educational Games",
+    "أنشطة تفاعلية تجعل التعلم أكثر متعة.": "Interactive activities that make learning more enjoyable.",
+    "عن المنصة": "About the Platform",
+    "مِداد منصة تعليمية متكاملة تجمع الموارد والخدمات والأدوات التعليمية لجميع المستويات الدراسية، وترافق الأستاذ والولي والتلميذ والمؤسسات في رحلة التعلم.": "MIDAD is an integrated learning platform providing resources, services, and educational tools for all school levels, supporting teachers, parents, students, and institutions throughout the learning journey.",
+    "روابط سريعة": "Quick Links",
+    "فضاءات المنصة": "Platform Spaces",
+    "جميع الحقوق محفوظة": "All Rights Reserved",
+    "مرحباً بك في مِداد": "Welcome to MIDAD",
+    "حسابك هو بوابتك إلى فضائك التعليمي": "Your account is your gateway to your learning space",
+    "الاسم الكامل": "Full Name",
+    "أدخل اسمك الكامل": "Enter your full name",
+    "نوع الحساب": "Account Type",
+    "أستاذ": "Teacher",
+    "ولي": "Parent",
+    "تلميذ": "Student",
+    "البريد الإلكتروني": "Email Address",
+    "كلمة المرور": "Password",
+    "ثمانية أحرف على الأقل": "At least 8 characters",
+    "نسيت كلمة المرور؟": "Forgot Password?",
+    "أدخلي بريدك الإلكتروني أولاً.": "Please enter your email address first.",
+    "استعادة كلمة المرور": "Password Recovery",
+    "أدخلي بريدك الإلكتروني وسنرسل لك رابط الاستعادة": "Enter your email and we will send you a recovery link.",
+    "جارٍ إرسال رابط الاستعادة...": "Sending recovery link...",
+    "تم طلب رابط الاستعادة. تفقدي بريدك الإلكتروني والرسائل غير المرغوب فيها.": "The recovery link has been requested. Check your inbox and spam folder.",
+    "تعذر إرسال رابط الاستعادة: ": "Unable to send recovery link: ",
+    "إعادة إرسال رسالة التأكيد": "Resend Confirmation Email",
+    "تم طلب رسالة تأكيد جديدة. تفقدي بريدك الإلكتروني.": "A new confirmation email has been requested. Check your inbox.",
+    "تعذر الإرسال: ": "Unable to send: ",
+    "أو": "Or",
+    "المتابعة باستخدام Google": "Continue with Google",
+    "بإنشاء حسابك، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.": "By creating an account, you agree to the Terms of Use and Privacy Policy.",
+    "أدخلي كلمة المرور الجديدة": "Enter your new password",
+    "أعيدي إدخال كلمة المرور": "Re-enter your password",
+    "تأكيد كلمة المرور": "Confirm Password",
+    "حفظ كلمة المرور الجديدة": "Save New Password",
+    "العودة إلى تسجيل الدخول": "Back to Log In",
+    "تم بنجاح": "Success",
+    "تنبيه": "Notice",
+    "حسناً": "OK",
+    "مرحباً بك في فضاء الأستاذ 👩‍🏫": "Welcome to Teacher Space 👩‍🏫",
+    "كل أدواتك التربوية وتنظيم عملك في مكان واحد.": "All your teaching tools and work organization in one place.",
+    "العودة إلى الصفحة الرئيسية": "Back to Home",
+    "القائمة الرئيسية": "Main Menu",
+    "أقسامي وتلاميذي": "My Classes and Students",
+    "أوراق العمل": "Worksheets",
+    "الاختبارات والفروض": "Tests and Exams",
+    "تقييم المكتسبات": "Learning Assessment",
+    "نتائج التلاميذ": "Student Results",
+    "إرسال مورد تعليمي": "Submit a Learning Resource",
+    "ملفي الشخصي": "My Profile",
+    "لوحة التحكم الرئيسية": "Main Dashboard",
+    "مرحباً بك! من هنا يمكنك الوصول إلى جميع أدواتك التعليمية.": "Welcome! Access all your educational tools here.",
+    "هنا سنضيف الأقسام وننظم قوائم التلاميذ.": "You will be able to add classes and organize student lists here.",
+    "هنا سنجهز أدوات إنشاء أوراق العمل وتنظيمها.": "Worksheet creation and organization tools will be available here.",
+    "هنا سنبني منشئ الاختبارات والفروض.": "The test and exam creator will be available here.",
+    "هنا سنضيف شبكات تقييم مكتسبات التلاميذ.": "Student learning assessment grids will be added here.",
+    "هنا ستظهر الموارد التعليمية المتاحة للأستاذ.": "Educational resources available to teachers will appear here.",
+    "هنا سنعرض نتائج التلاميذ بعد ربطها بالبيانات.": "Student results will appear here once connected to the data.",
+    "هنا سنضيف نموذج إرسال الموارد للمراجعة والنشر.": "A resource submission form for review and publishing will be added here.",
+    "هنا ستظهر معلومات حساب الأستاذ وإعداداته.": "Teacher account information and settings will appear here.",
+    "أقسامي": "My Classes",
+    "تنظيم الأقسام والتلاميذ.": "Organize classes and students.",
+    "إعداد وتنظيم أوراق العمل.": "Create and organize worksheets.",
+    "الاختبارات": "Tests",
+    "إعداد الفروض والاختبارات.": "Prepare assignments and tests.",
+    "التقييم": "Assessment",
+    "متابعة مكتسبات التلاميذ.": "Track student learning progress.",
+    "تصفح الموارد التعليمية.": "Browse educational resources.",
+    "النتائج": "Results",
+    "متابعة النتائج الدراسية.": "Track academic results.",
+    "تم إنشاء الحساب وحفظ بياناتك بنجاح.": "Your account was created and your information was saved successfully.",
+    "تم إنشاء الحساب. افتحي رسالة التأكيد التي وصلتك إلى البريد الإلكتروني، ثم سجّلي الدخول.": "Your account has been created. Open the confirmation email, then log in.",
+    "جارٍ إنشاء الحساب...": "Creating account...",
+    "جارٍ تسجيل الدخول...": "Logging in...",
+    "تم تسجيل الدخول بنجاح. مرحباً بك!": "Logged in successfully. Welcome!",
+    "تم تسجيل الخروج بنجاح. نراك قريباً!": "Déconnexion réussie. À bientôt !",
+    "يرجى إدخال الاسم الكامل.": "Veuillez saisir votre nom complet.",
+    "كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.": "Le mot de passe doit contenir au moins 8 caractères.",
+    "كلمة المرور يجب أن تكون 8 أحرف على الأقل.": "Le mot de passe doit contenir au moins 8 caractères.",
+    "كلمتا المرور غير متطابقتين.": "Les deux mots de passe ne correspondent pas.",
+    "جارٍ حفظ كلمة المرور...": "Enregistrement du mot de passe...",
+    "تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.": "Le mot de passe a été modifié. Vous pouvez maintenant vous connecter.",
+    "تعذر تغيير كلمة المرور: ": "Impossible de modifier le mot de passe : ",
+    "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Adresse e-mail ou mot de passe incorrect.",
+    "يجب تأكيد بريدك الإلكتروني أولاً من الرسالة المرسلة إليك.": "Veuillez d’abord confirmer votre adresse e-mail.",
+    "هذا البريد مسجل من قبل. جرّبي تسجيل الدخول.": "Cette adresse e-mail est déjà enregistrée. Essayez de vous connecter.",
+    "حدث خطأ غير متوقع.": "Une erreur inattendue s’est produite.",
+    "تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.": "Impossible de vérifier les données de votre compte. Veuillez réessayer.",
+    "لم يتم العثور على بيانات حسابك.": "Les données de votre compte sont introuvables.",
+    "عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.": "Désolé, cet espace n’est pas destiné à votre type de compte. Veuillez choisir l’espace approprié.",
+    "تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!": "Votre compte a été vérifié. Bienvenue dans votre espace éducatif !",
+    "تعذر تسجيل Google. تأكدي من تفعيل Google Provider وإعداد Redirect URLs في Supabase. ": "Impossible de lancer Google. Vérifiez l’activation du fournisseur Google et les URL de redirection dans Supabase. ",
+    "تعذر تسجيل الخروج: ": "Impossible de se déconnecter : "
+  }
+};
 
-  <script>
-    // =====================================================
-    // 1. SUPABASE CONFIGURATION
-    // =====================================================
+// MIDAD - Additional homepage translations
+Object.assign(midadTranslations.fr, {
+    "ابدأ رحلتك التعليمية": "Commencez votre parcours éducatif",
+    "مجاني": "Gratuit",
+    "التحضيري": "Préparatoire",
+    "جميع الحقوق محفوظة": "Tous droits réservés",
+    "منصة تعليمية متكاملة": "Une plateforme éducative intégrée"
+});
 
-    const SUPABASE_URL = 'https://eyothhanmjfttgtehkqq.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sbsMfupeiH1rOHSUcaD0og_CzTc2Tvg';
+Object.assign(midadTranslations.en, {
+    "ابدأ رحلتك التعليمية": "Start Your Learning Journey",
+    "مجاني": "Free",
+    "التحضيري": "Preparatory",
+    "جميع الحقوق محفوظة": "All rights reserved",
+    "منصة تعليمية متكاملة": "An Integrated Educational Platform"
+});
 
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+// MIDAD - Missing homepage and footer translations
+Object.assign(midadTranslations.fr, {
+    "📚 مكتبة تعليمية متجددة": "📚 Une bibliothèque éducative évolutive",
+    "✨ تعلم بطريقة أفضل": "✨ Apprenez mieux",
+    "فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.": "Un espace éducatif qui accompagne les enseignants, les parents et les élèves dans leur parcours d’apprentissage et de réussite.",
+    "© 2026 مِداد — جميع الحقوق محفوظة": "© 2026 MIDAD — Tous droits réservés"
+});
 
-    // =====================================================
-    // 2. GLOBAL APPLICATION STATE
-    // =====================================================
+Object.assign(midadTranslations.en, {
+    "📚 مكتبة تعليمية متجددة": "📚 An Evolving Learning Library",
+    "✨ تعلم بطريقة أفضل": "✨ Learn Better",
+    "فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.": "An educational space supporting teachers, parents, and students throughout their learning journey.",
+    "© 2026 مِداد — جميع الحقوق محفوظة": "© 2026 MIDAD — All Rights Reserved"
+});
 
-    let currentUser = null;
-    let currentProfile = null;
-    let currentWorkspaceId = null;
-    let pendingSpaceRole = null;
-    let currentLanguage = 'ar';
-    let authMode = 'login';
-    let workspaceSetupPromises = new Map();
+Object.assign(midadTranslations.fr, {
+    "📚 اللغة العربية": "📚 Langue arabe",
+    "📐 الرياضيات": "📐 Mathématiques",
+    "🌍 الفرنسية": "🌍 Français",
+    "📘 التربية الإسلامية": "📘 Éducation islamique",
+    "🎨 أنشطة": "🎨 Activités",
+    "تحضيري": "Préparatoire"
+});
 
-    const PLATFORM_OWNER_ID = 'e79d4735-f6a0-4f4a-a9d2-f48e3353abaf';
-    const PLATFORM_OWNER_EMAIL = 'mnthyalhly9@gmail.com';
+Object.assign(midadTranslations.en, {
+    "📚 اللغة العربية": "📚 Arabic Language",
+    "📐 الرياضيات": "📐 Mathematics",
+    "🌍 الفرنسية": "🌍 French",
+    "📘 التربية الإسلامية": "📘 Islamic Education",
+    "🎨 أنشطة": "🎨 Activities",
+    "تحضيري": "Preparatory"
+});
 
-    // =====================================================
-    // 3. TRANSLATIONS
-    // =====================================================
+Object.assign(midadTranslations.fr, {"مؤسسة":"Établissement","اسم المؤسسة":"Nom de l’établissement"});
+Object.assign(midadTranslations.en, {"مؤسسة":"Institution","اسم المؤسسة":"Institution name"});
 
-    const midadTranslations = {
-      ar: {
-        navHome: 'الرئيسية',
-        navFeatures: 'المميزات',
-        navSpaces: 'الفضاءات',
-        login: 'دخول',
-        heroLabel: 'فضاء تعليمي متكامل',
-        heroTitle: 'مِداد... طريقك نحو تعليم أفضل',
-        heroText: 'منصة تعليمية تجمع الأستاذ والمؤسسة والمتعلم في فضاء واحد، لتنظيم الموارد التعليمية ومتابعة المسار الدراسي.',
-        startNow: 'ابدأ الآن',
-        discoverSpaces: 'اكتشف الفضاءات',
-        featuresTitle: 'ماذا تقدم مِداد؟',
-        featuresSubtitle: 'أدوات ومساحات تساعد على تنظيم العملية التعليمية',
-        featureOneTitle: 'موارد تعليمية',
-        featureOneText: 'مساحة لتنظيم ومشاركة الموارد والوثائق التعليمية.',
-        featureTwoTitle: 'فضاءات متعددة',
-        featureTwoText: 'فضاءات مخصصة للأستاذ والمؤسسة وبقية المستخدمين.',
-        featureThreeTitle: 'متابعة منظمة',
-        featureThreeText: 'تهيئة بيئة تساعد على متابعة الأنشطة والنتائج.',
-        spacesTitle: 'اختر فضاءك في مِداد',
-        spacesSubtitle: 'سجّل الدخول أو أنشئ حسابًا للمتابعة',
-        teacherSpace: 'فضاء الأستاذ',
-        teacherSpaceText: 'لإدارة الموارد والأنشطة التعليمية الخاصة بالأستاذ.',
-        institutionSpace: 'فضاء المؤسسة',
-        institutionSpaceText: 'فضاء خاص بالمؤسسات لتنظيم العمل ومتابعة المستخدمين.',
-        learnerSpace: 'فضاء المتعلم وولي الأمر',
-        learnerSpaceText: 'لمتابعة المسار التعليمي والاطلاع على المحتوى المتاح.',
-        enterSpace: 'الدخول إلى الفضاء',
-        footerText: 'منصة تعليمية تجمعنا من أجل تعليم أفضل.',
-        loginTitle: 'مرحبًا بعودتك',
-        loginSubtitle: 'سجّل الدخول للمتابعة',
-        signupTitle: 'إنشاء حساب جديد',
-        signupSubtitle: 'أنشئ حسابك للانضمام إلى مِداد',
-        loginTab: 'تسجيل الدخول',
-        signupTab: 'إنشاء حساب',
-        fullName: 'الاسم الكامل',
-        email: 'البريد الإلكتروني',
-        password: 'كلمة المرور',
-        accountType: 'نوع الحساب',
-        teacher: 'أستاذ',
-        parent: 'ولي أمر',
-        student: 'متعلم',
-        institution: 'مؤسسة',
-        institutionName: 'اسم المؤسسة',
-        forgotPassword: 'نسيت كلمة المرور؟',
-        loginButton: 'تسجيل الدخول',
-        signupButton: 'إنشاء الحساب',
-        googleLogin: 'المتابعة باستخدام Google',
-        or: 'أو',
-        requiredFields: 'يرجى ملء جميع الحقول المطلوبة.',
-        invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
-        passwordLength: 'كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل.',
-        institutionNameRequired: 'يرجى إدخال اسم المؤسسة.',
-        loginSuccess: 'تم تسجيل الدخول بنجاح.',
-        signupSuccess: 'تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب منك ذلك.',
-        logoutSuccess: 'تم تسجيل الخروج.',
-        resetSent: 'تم إرسال رابط استعادة كلمة المرور إلى بريدك.',
-        authError: 'حدث خطأ. يرجى المحاولة مرة أخرى.',
-        profileError: 'تعذر تحميل ملف المستخدم.',
-        workspaceError: 'تعذر إعداد مساحة المؤسسة. يرجى المحاولة لاحقًا.',
-        accessDenied: 'ليس لديك صلاحية الوصول إلى هذه الصفحة.',
-        institutionCreated: 'تم إعداد مساحة المؤسسة.',
-        trialNotice: 'تم إعداد مساحة المؤسسة. حالة التجربة والاشتراك تُعرض حسب البيانات المسجلة.',
-        welcome: 'مرحبًا',
-        home: 'الرئيسية',
-        resources: 'الموارد',
-        addResource: 'إضافة مورد',
-        profile: 'ملفي الشخصي',
-        teachers: 'الأساتذة',
-        classes: 'الأقسام',
-        results: 'النتائج',
-        subscription: 'الاشتراك',
-        settings: 'الإعدادات',
-        users: 'المستخدمون',
-        institutions: 'المؤسسات',
-        subscriptions: 'الاشتراكات',
-        adminHome: 'لوحة الإدارة',
-        teacherHomeText: 'مرحبًا بك في فضاء الأستاذ.',
-        institutionHomeText: 'مرحبًا بك في فضاء مؤسستك.',
-        adminHomeText: 'مرحبًا بك في إدارة منصة مِداد.',
-        comingSoon: 'هذا القسم قيد الإعداد وسيتم تفعيل وظائفه لاحقًا.',
-        noWorkspace: 'لم يتم العثور على مساحة مؤسسة مرتبطة بحسابك.',
-        trialTitle: 'الفترة التجريبية',
-        workspaceName: 'اسم المؤسسة',
-        accountCreated: 'تم إنشاء الحساب بنجاح.',
-        passwordResetTitle: 'استعادة كلمة المرور',
-        passwordUpdated: 'تم تحديث كلمة المرور.'
-      },
+const midadOriginalTexts = new WeakMap();
+let midadObserver = null;
 
-      fr: {
-        navHome: 'Accueil',
-        navFeatures: 'Fonctionnalités',
-        navSpaces: 'Espaces',
-        login: 'Connexion',
-        heroLabel: 'Espace éducatif intégré',
-        heroTitle: 'MIDAD... pour une meilleure éducation',
-        heroText: 'Une plateforme éducative qui réunit enseignants, établissements et apprenants.',
-        startNow: 'Commencer',
-        discoverSpaces: 'Découvrir les espaces',
-        featuresTitle: 'Que propose MIDAD ?',
-        featuresSubtitle: 'Des outils pour organiser le processus éducatif',
-        featureOneTitle: 'Ressources éducatives',
-        featureOneText: 'Organiser et partager les ressources pédagogiques.',
-        featureTwoTitle: 'Espaces multiples',
-        featureTwoText: 'Des espaces dédiés aux enseignants et établissements.',
-        featureThreeTitle: 'Suivi organisé',
-        featureThreeText: 'Un environnement pour suivre les activités et résultats.',
-        spacesTitle: 'Choisissez votre espace',
-        spacesSubtitle: 'Connectez-vous ou créez un compte',
-        teacherSpace: 'Espace enseignant',
-        teacherSpaceText: 'Gérer les ressources et activités pédagogiques.',
-        institutionSpace: 'Espace établissement',
-        institutionSpaceText: 'Un espace dédié à la gestion des établissements.',
-        learnerSpace: 'Espace apprenant et parent',
-        learnerSpaceText: 'Suivre le parcours éducatif.',
-        enterSpace: 'Accéder à l’espace',
-        footerText: 'Une plateforme éducative pour un meilleur apprentissage.',
-        loginTitle: 'Bon retour',
-        loginSubtitle: 'Connectez-vous pour continuer',
-        signupTitle: 'Créer un compte',
-        signupSubtitle: 'Rejoignez la plateforme MIDAD',
-        loginTab: 'Connexion',
-        signupTab: 'Inscription',
-        fullName: 'Nom complet',
-        email: 'Adresse e-mail',
-        password: 'Mot de passe',
-        accountType: 'Type de compte',
-        teacher: 'Enseignant',
-        parent: 'Parent',
-        student: 'Apprenant',
-        institution: 'Établissement',
-        institutionName: 'Nom de l’établissement',
-        forgotPassword: 'Mot de passe oublié ?',
-        loginButton: 'Se connecter',
-        signupButton: 'Créer le compte',
-        googleLogin: 'Continuer avec Google',
-        or: 'Ou',
-        requiredFields: 'Veuillez remplir tous les champs obligatoires.',
-        invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
-        passwordLength: 'Le mot de passe doit contenir au moins 6 caractères.',
-        institutionNameRequired: 'Veuillez saisir le nom de l’établissement.',
-        loginSuccess: 'Connexion réussie.',
-        signupSuccess: 'Compte créé. Vérifiez votre e-mail si nécessaire.',
-        logoutSuccess: 'Déconnexion réussie.',
-        resetSent: 'Le lien de récupération a été envoyé.',
-        authError: 'Une erreur est survenue. Veuillez réessayer.',
-        profileError: 'Impossible de charger le profil.',
-        workspaceError: 'Impossible de configurer l’espace établissement.',
-        accessDenied: 'Vous n’avez pas accès à cette page.',
-        institutionCreated: 'Espace établissement configuré.',
-        trialNotice: 'L’espace établissement est configuré. Le statut de l’essai dépend des données enregistrées.',
-        welcome: 'Bienvenue',
-        home: 'Accueil',
-        resources: 'Ressources',
-        addResource: 'Ajouter une ressource',
-        profile: 'Mon profil',
-        teachers: 'Enseignants',
-        classes: 'Classes',
-        results: 'Résultats',
-        subscription: 'Abonnement',
-        settings: 'Paramètres',
-        users: 'Utilisateurs',
-        institutions: 'Établissements',
-        subscriptions: 'Abonnements',
-        adminHome: 'Administration',
-        teacherHomeText: 'Bienvenue dans votre espace enseignant.',
-        institutionHomeText: 'Bienvenue dans votre espace établissement.',
-        adminHomeText: 'Bienvenue dans l’administration de MIDAD.',
-        comingSoon: 'Cette section est en cours de préparation.',
-        noWorkspace: 'Aucun espace établissement associé à votre compte.',
-        trialTitle: 'Période d’essai',
-        workspaceName: 'Nom de l’établissement',
-        accountCreated: 'Compte créé avec succès.',
-        passwordResetTitle: 'Récupération du mot de passe',
-        passwordUpdated: 'Mot de passe mis à jour.'
-      },
+function applyMidadLanguage(language) {
+  const lang = ['ar', 'fr', 'en'].includes(language) ? language : 'ar';
+  const dictionary = midadTranslations[lang] || {};
 
-      en: {
-        navHome: 'Home',
-        navFeatures: 'Features',
-        navSpaces: 'Spaces',
-        login: 'Login',
-        heroLabel: 'Complete educational space',
-        heroTitle: 'MIDAD... Your path to better education',
-        heroText: 'An educational platform connecting teachers, institutions and learners.',
-        startNow: 'Get Started',
-        discoverSpaces: 'Explore Spaces',
-        featuresTitle: 'What does MIDAD offer?',
-        featuresSubtitle: 'Tools to organize the educational process',
-        featureOneTitle: 'Educational Resources',
-        featureOneText: 'Organize and share educational resources.',
-        featureTwoTitle: 'Multiple Spaces',
-        featureTwoText: 'Dedicated spaces for teachers and institutions.',
-        featureThreeTitle: 'Organized Tracking',
-        featureThreeText: 'An environment for tracking activities and results.',
-        spacesTitle: 'Choose Your MIDAD Space',
-        spacesSubtitle: 'Log in or create an account to continue',
-        teacherSpace: 'Teacher Space',
-        teacherSpaceText: 'Manage teaching resources and activities.',
-        institutionSpace: 'Institution Space',
-        institutionSpaceText: 'A dedicated space for institution management.',
-        learnerSpace: 'Learner and Parent Space',
-        learnerSpaceText: 'Follow the educational journey.',
-        enterSpace: 'Enter Space',
-        footerText: 'An educational platform for better learning.',
-        loginTitle: 'Welcome Back',
-        loginSubtitle: 'Log in to continue',
-        signupTitle: 'Create an Account',
-        signupSubtitle: 'Join the MIDAD platform',
-        loginTab: 'Login',
-        signupTab: 'Sign Up',
-        fullName: 'Full Name',
-        email: 'Email Address',
-        password: 'Password',
-        accountType: 'Account Type',
-        teacher: 'Teacher',
-        parent: 'Parent',
-        student: 'Student',
-        institution: 'Institution',
-        institutionName: 'Institution Name',
-        forgotPassword: 'Forgot password?',
-        loginButton: 'Log In',
-        signupButton: 'Create Account',
-        googleLogin: 'Continue with Google',
-        or: 'Or',
-        requiredFields: 'Please fill in all required fields.',
-        invalidEmail: 'Please enter a valid email address.',
-        passwordLength: 'Password must contain at least 6 characters.',
-        institutionNameRequired: 'Please enter the institution name.',
-        loginSuccess: 'Login successful.',
-        signupSuccess: 'Account created. Check your email if required.',
-        logoutSuccess: 'You have been logged out.',
-        resetSent: 'Password recovery link has been sent.',
-        authError: 'An error occurred. Please try again.',
-        profileError: 'Unable to load your profile.',
-        workspaceError: 'Unable to set up the institution workspace.',
-        accessDenied: 'You do not have permission to access this page.',
-        institutionCreated: 'Institution workspace configured.',
-        trialNotice: 'Your institution workspace is configured. Trial status depends on saved subscription data.',
-        welcome: 'Welcome',
-        home: 'Home',
-        resources: 'Resources',
-        addResource: 'Add Resource',
-        profile: 'My Profile',
-        teachers: 'Teachers',
-        classes: 'Classes',
-        results: 'Results',
-        subscription: 'Subscription',
-        settings: 'Settings',
-        users: 'Users',
-        institutions: 'Institutions',
-        subscriptions: 'Subscriptions',
-        adminHome: 'Administration',
-        teacherHomeText: 'Welcome to your teacher space.',
-        institutionHomeText: 'Welcome to your institution space.',
-        adminHomeText: 'Welcome to MIDAD administration.',
-        comingSoon: 'This section is under development.',
-        noWorkspace: 'No institution workspace is linked to your account.',
-        trialTitle: 'Trial Period',
-        workspaceName: 'Institution Name',
-        accountCreated: 'Account created successfully.',
-        passwordResetTitle: 'Password Recovery',
-        passwordUpdated: 'Password updated.'
+  // Stop the observer while translating to avoid repeated updates.
+  if (midadObserver) midadObserver.disconnect();
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const switcher = document.getElementById('languageSwitcher');
+  if (switcher && switcher.value !== lang) {
+    switcher.value = lang;
+  }
+
+  // Translate all normal text nodes, including dynamically created content.
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!midadOriginalTexts.has(node)) {
+      midadOriginalTexts.set(node, node.nodeValue);
+    }
+
+    const original = midadOriginalTexts.get(node);
+    const trimmed = original.trim();
+
+    if (!trimmed) continue;
+
+    if (lang === 'ar') {
+      node.nodeValue = original;
+    } else if (dictionary[trimmed]) {
+      const start = original.indexOf(trimmed);
+      node.nodeValue =
+        original.substring(0, start) +
+        dictionary[trimmed] +
+        original.substring(start + trimmed.length);
+    }
+  }
+
+  // Translate placeholders, accessibility labels and titles.
+  document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(element => {
+    ['placeholder', 'aria-label', 'title'].forEach(attribute => {
+      if (!element.hasAttribute(attribute)) return;
+
+      const dataName = 'original' + attribute.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+
+      if (!element.dataset[dataName]) {
+        element.dataset[dataName] = element.getAttribute(attribute);
       }
+
+      const original = element.dataset[dataName];
+
+      element.setAttribute(
+        attribute,
+        lang === 'ar' ? original : (dictionary[original] || original)
+      );
+    });
+  });
+
+  // Translate input button values when present.
+  document.querySelectorAll('input[type="button"], input[type="submit"]').forEach(element => {
+    if (!element.dataset.originalValue) {
+      element.dataset.originalValue = element.value;
+    }
+
+    element.value = lang === 'ar'
+      ? element.dataset.originalValue
+      : (dictionary[element.dataset.originalValue] || element.dataset.originalValue);
+  });
+
+  // Update the direction of the teacher dashboard and authentication window.
+  const authBox = document.querySelector('.auth-box');
+  if (authBox) authBox.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const teacherDashboard = document.getElementById('teacherDashboard');
+  if (teacherDashboard) {
+    teacherDashboard.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  // Save the selected interface language.
+  try {
+    localStorage.setItem('midad_language', lang);
+  } catch (error) {
+    console.warn('Could not save language preference.');
+  }
+
+  // Observe new content after translation is complete.
+  if (midadObserver) {
+    midadObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+}
+
+// Language selector
+document.getElementById('languageSwitcher').addEventListener('change', event => {
+  applyMidadLanguage(event.target.value);
+});
+
+// Restore the last selected language.
+let savedMidadLanguage = 'ar';
+try {
+  savedMidadLanguage = localStorage.getItem('midad_language') || 'ar';
+} catch (error) {
+  savedMidadLanguage = 'ar';
+}
+
+applyMidadLanguage(savedMidadLanguage);
+
+// Automatically translate content added later by JavaScript.
+midadObserver = new MutationObserver(() => {
+  const switcher = document.getElementById('languageSwitcher');
+  const currentLanguage = switcher ? switcher.value : 'ar';
+
+  if (currentLanguage !== 'ar') {
+    applyMidadLanguage(currentLanguage);
+  }
+});
+
+midadObserver.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+// MIDAD: Fix teacher sidebar translations
+(function () {
+    const menuTranslations = {
+        fr: {
+            "الرئيسية": "Accueil",
+            "أقسامي وتلاميذي": "Mes classes et mes élèves",
+            "أوراق العمل": "Fiches d’exercices",
+            "الاختبارات والفروض": "Examens et devoirs",
+            "تقييم المكتسبات": "Évaluation des acquis",
+            "المكتبة التعليمية": "Bibliothèque éducative",
+            "نتائج التلاميذ": "Résultats des élèves",
+            "إرسال مورد تعليمي": "Soumettre une ressource",
+            "ملفي الشخصي": "Mon profil"
+        },
+        en: {
+            "الرئيسية": "Home",
+            "أقسامي وتلاميذي": "My Classes and Students",
+            "أوراق العمل": "Worksheets",
+            "الاختبارات والفروض": "Tests and Exams",
+            "تقييم المكتسبات": "Learning Assessment",
+            "المكتبة التعليمية": "Educational Library",
+            "نتائج التلاميذ": "Student Results",
+            "إرسال مورد تعليمي": "Submit Educational Resource",
+            "ملفي الشخصي": "My Profile"
+        }
     };
 
-    // =====================================================
-    // 4. LANGUAGE MANAGEMENT
-    // =====================================================
+    const originalMenuTexts = new WeakMap();
 
-    function t(key) {
-      return midadTranslations[currentLanguage]?.[key] ||
-             midadTranslations.ar[key] ||
-             key;
-    }
+    function translateTeacherMenu() {
+        const language =
+            document.getElementById("languageSwitcher")?.value || "ar";
 
-    function applyMidadLanguage(language) {
-      const lang = ['ar', 'fr', 'en'].includes(language) ? language : 'ar';
+        const translations = menuTranslations[language];
 
-      currentLanguage = lang;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
 
-      try {
-        localStorage.setItem('midad_language', lang);
-      } catch (error) {
-        console.warn('Could not save language preference.');
-      }
+        let node;
 
-      document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        const translation = t(key);
+        while ((node = walker.nextNode())) {
+            if (!originalMenuTexts.has(node)) {
+                originalMenuTexts.set(node, node.nodeValue);
+            }
 
-        if (translation) {
-          element.textContent = translation;
+            const original = originalMenuTexts.get(node);
+
+            if (language === "ar" || !translations) {
+                node.nodeValue = original;
+                continue;
+            }
+
+            let translated = original;
+
+            for (const [arabic, target] of Object.entries(translations)) {
+                translated = translated.replaceAll(arabic, target);
+            }
+
+            node.nodeValue = translated;
         }
-      });
-
-      const languageSelect = document.getElementById('languageSelect');
-      if (languageSelect) languageSelect.value = lang;
-
-      updateAuthLanguage();
-      updateDashboardLanguage();
     }
 
-    function updateAuthLanguage() {
-      const title = document.getElementById('authTitle');
-      const subtitle = document.getElementById('authSubtitle');
-      const loginTab = document.getElementById('loginTab');
-      const signupTab = document.getElementById('signupTab');
-      const submit = document.getElementById('authSubmitBtn');
+    document.getElementById("languageSwitcher")
+        ?.addEventListener("change", translateTeacherMenu);
 
-      if (title) {
-        title.textContent = authMode === 'login' ? t('loginTitle') : t('signupTitle');
-      }
+    translateTeacherMenu();
 
-      if (subtitle) {
-        subtitle.textContent = authMode === 'login' ? t('loginSubtitle') : t('signupSubtitle');
-      }
+    const menuObserver = new MutationObserver(() => {
+        translateTeacherMenu();
+    });
 
-      if (loginTab) loginTab.textContent = t('loginTab');
-      if (signupTab) signupTab.textContent = t('signupTab');
+    menuObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
 
-      if (submit) {
-        submit.textContent = authMode === 'login' ? t('loginButton') : t('signupButton');
-      }
+})();
 
-      const labels = {
-        fullName: 'fullName',
-        authEmail: 'email',
-        authPassword: 'password',
-        accountType: 'accountType',
-        institutionName: 'institutionName'
-      };
+// Mobile navigation
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+  menuToggle.textContent = navLinks.classList.contains('show') ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  navLinks.classList.remove('show'); menuToggle.textContent = '☰';
+}));
+// Library search and filters
+const searchInput = document.getElementById('resourceSearch');
+const resourceCards = [...document.querySelectorAll('.resource-card')];
+const filterButtons = [...document.querySelectorAll('.filter-btn')];
+const emptyState = document.getElementById('emptyState');
+let selectedGrade = 'all';
+function filterResources() {
+  const query = searchInput.value.trim().toLowerCase();
+  let count = 0;
+  resourceCards.forEach(card => {
+    const text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+    const visible = (selectedGrade === 'all' || card.dataset.grade === selectedGrade) && text.includes(query);
+    card.style.display = visible ? '' : 'none';
+    if (visible) count++;
+  });
+  emptyState.style.display = count === 0 ? 'block' : 'none';
+}
+searchInput.addEventListener('input', filterResources);
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  filterButtons.forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  selectedGrade = button.dataset.grade;
+  filterResources();
+}));
 
-      Object.entries(labels).forEach(([id, key]) => {
-        const input = document.getElementById(id);
-        const label = input?.closest('.form-group')?.querySelector('label');
-        if (label) label.textContent = t(key);
-      });
+// Authentication UI
+const authOverlay = document.getElementById('authOverlay');
+const authForm = document.getElementById('authForm');
+const authTabs = document.querySelectorAll('.auth-tab');
+const nameField = document.getElementById('nameField');
+const roleField = document.getElementById('roleField');
+const authName = document.getElementById('authName');
+const authEmail = document.getElementById('authEmail');
+const authPassword = document.getElementById('authPassword');
+const authRole = document.getElementById('authRole');
+const authSubmit = document.getElementById('authSubmit');
+const authMessage = document.getElementById('authMessage');
+const googleLogin = document.getElementById('googleLogin');
+const navLogin = document.getElementById('navLogin');
+const navSignup = document.getElementById('navSignup');
+const navLogout = document.getElementById('navLogout');
+const forgotPassword = document.getElementById('forgotPassword');
+
+forgotPassword.addEventListener('click', async () => {
+  const email = authEmail.value.trim();
+
+  if (!email) {
+    showAuthMessage('أدخلي بريدك الإلكتروني أولاً.', false);
+    authEmail.focus();
+    return;
+  }
+
+  authPassword.parentElement.hidden = true;
+  authSubmit.hidden = true;
+  forgotPassword.hidden = true;
+  document.getElementById('backToLogin').hidden = false;
+  authTabs.forEach(tab => tab.hidden = true);
+  document.getElementById('resendConfirmation').hidden = true;
+  googleLogin.hidden = true;
+  document.querySelector('.auth-divider').hidden = true;
+
+  const heading = document.querySelector('.auth-heading h2');
+  const description = document.querySelector('.auth-heading p');
+
+  heading.textContent = 'استعادة كلمة المرور';
+  description.textContent = 'أدخلي بريدك الإلكتروني وسنرسل لك رابط الاستعادة';
+
+  showAuthMessage('جارٍ إرسال رابط الاستعادة...');
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://dalaldalal.github.io/primary-platformj/'
+    });
+
+    if (error) throw error;
+
+    showAuthMessage('تم طلب رابط الاستعادة. تفقدي بريدك الإلكتروني والرسائل غير المرغوب فيها.');
+  } catch (error) {
+    showAuthMessage('تعذر إرسال رابط الاستعادة: ' + error.message, false);
+  }
+});
+document.getElementById('resendConfirmation').addEventListener('click', async () => {
+  const email = authEmail.value.trim();
+
+  if (!email) {
+    showAuthMessage('أدخلي بريدك الإلكتروني أولاً.', false);
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resend({
+    type: 'signup',
+    email,
+    options: {
+      emailRedirectTo: 'https://dalaldalal.github.io/primary-platformj/'
+    }
+  });
+
+  if (error) {
+    showAuthMessage('تعذر الإرسال: ' + error.message, false);
+  } else {
+    showAuthMessage('تم طلب رسالة تأكيد جديدة. تفقدي بريدك الإلكتروني.');
+  }
+});
+let authMode = 'login';
+let pendingSpaceRole = null;
+
+function showAuthMessage(message, success = true) {
+  authMessage.textContent = message;
+  authMessage.style.display = 'block';
+  authMessage.style.background = success ? '#e5f4f1' : '#fdeaea';
+  authMessage.style.color = success ? '#167c80' : '#b42318';
+}
+async function enterSpace(role) {
+  pendingSpaceRole = role;
+
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    openAuth('login');
+    return;
+  }
+
+  await openUserSpace(role, data.session.user);
+}
+
+function showElegantMessage(type, message) {
+  const old = document.getElementById('rafiqMessage');
+  if (old) old.remove();
+
+  const isSuccess = type === 'success';
+
+  const overlay = document.createElement('div');
+
+  overlay.innerHTML = `
+    <div style="
+      position:fixed; inset:0; z-index:99999;
+      background:rgba(10,25,40,.55);
+      display:flex; align-items:center;
+      justify-content:center; padding:20px;
+      direction:rtl;
+    ">
+      <div style="
+        background:#fff; width:100%; max-width:360px;
+        border-radius:22px; padding:28px 22px;
+        text-align:center;
+        box-shadow:0 15px 50px rgba(0,0,0,.2);
+        font-family:Cairo,sans-serif;
+      ">
+        <div style="
+          width:65px;height:65px;border-radius:50%;
+          margin:0 auto 15px;
+          display:flex;align-items:center;justify-content:center;
+          background:${isSuccess ? '#e7f5ed' : '#fff0ed'};
+          color:${isSuccess ? '#258653' : '#d45d4b'};
+          font-size:32px;font-weight:bold;
+        ">${isSuccess ? '✓' : '!'}</div>
+
+        <h3 style="margin:0 0 12px;color:#10283b;font-size:21px">
+          ${isSuccess ? 'تم بنجاح' : 'تنبيه'}
+        </h3>
+
+        <p style="color:#64748b;line-height:1.9;margin:0 0 22px">
+          ${message}
+        </p>
+
+        <button id="rafiqMessageClose" style="
+          border:0;border-radius:12px;padding:11px 35px;
+          background:${isSuccess ? '#258653' : '#d45d4b'};
+          color:white;font-family:Cairo,sans-serif;
+          font-size:15px;font-weight:bold;cursor:pointer;
+        ">حسناً</button>
+      </div>
+    </div>
+  `;
+
+  overlay.id = 'rafiqMessage';
+  document.body.appendChild(overlay);
+
+  document.getElementById('rafiqMessageClose')
+    .onclick = () => overlay.remove();
+}
+
+window.alert = function(message) {
+  const msg = String(message);
+
+  showElegantMessage(
+    msg.includes('تعذر') ? 'error' : 'success',
+    msg
+  );
+};
+
+// MIDAD Super Admin
+const navAdmin = document.getElementById('navAdmin');
+async function verifyPlatformAdmin() {
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+
+  if (!sessionData?.session?.user) return false;
+
+  const { data, error } = await supabaseClient.rpc('is_platform_admin');
+
+  if (error) {
+    console.error('Admin verification failed:', error);
+    return false;
+  }
+
+  return data === true;
+}
+
+async function openAdminDashboard() {
+  const isAdmin = await verifyPlatformAdmin();
+
+  if (!isAdmin) {
+    document.getElementById('adminDashboard').classList.remove('show');
+    showElegantMessage('error', 'ليس لديك صلاحية الدخول إلى إدارة المنصة.');
+    return;
+  }
+
+  document.querySelector('main').hidden = true;
+  document.querySelector('footer').hidden = true;
+
+  document.getElementById('teacherDashboard').classList.remove('show');
+  document.getElementById('adminDashboard').classList.add('show');
+
+  document.getElementById('navLinks').style.display = 'none';
+
+  window.scrollTo(0, 0);
+}
+
+function returnFromAdminDashboard() {
+  document.getElementById('adminDashboard').classList.remove('show');
+
+  document.querySelector('main').hidden = false;
+  document.querySelector('footer').hidden = false;
+
+  document.getElementById('navLinks').style.display = '';
+
+  window.scrollTo(0, 0);
+}
+
+async function openAdminSection(section, button) {
+  const isAdmin = await verifyPlatformAdmin();
+
+  if (!isAdmin) {
+    showElegantMessage('error', 'ليس لديك صلاحية إدارة المنصة.');
+    return;
+  }
+
+  document.querySelectorAll('.admin-menu button').forEach(item => {
+    item.classList.remove('active');
+  });
+
+  if (button) button.classList.add('active');
+
+  const content = document.getElementById('adminSectionContent');
+  if (!content) return;
+
+  const sections = {
+    home: ['🏠 لوحة التحكم الرئيسية', 'مرحباً بك في إدارة منصة مِداد.'],
+    workspaces: ['🏢 إدارة المؤسسات', 'المؤسسات المسجلة في المنصة.'],
+    subscriptions: ['💳 إدارة الاشتراكات', 'متابعة التجارب والاشتراكات.'],
+    users: ['👥 إدارة المستخدمين', 'إدارة حسابات المستخدمين.'],
+    resources: ['📚 إدارة الموارد التعليمية', 'إدارة الموارد التعليمية.'],
+    payments: ['💰 إدارة المدفوعات', 'متابعة عمليات الدفع.'],
+    referrals: ['🤝 الإحالات والعمولات', 'إدارة الإحالات والعمولات.'],
+    settings: ['⚙️ إعدادات المنصة', 'إعدادات منصة مِداد.']
+  };
+
+  const selected = sections[section] || sections.home;
+
+  content.innerHTML = `
+    <h2>${selected[0]}</h2>
+    <p>${selected[1]}</p>
+    <div id="adminSectionList">جارٍ تحميل البيانات...</div>
+  `;
+
+  const list = document.getElementById('adminSectionList');
+
+  if (section === 'workspaces') {
+    const { data, error } = await supabaseClient
+      .from('customer_workspaces')
+      .select('id, name, created_at, country_code, currency')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      list.textContent = 'تعذر تحميل المؤسسات: ' + error.message;
+      return;
     }
 
-    function updateDashboardLanguage() {
-      const teacherWelcome = document.getElementById('teacherWelcome');
-      const institutionWelcome = document.getElementById('institutionWelcome');
-
-      if (teacherWelcome && currentUser) {
-        teacherWelcome.textContent = `${t('welcome')} ${currentProfile?.full_name || currentUser.email || ''}`;
-      }
-
-      if (institutionWelcome && currentUser) {
-        institutionWelcome.textContent = `${t('welcome')} ${currentProfile?.full_name || currentUser.email || ''}`;
-      }
+    if (!data || data.length === 0) {
+      list.textContent = 'لا توجد مؤسسات مسجلة حالياً.';
+      return;
     }
 
-    // =====================================================
-    // 5. GENERAL UI HELPERS
-    // =====================================================
+    list.innerHTML = data.map(w => `
+      <div class="admin-card" style="margin:10px 0;padding:15px">
+        <h3>${escapeAdminText(w.name || 'مؤسسة بدون اسم')}</h3>
+        <p>الدولة: ${escapeAdminText(w.country_code || 'غير محددة')}</p>
+        <p>العملة: ${escapeAdminText(w.currency || 'غير محددة')}</p>
+        <small>تاريخ الإنشاء: ${w.created_at ? new Date(w.created_at).toLocaleDateString('ar-DZ') : 'غير متوفر'}</small>
+      </div>
+    `).join('');
+    return;
+  }
 
-    function showToast(message, duration = 4000) {
-      const toast = document.getElementById('toastMessage');
-      if (!toast) return;
+  if (section === 'subscriptions') {
+    const { data, error } = await supabaseClient
+      .from('workspace_subscriptions')
+      .select('workspace_id, status, trial_started_at, trial_ends_at, paid_until')
+      .order('created_at', { ascending: false });
 
-      toast.textContent = message;
-      toast.classList.add('show');
-
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, duration);
+    if (error) {
+      list.textContent = 'تعذر تحميل الاشتراكات: ' + error.message;
+      return;
     }
 
-    function showAuthMessage(message, isError = false) {
-      const element = document.getElementById('authMessage');
-      if (!element) return;
-
-      element.textContent = message;
-      element.style.color = isError ? '#b42318' : '#4a7c59';
+    if (!data || data.length === 0) {
+      list.textContent = 'لا توجد اشتراكات مسجلة حالياً.';
+      return;
     }
 
-    function toggleMobileNav() {
-      document.getElementById('mainNav')?.classList.toggle('open');
-    }
+    list.innerHTML = data.map(s => `
+      <div class="admin-card" style="margin:10px 0;padding:15px">
+        <h3>المؤسسة: ${escapeAdminText(s.workspace_id)}</h3>
+        <p>الحالة: ${escapeAdminText(s.status || 'غير محددة')}</p>
+        <p>بداية التجربة: ${s.trial_started_at ? new Date(s.trial_started_at).toLocaleDateString('ar-DZ') : '—'}</p>
+        <p>نهاية التجربة: ${s.trial_ends_at ? new Date(s.trial_ends_at).toLocaleDateString('ar-DZ') : '—'}</p>
+        <p>مدفوع حتى: ${s.paid_until ? new Date(s.paid_until).toLocaleDateString('ar-DZ') : '—'}</p>
+      </div>
+    `).join('');
+    return;
+  }
 
-    function closeMobileNav() {
-      document.getElementById('mainNav')?.classList.remove('open');
-    }
+  list.textContent = section === 'home'
+    ? 'مرحباً بك في لوحة إدارة منصة مِداد.'
+    : 'هذا القسم جاهز لإضافة أدوات الإدارة الخاصة به.';
+}
 
-    function hideAllDashboards() {
-      [
-        'teacherDashboard',
-        'institutionDashboard',
-        'adminDashboard'
-      ].forEach(id => {
-        document.getElementById(id)?.classList.remove('show');
-      });
-    }
+function escapeAdminText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
 
-    function showHomePage() {
-      hideAllDashboards();
+function openTeacherDashboard() {
+  document.querySelector('main').hidden = true;
+  document.querySelector('footer').hidden = true;
+  document.getElementById('teacherDashboard').classList.add('show');
+  document.getElementById('navLinks').style.display = 'none';
+  window.scrollTo(0, 0);
+}
 
-      const homePage = document.getElementById('homePage');
-      const header = document.getElementById('siteHeader');
-      const footer = document.getElementById('siteFooter');
+function returnToHome() {
+  document.getElementById('teacherDashboard').classList.remove('show');
+  document.querySelector('main').hidden = false;
+  document.querySelector('footer').hidden = false;
+  document.getElementById('navLinks').style.display = '';
+  window.scrollTo(0, 0);
+}
 
-      if (homePage) homePage.classList.remove('hidden');
-      if (header) header.classList.remove('hidden');
-      if (footer) footer.classList.remove('hidden');
-    }
+function openTeacherSection(section, button) {
+  document.querySelectorAll('.teacher-menu button').forEach(item => {
+    item.classList.remove('active');
+  });
+  button.classList.add('active');
 
-    function showDashboard(id) {
-      const homePage = document.getElementById('homePage');
-      const header = document.getElementById('siteHeader');
-      const footer = document.getElementById('siteFooter');
+  const sections = {
+    home: ['لوحة التحكم الرئيسية', 'مرحباً بك في فضاء الأستاذ.'],
+    classes: ['أقسامي وتلاميذي', 'هنا سنضيف الأقسام وننظم قوائم التلاميذ.'],
+    worksheets: ['أوراق العمل', 'هنا سنجهز أدوات إنشاء أوراق العمل وتنظيمها.'],
+    exams: ['الاختبارات والفروض', 'هنا سنبني منشئ الاختبارات والفروض.'],
+    evaluation: ['تقييم المكتسبات', 'هنا سنضيف شبكات تقييم مكتسبات التلاميذ.'],
+    library: ['المكتبة التعليمية', 'هنا ستظهر الموارد التعليمية المتاحة للأستاذ.'],
+    results: ['نتائج التلاميذ', 'هنا سنعرض نتائج التلاميذ بعد ربطها بالبيانات.'],
+    upload: ['إرسال مورد تعليمي', 'هنا سنضيف نموذج إرسال الموارد للمراجعة والنشر.'],
+    profile: ['ملفي الشخصي', 'هنا ستظهر معلومات حساب الأستاذ وإعداداته.']
+  };
 
-      if (homePage) homePage.classList.add('hidden');
-      if (header) header.classList.add('hidden');
-      if (footer) footer.classList.add('hidden');
+  const selected = sections[section];
 
-      hideAllDashboards();
-      document.getElementById(id)?.classList.add('show');
+  document.getElementById('teacherSectionContent').innerHTML =
+    '<h2>' + selected[0] + '</h2>' +
+    '<p>' + selected[1] + '</p>';
+}
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+async function openUserSpace(role, user) {
+  const { data: profile, error } = await supabaseClient
+    .from('profiles')
+    .select('account_type')
+    .eq('user_id', user.id)
+    .maybeSingle();
 
-    function returnToHome() {
-      pendingSpaceRole = null;
-      closeMobileNav();
-      showHomePage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  if (error) {
+    pendingSpaceRole = null;
+    showElegantMessage('error', 'تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.');
+    return;
+  }
 
-    // =====================================================
-    // 6. AUTHENTICATION MODAL
-    // =====================================================
+  if (!profile) {
+    pendingSpaceRole = null;
+    showElegantMessage('error', 'لم يتم العثور على بيانات حسابك.');
+    return;
+  }
 
-    function openAuth(mode = 'login', role = null) {
-      pendingSpaceRole = role;
-      document.getElementById('authModal')?.classList.add('show');
-      switchAuthMode(mode);
+  if (profile.account_type !== role) {
+    pendingSpaceRole = null;
+    showElegantMessage('error', 'عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.');
+    return;
+  }
 
-      if (role) {
-        const accountType = document.getElementById('accountType');
-        if (accountType) {
-          accountType.value = role === 'institution' ? 'institution' : role;
-        }
-        handleAccountTypeChange();
-      }
-    }
+  pendingSpaceRole = null;
+  closeAuth();
 
-    function closeAuth() {
-      document.getElementById('authModal')?.classList.remove('show');
-      showAuthMessage('');
-    }
+  if (role === 'teacher') {
+    openTeacherDashboard();
+  } else {
+    showElegantMessage(
+      'success',
+      'تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!'
+    );
+  }
+}
+function openAuth(mode = 'login') {
+  authOverlay.classList.add('show');
+  setAuthMode(mode);
+}
+function closeAuth() { authOverlay.classList.remove('show'); }
+const orgField = document.getElementById('orgField');
+const authOrgName = document.getElementById('authOrgName');
+authRole.addEventListener('change', () => {
+  orgField.hidden = !(authMode === 'signup' && authRole.value === 'institution');
+});
+function setAuthMode(mode) {
+  authMode = mode;
 
-    function switchAuthMode(mode) {
-      authMode = mode === 'signup' ? 'signup' : 'login';
+  authForm.hidden = false;
+  document.getElementById('recoveryForm').hidden = true;
+  document.getElementById('backToLogin').hidden = true;
 
-      document.getElementById('loginTab')?.classList.toggle('active', authMode === 'login');
-      document.getElementById('signupTab')?.classList.toggle('active', authMode === 'signup');
+  authPassword.parentElement.hidden = false;
+  authSubmit.hidden = false;
+  forgotPassword.hidden = false;
 
-      document.getElementById('fullNameGroup')?.classList.toggle('hidden', authMode !== 'signup');
-      document.getElementById('accountTypeGroup')?.classList.toggle('hidden', authMode !== 'signup');
-      document.getElementById('authExtra')?.classList.toggle('hidden', authMode !== 'login');
+  authTabs.forEach(tab => {
+    tab.hidden = false;
+    tab.classList.toggle('active', tab.dataset.mode === mode);
+  });
 
-      const nameInput = document.getElementById('fullName');
-      const institutionInput = document.getElementById('institutionName');
+  document.getElementById('resendConfirmation').hidden = false;
+  googleLogin.hidden = false;
+  document.querySelector('.auth-divider').hidden = false;
 
-      if (nameInput) nameInput.required = authMode === 'signup';
+  nameField.hidden = mode !== 'signup';
+  roleField.hidden = mode !== 'signup';
+  orgField.hidden = !(mode === 'signup' && authRole.value === 'institution');
+  authName.required = mode === 'signup';
 
-      handleAccountTypeChange();
-      updateAuthLanguage();
-      showAuthMessage('');
-    }
+  authPassword.autocomplete =
+    mode === 'signup' ? 'new-password' : 'current-password';
 
-    function handleAccountTypeChange() {
-      const isSignup = authMode === 'signup';
-      const accountType = document.getElementById('accountType')?.value;
-      const institutionGroup = document.getElementById('institutionNameGroup');
-      const institutionInput = document.getElementById('institutionName');
+  authSubmit.textContent =
+    mode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
 
-      const showInstitution = isSignup && accountType === 'institution';
+  document.querySelector('.auth-heading h2').textContent =
+    'مرحباً بك في مِداد';
 
-      institutionGroup?.classList.toggle('hidden', !showInstitution);
+  document.querySelector('.auth-heading p').textContent =
+    'حسابك هو بوابتك إلى فضائك التعليمي';
 
-      if (institutionInput) {
-        institutionInput.required = showInstitution;
-      }
-    }
+  authMessage.style.display = 'none';
+  authSubmit.disabled = false;
+}
+authTabs.forEach(tab => tab.addEventListener('click', () => setAuthMode(tab.dataset.mode)));
+document.getElementById('backToLogin').addEventListener('click', () => {
+  setAuthMode('login');
+});
+document.getElementById('authClose').addEventListener('click', closeAuth);
+authOverlay.addEventListener('click', event => { if (event.target === authOverlay) closeAuth(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAuth(); });
 
-    function enterSpace(role) {
-      if (currentUser) {
-        openUserSpace(role);
-      } else {
-        openAuth('login', role);
-      }
-    }
+// Save/update the matching profile row. RLS must allow the authenticated user
+// to insert/update only their own id. Signup metadata is also stored in Auth.
+async function saveProfile(user, fullName, accountType) {
+  const profile = {
+    user_id: user.id,
+    full_name: fullName || user.user_metadata?.full_name || '',
+    account_type: accountType || user.user_metadata?.account_type || 'teacher'
+  };
 
-    // =====================================================
-    // 7. USER PROFILE
-    // =====================================================
+  const { error } = await supabaseClient
+    .from('profiles')
+    .upsert(profile, { onConflict: 'user_id' });
 
-    async function loadUserProfile(user) {
-      if (!user?.id) return null;
+  if (error) throw error;
+}
 
-      const { data, error } = await supabaseClient
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
+const WORKSPACE_OWNER_COLUMN = 'owner_id';   // confirm the owner column name in customer_workspaces
+const TRIAL_STATUS = 'trial';                // confirm the status value accepted by workspace_subscriptions
+const TRIAL_DAYS = 7;
+let workspaceSetupRunning = false;
+
+// Creates the institution workspace + 7-day trial, only for institution accounts, only once.
+async function ensureInstitutionWorkspace(user, institutionName = null) {
+  if (!user?.id) {
+    throw new Error('User is not authenticated.');
+  }
+
+  if (workspaceSetupPromises.has(user.id)) {
+    return workspaceSetupPromises.get(user.id);
+  }
+
+  const setupPromise = (async () => {
+    let workspace;
+
+    const { data: existingWorkspace, error: searchError } =
+      await supabaseClient
+        .from('customer_workspaces')
+        .select('id, name, created_by, default_language, country_code, currency')
+        .eq('created_by', user.id)
+        .limit(1)
         .maybeSingle();
 
-      if (error) {
-        console.error('Profile loading error:', error);
-        return null;
-      }
+    if (searchError) throw searchError;
 
-      currentProfile = data;
-      return data;
-    }
+    if (existingWorkspace) {
+      workspace = existingWorkspace;
+    } else {
+      const profileName =
+        institutionName ||
+        currentProfile?.institution_name ||
+        currentProfile?.full_name ||
+        user.email?.split('@')[0] ||
+        'مؤسسة جديدة';
 
-    async function saveUserProfile(user, profileData = {}) {
-      if (!user?.id) {
-        throw new Error('Missing authenticated user.');
-      }
-
-      const payload = {
-        id: user.id,
-        email: user.email,
-        ...profileData
-      };
-
-      const { error } = await supabaseClient
-        .from('profiles')
-        .upsert(payload, { onConflict: 'id' });
-
-      if (error) {
-        console.error('Profile save error:', error);
-        throw error;
-      }
-
-      currentProfile = {
-        ...(currentProfile || {}),
-        ...payload
-      };
-
-      return currentProfile;
-    }
-
-    // =====================================================
-    // 8. PLATFORM ADMIN VERIFICATION
-    // =====================================================
-
-    async function verifyPlatformAdmin() {
-      if (!currentUser) return false;
-
-      // The platform owner is verified by their fixed user ID
-      // and exact email address.
-      if (
-        currentUser.id === PLATFORM_OWNER_ID &&
-        (currentUser.email || '').toLowerCase() === PLATFORM_OWNER_EMAIL
-      ) {
-        return true;
-      }
-
-      const { data, error } = await supabaseClient
-        .rpc('is_platform_admin');
-
-      if (error) {
-        console.error('Platform admin verification error:', error);
-        return false;
-      }
-
-      return data === true;
-    }
-
-    async function verifyPlatformOwner() {
-      if (!currentUser) return false;
-
-      return (
-        currentUser.id === PLATFORM_OWNER_ID &&
-        (currentUser.email || '').toLowerCase() === PLATFORM_OWNER_EMAIL
-      );
-    }
-
-    // =====================================================
-    // 9. INSTITUTION WORKSPACE
-    // =====================================================
-
-    async function ensureInstitutionWorkspace(user, institutionName = null) {
-      if (!user?.id) {
-        throw new Error('User is not authenticated.');
-      }
-
-      if (workspaceSetupPromises.has(user.id)) {
-        return workspaceSetupPromises.get(user.id);
-      }
-
-      const setupPromise = (async () => {
-        const { data: existingWorkspace, error: searchError } = await supabaseClient
-          .from('customer_workspaces')
-          .select('id, name, created_by, default_language, country_code, currency')
-          .eq('created_by', user.id)
-          .limit(1)
-          .maybeSingle();
-
-        if (searchError) {
-          console.error('Workspace search error:', searchError);
-          throw searchError;
-        }
-
-        if (existingWorkspace) {
-          currentWorkspaceId = existingWorkspace.id;
-          return existingWorkspace.id;
-        }
-
-        const profileName =
-          institutionName ||
-          currentProfile?.institution_name ||
-          currentProfile?.full_name ||
-          user.email?.split('@')[0] ||
-          'مؤسسة جديدة';
-
-        const { data: newWorkspace, error: insertError } = await supabaseClient
+      const { data: newWorkspace, error: insertError } =
+        await supabaseClient
           .from('customer_workspaces')
           .insert({
             name: profileName,
@@ -1361,858 +1604,504 @@
             country_code: 'DZ',
             currency: 'DZD'
           })
-          .select('id')
+          .select('id, name, created_by, default_language, country_code, currency')
           .single();
 
-        if (insertError) {
-          console.error('Workspace creation error:', insertError);
-          throw insertError;
-        }
-
-        currentWorkspaceId = newWorkspace.id;
-
-        return newWorkspace.id;
-      })();
-
-      workspaceSetupPromises.set(user.id, setupPromise);
-
-      try {
-        return await setupPromise;
-      } finally {
-        workspaceSetupPromises.delete(user.id);
-      }
+      if (insertError) throw insertError;
+      workspace = newWorkspace;
     }
 
-    // =====================================================
-    // 10. ACCOUNT SIGN UP
-    // =====================================================
+    currentWorkspaceId = workspace.id;
 
-    async function signUpUser() {
-      const fullName = document.getElementById('fullName')?.value.trim();
-      const email = document.getElementById('authEmail')?.value.trim();
-      const password = document.getElementById('authPassword')?.value;
-      const accountType = document.getElementById('accountType')?.value || 'teacher';
-      const institutionName = document.getElementById('institutionName')?.value.trim();
+    // إنشاء تجربة مجانية مرة واحدة فقط إذا لم يوجد اشتراك سابق.
+    const { data: existingSubscription, error: subscriptionSearchError } =
+      await supabaseClient
+        .from('workspace_subscriptions')
+        .select('*')
+        .eq('workspace_id', workspace.id)
+        .limit(1)
+        .maybeSingle();
 
-      if (!fullName || !email || !password) {
-        showAuthMessage(t('requiredFields'), true);
-        return;
-      }
+    if (subscriptionSearchError) throw subscriptionSearchError;
 
-      if (password.length < 6) {
-        showAuthMessage(t('passwordLength'), true);
-        return;
-      }
+    if (!existingSubscription) {
+      const trialStart = new Date();
+      const trialEnd = new Date(
+        trialStart.getTime() + 7 * 24 * 60 * 60 * 1000
+      );
 
-      if (accountType === 'institution' && !institutionName) {
-        showAuthMessage(t('institutionNameRequired'), true);
-        return;
-      }
-
-      const submitButton = document.getElementById('authSubmitBtn');
-      submitButton.disabled = true;
-      submitButton.textContent = '...';
-
-      try {
-        const { data, error } = await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName,
-              account_type: accountType,
-              institution_name: accountType === 'institution' ? institutionName : null
-            }
-          }
+      const { error: trialInsertError } = await supabaseClient
+        .from('workspace_subscriptions')
+        .insert({
+          workspace_id: workspace.id,
+          status: 'trial',
+          trial_started_at: trialStart.toISOString(),
+          trial_ends_at: trialEnd.toISOString()
         });
 
-        if (error) throw error;
-
-        if (data.user) {
-          const profileData = {
-            full_name: fullName,
-            account_type: accountType
-          };
-
-          if (accountType === 'institution') {
-            profileData.institution_name = institutionName;
-          }
-
-          // Save profile only when a session is available.
-          if (data.session) {
-            currentUser = data.user;
-            await saveUserProfile(data.user, profileData);
-
-            if (accountType === 'institution') {
-              await ensureInstitutionWorkspace(data.user, institutionName);
-            }
-          }
-        }
-
-        showAuthMessage(t('signupSuccess'));
-        showToast(t('signupSuccess'));
-
-        if (data.session && data.user) {
-          currentUser = data.user;
-          await initializeAuthenticatedUser(data.user);
-          closeAuth();
-        }
-      } catch (error) {
-        console.error('Signup error:', error);
-        showAuthMessage(error.message || t('authError'), true);
-      } finally {
-        submitButton.disabled = false;
-        updateAuthLanguage();
-      }
+      if (trialInsertError) throw trialInsertError;
     }
 
-    // =====================================================
-    // 11. ACCOUNT LOGIN
-    // =====================================================
+    return workspace.id;
+  })();
 
-    async function loginUser() {
-      const email = document.getElementById('authEmail')?.value.trim();
-      const password = document.getElementById('authPassword')?.value;
+  workspaceSetupPromises.set(user.id, setupPromise);
 
-      if (!email || !password) {
-        showAuthMessage(t('requiredFields'), true);
-        return;
-      }
+  try {
+    return await setupPromise;
+  } finally {
+    workspaceSetupPromises.delete(user.id);
+  }
+}
 
-      const submitButton = document.getElementById('authSubmitBtn');
-      submitButton.disabled = true;
-      submitButton.textContent = '...';
+async function getInstitutionSubscription() {
+  if (!currentWorkspaceId) {
+    throw new Error('No institution workspace.');
+  }
 
-      try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
+  const { data, error } = await supabaseClient
+    .from('workspace_subscriptions')
+    .select('*')
+    .eq('workspace_id', currentWorkspaceId)
+    .limit(1)
+    .maybeSingle();
 
-        if (error) throw error;
+  if (error) throw error;
+  return data;
+}
 
-        currentUser = data.user;
+function getSubscriptionStatus(subscription) {
+  if (!subscription) return 'missing';
 
-        await initializeAuthenticatedUser(data.user);
+  const now = new Date();
 
-        closeAuth();
-        showToast(t('loginSuccess'));
+  if (
+    subscription.status === 'active' &&
+    subscription.paid_until &&
+    new Date(subscription.paid_until) < now
+  ) {
+    return 'expired';
+  }
 
-        if (pendingSpaceRole) {
-          const role = pendingSpaceRole;
-          await openUserSpace(role);
-        } else {
-          await openUserSpace();
-        }
-      } catch (error) {
-        console.error('Login error:', error);
-        showAuthMessage(error.message || t('authError'), true);
-      } finally {
-        submitButton.disabled = false;
-        updateAuthLanguage();
-      }
+  if (
+    subscription.status === 'trial' &&
+    subscription.trial_ends_at &&
+    new Date(subscription.trial_ends_at) <= now
+  ) {
+    return 'expired';
+  }
+
+  return subscription.status;
+}
+
+function getTrialDaysRemaining(subscription) {
+  if (!subscription?.trial_ends_at) return 0;
+
+  const remaining =
+    new Date(subscription.trial_ends_at).getTime() - Date.now();
+
+  return Math.max(0, Math.ceil(remaining / (24 * 60 * 60 * 1000)));
+}
+
+function openInstitutionDashboard() {
+  if (!currentUser || !currentWorkspaceId) {
+    showToast(t('workspaceError'));
+    return;
+  }
+
+  const welcome = document.getElementById('institutionWelcome');
+
+  if (welcome) {
+    welcome.textContent =
+      `${t('welcome')} ${currentProfile?.institution_name ||
+        currentProfile?.full_name ||
+        currentUser.email}`;
+  }
+
+  showDashboard('institutionDashboard');
+  openInstitutionSection('home');
+}
+
+async function openInstitutionSection(section, button = null) {
+  const content = document.getElementById('institutionSectionContent');
+  const menu = document.getElementById('institutionMenu');
+
+  if (!content || !currentWorkspaceId) return;
+
+  if (menu) {
+    menu.querySelectorAll('button').forEach(item => {
+      item.classList.remove('active');
+    });
+  }
+
+  if (button) {
+    button.classList.add('active');
+  } else if (menu) {
+    const sectionIndex = {
+      home: 0,
+      teachers: 1,
+      classes: 2,
+      resources: 3,
+      results: 4,
+      subscription: 5,
+      settings: 6
+    }[section];
+
+    if (sectionIndex !== undefined) {
+      menu.querySelectorAll('button')[sectionIndex]?.classList.add('active');
     }
+  }
 
-    // =====================================================
-    // 12. AUTH FORM SUBMISSION
-    // =====================================================
+  content.innerHTML = `
+    <h3>${t('institutionSpace')}</h3>
+    <div class="dashboard-placeholder">جاري تحميل البيانات...</div>
+  `;
 
-    async function handleAuthSubmit(event) {
-      event.preventDefault();
+  try {
+    const subscription = await getInstitutionSubscription();
+    const status = getSubscriptionStatus(subscription);
+    const days = getTrialDaysRemaining(subscription);
 
-      if (authMode === 'signup') {
-        await signUpUser();
-      } else {
-        await loginUser();
-      }
-    }
+    const statusLabels = {
+      trial: 'تجربة مجانية',
+      active: 'اشتراك مفعّل',
+      suspended: 'الاشتراك معلّق',
+      expired: 'انتهت صلاحية الاشتراك',
+      missing: 'لا يوجد اشتراك مسجل'
+    };
 
-    // =====================================================
-    // 13. GOOGLE AUTHENTICATION
-    // =====================================================
+    const statusLabel = statusLabels[status] || status;
 
-    async function signInWithGoogle() {
-      try {
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo: window.location.origin + window.location.pathname
-          }
-        });
+    if (section === 'home') {
+      content.innerHTML = `
+        <h3>${t('institutionSpace')}</h3>
 
-        if (error) throw error;
-      } catch (error) {
-        console.error('Google login error:', error);
-        showAuthMessage(error.message || t('authError'), true);
-      }
-    }
-
-    // =====================================================
-    // 14. PASSWORD RECOVERY
-    // =====================================================
-
-    async function sendPasswordReset() {
-      const email = document.getElementById('authEmail')?.value.trim();
-
-      if (!email) {
-        showAuthMessage(t('invalidEmail'), true);
-        return;
-      }
-
-      try {
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + window.location.pathname
-        });
-
-        if (error) throw error;
-
-        showAuthMessage(t('resetSent'));
-      } catch (error) {
-        console.error('Password reset error:', error);
-        showAuthMessage(error.message || t('authError'), true);
-      }
-    }
-
-    async function updateRecoveredPassword(newPassword) {
-      if (!newPassword || newPassword.length < 6) {
-        showToast(t('passwordLength'));
-        return false;
-      }
-
-      const { error } = await supabaseClient.auth.updateUser({
-        password: newPassword
-      });
-
-      if (error) {
-        console.error('Password update error:', error);
-        showToast(error.message || t('authError'));
-        return false;
-      }
-
-      showToast(t('passwordUpdated'));
-      return true;
-    }
-        // =====================================================
-    // 15. INITIALIZE AUTHENTICATED USER
-    // =====================================================
-
-    async function initializeAuthenticatedUser(user) {
-      if (!user) return null;
-
-      currentUser = user;
-
-      const profile = await loadUserProfile(user);
-
-      if (!profile) {
-        console.warn('Profile not found. Using authentication metadata.');
-        currentProfile = {
-          id: user.id,
-          email: user.email,
-          full_name: user.user_metadata?.full_name || '',
-          account_type: user.user_metadata?.account_type || 'teacher',
-          institution_name: user.user_metadata?.institution_name || ''
-        };
-      }
-
-      // Ensure the authenticated user has a profile.
-      if (!profile) {
-        try {
-          await saveUserProfile(user, {
-            full_name: currentProfile.full_name,
-            account_type: currentProfile.account_type
-          });
-        } catch (error) {
-          console.error('Could not initialize profile:', error);
-        }
-      }
-
-      const accountType = currentProfile?.account_type ||
-        user.user_metadata?.account_type ||
-        'teacher';
-
-      if (accountType === 'institution') {
-        try {
-          await ensureInstitutionWorkspace(
-            user,
-            currentProfile?.institution_name
-          );
-        } catch (error) {
-          console.error('Institution workspace initialization error:', error);
-        }
-      }
-
-      return currentProfile;
-    }
-
-    // =====================================================
-    // 16. OPEN USER SPACE
-    // =====================================================
-
-    async function openUserSpace(requestedRole = null) {
-      if (!currentUser) {
-        openAuth('login', requestedRole);
-        return;
-      }
-
-      const profile = currentProfile || await loadUserProfile(currentUser);
-
-      const role = profile?.account_type ||
-        currentUser.user_metadata?.account_type ||
-        'teacher';
-
-      // Platform administration is separate from customer spaces.
-      const isPlatformAdmin = await verifyPlatformAdmin();
-
-      if (isPlatformAdmin && !requestedRole) {
-        await openAdminDashboard();
-        return;
-      }
-
-      if (requestedRole && requestedRole !== role) {
-        showToast(t('accessDenied'));
-        pendingSpaceRole = null;
-        return;
-      }
-
-      if (role === 'institution') {
-        try {
-          const workspaceId = await ensureInstitutionWorkspace(
-            currentUser,
-            profile?.institution_name
-          );
-
-          if (!workspaceId) {
-            showToast(t('workspaceError'));
-            return;
-          }
-
-          currentWorkspaceId = workspaceId;
-          openInstitutionDashboard();
-        } catch (error) {
-          console.error('Opening institution space failed:', error);
-          showToast(t('workspaceError'));
-        }
-
-        pendingSpaceRole = null;
-        closeAuth();
-        return;
-      }
-
-      if (role === 'teacher') {
-        openTeacherDashboard();
-        pendingSpaceRole = null;
-        closeAuth();
-        return;
-      }
-
-      // Parent and student spaces are not fully implemented yet.
-      showHomePage();
-      pendingSpaceRole = null;
-      closeAuth();
-
-      showToast(t('comingSoon'));
-    }
-
-    // =====================================================
-    // 17. TEACHER DASHBOARD
-    // =====================================================
-
-    function openTeacherDashboard() {
-      if (!currentUser) {
-        openAuth('login', 'teacher');
-        return;
-      }
-
-      const welcome = document.getElementById('teacherWelcome');
-
-      if (welcome) {
-        welcome.textContent =
-          `${t('welcome')} ${currentProfile?.full_name || currentUser.email}`;
-      }
-
-      showDashboard('teacherDashboard');
-      openTeacherSection('home');
-    }
-
-    function openTeacherSection(section, button = null) {
-      const content = document.getElementById('teacherSectionContent');
-      const menu = document.getElementById('teacherMenu');
-
-      if (!content) return;
-
-      if (menu) {
-        menu.querySelectorAll('button').forEach(item => {
-          item.classList.remove('active');
-        });
-      }
-
-      if (button) {
-        button.classList.add('active');
-      } else if (menu) {
-        const buttons = menu.querySelectorAll('button');
-        const sectionIndex = {
-          home: 0,
-          resources: 1,
-          add: 2,
-          profile: 3
-        }[section];
-
-        if (sectionIndex !== undefined) {
-          buttons[sectionIndex]?.classList.add('active');
-        }
-      }
-
-      const sections = {
-        home: `
-          <h3>${t('teacherSpace')}</h3>
-          <div class="dashboard-cards">
-            <div class="stat-card">
-              <strong>—</strong>
-              <span>${t('resources')}</span>
-            </div>
-            <div class="stat-card">
-              <strong>—</strong>
-              <span>${t('addResource')}</span>
-            </div>
-            <div class="stat-card">
-              <strong><i class="fa-solid fa-user-check"></i></strong>
-              <span>${t('profile')}</span>
-            </div>
+        <div class="dashboard-cards">
+          <div class="stat-card">
+            <strong>${escapeHTML(currentProfile?.institution_name || 'مؤسستي')}</strong>
+            <span>المؤسسة</span>
           </div>
-          <div class="dashboard-placeholder">${t('teacherHomeText')}</div>
-        `,
-        resources: `
-          <h3>${t('resources')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `,
-        add: `
-          <h3>${t('addResource')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `,
-        profile: `
-          <h3>${t('profile')}</h3>
-          <p><strong>${t('fullName')}:</strong> ${escapeHTML(currentProfile?.full_name || '')}</p>
-          <p><strong>${t('email')}:</strong> ${escapeHTML(currentUser?.email || '')}</p>
-          <p><strong>${t('accountType')}:</strong> ${t('teacher')}</p>
-        `
-      };
 
-      content.innerHTML = sections[section] || sections.home;
-    }
-
-    // =====================================================
-    // 18. INSTITUTION DASHBOARD
-    // =====================================================
-
-    function openInstitutionDashboard() {
-      if (!currentUser || !currentWorkspaceId) {
-        showToast(t('workspaceError'));
-        return;
-      }
-
-      const welcome = document.getElementById('institutionWelcome');
-
-      if (welcome) {
-        welcome.textContent =
-          `${t('welcome')} ${currentProfile?.institution_name ||
-            currentProfile?.full_name ||
-            currentUser.email}`;
-      }
-
-      showDashboard('institutionDashboard');
-      openInstitutionSection('home');
-    }
-
-    function openInstitutionSection(section, button = null) {
-      const content = document.getElementById('institutionSectionContent');
-      const menu = document.getElementById('institutionMenu');
-
-      if (!content) return;
-
-      if (menu) {
-        menu.querySelectorAll('button').forEach(item => {
-          item.classList.remove('active');
-        });
-      }
-
-      if (button) {
-        button.classList.add('active');
-      } else if (menu) {
-        const buttons = menu.querySelectorAll('button');
-        const sectionIndex = {
-          home: 0,
-          teachers: 1,
-          classes: 2,
-          resources: 3,
-          results: 4,
-          subscription: 5,
-          settings: 6
-        }[section];
-
-        if (sectionIndex !== undefined) {
-          buttons[sectionIndex]?.classList.add('active');
-        }
-      }
-
-      const sections = {
-        home: `
-          <h3>${t('institutionSpace')}</h3>
-          <div class="dashboard-cards">
-            <div class="stat-card">
-              <strong><i class="fa-solid fa-school"></i></strong>
-              <span>${t('institution')}</span>
-            </div>
-            <div class="stat-card">
-              <strong>7</strong>
-              <span>${t('trialTitle')}</span>
-            </div>
-            <div class="stat-card">
-              <strong><i class="fa-solid fa-folder-open"></i></strong>
-              <span>${t('resources')}</span>
-            </div>
+          <div class="stat-card">
+            <strong>${status === 'trial' ? days : '—'}</strong>
+            <span>${status === 'trial' ? 'يوم متبقٍ من التجربة' : 'حالة الاشتراك'}</span>
           </div>
-          <div class="dashboard-placeholder">
-            ${t('institutionHomeText')}
-            <p>${t('trialNotice')}</p>
-          </div>
-        `,
-        teachers: `
-          <h3>${t('teachers')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `,
-        classes: `
-          <h3>${t('classes')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `,
-        resources: `
-          <h3>${t('resources')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `,
-        results: `
-          <h3>${t('results')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `,
-        subscription: `
-          <h3>${t('subscription')}</h3>
-          <div class="dashboard-placeholder">
-            ${t('comingSoon')}
-            <p>${t('trialNotice')}</p>
-          </div>
-        `,
-        settings: `
-          <h3>${t('settings')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `
-      };
 
-      content.innerHTML = sections[section] || sections.home;
+          <div class="stat-card">
+            <strong>${escapeHTML(statusLabel)}</strong>
+            <span>حالة الحساب</span>
+          </div>
+        </div>
+
+        <div class="dashboard-placeholder">
+          مرحبًا بك في فضاء مؤسستك.
+          <p>يمكنك متابعة حالة اشتراك مؤسستك من قسم الاشتراك.</p>
+        </div>
+      `;
+      return;
     }
 
-    // =====================================================
-    // 19. PLATFORM ADMIN DASHBOARD
-    // =====================================================
+    if (section === 'subscription') {
+      let dateText = '';
 
-    async function openAdminDashboard() {
-      const isAdmin = await verifyPlatformAdmin();
-
-      if (!isAdmin) {
-        showToast(t('accessDenied'));
-        return;
+      if (status === 'trial' && subscription?.trial_ends_at) {
+        dateText = new Date(subscription.trial_ends_at).toLocaleDateString(
+          currentLanguage === 'ar' ? 'ar-DZ' : currentLanguage
+        );
+      } else if (subscription?.paid_until) {
+        dateText = new Date(subscription.paid_until).toLocaleDateString(
+          currentLanguage === 'ar' ? 'ar-DZ' : currentLanguage
+        );
       }
 
-      showDashboard('adminDashboard');
-      openAdminSection('home');
-    }
+      content.innerHTML = `
+        <h3>${t('subscription')}</h3>
 
-    async function openAdminSection(section, button = null) {
-      const isAdmin = await verifyPlatformAdmin();
+        <div class="dashboard-cards">
+          <div class="stat-card">
+            <strong>${escapeHTML(statusLabel)}</strong>
+            <span>الحالة الحالية</span>
+          </div>
 
-      if (!isAdmin) {
-        showToast(t('accessDenied'));
-        return;
-      }
+          <div class="stat-card">
+            <strong>${status === 'trial' ? days : '—'}</strong>
+            <span>الأيام المتبقية من التجربة</span>
+          </div>
 
-      const content = document.getElementById('adminSectionContent');
-      const menu = document.getElementById('adminMenu');
+          <div class="stat-card">
+            <strong>${escapeHTML(dateText || '—')}</strong>
+            <span>${status === 'trial' ? 'نهاية التجربة' : 'تاريخ نهاية الاشتراك'}</span>
+          </div>
+        </div>
 
-      if (!content) return;
-
-      if (menu) {
-        menu.querySelectorAll('button').forEach(item => {
-          item.classList.remove('active');
-        });
-      }
-
-      if (button) {
-        button.classList.add('active');
-      } else if (menu) {
-        const sectionIndex = {
-          home: 0,
-          users: 1,
-          institutions: 2,
-          subscriptions: 3,
-          resources: 4,
-          settings: 5
-        }[section];
-
-        if (sectionIndex !== undefined) {
-          menu.querySelectorAll('button')[sectionIndex]?.classList.add('active');
-        }
-      }
-
-      if (section === 'home') {
-        content.innerHTML = `
-          <h3>${t('adminHome')}</h3>
-          <div class="dashboard-placeholder">${t('adminHomeText')}</div>
-        `;
-        return;
-      }
-
-      if (section === 'settings') {
-        content.innerHTML = `
-          <h3>${t('settings')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `;
-        return;
-      }
-
-      if (section === 'users') {
-        content.innerHTML = `
-          <h3>${t('users')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `;
-        return;
-      }
-
-      if (section === 'resources') {
-        content.innerHTML = `
-          <h3>${t('resources')}</h3>
-          <div class="dashboard-placeholder">${t('comingSoon')}</div>
-        `;
-        return;
-      }
-
-      if (section === 'institutions' || section === 'subscriptions') {
-        const tableName = section === 'institutions'
-          ? 'customer_workspaces'
-          : 'workspace_subscriptions';
-
-        const title = section === 'institutions'
-          ? t('institutions')
-          : t('subscriptions');
-
-        content.innerHTML = `
-          <h3>${title}</h3>
-          <div class="dashboard-placeholder" id="adminDataArea">جاري تحميل البيانات...</div>
-        `;
-
-        const dataArea = document.getElementById('adminDataArea');
-
-        try {
-          const { data, error } = await supabaseClient
-            .from(tableName)
-            .select('*')
-            .order('created_at', { ascending: false })
-            .limit(100);
-
-          if (error) throw error;
-
-          if (!data || data.length === 0) {
-            dataArea.textContent = 'لا توجد بيانات مسجلة حاليًا.';
-            return;
+        <div class="dashboard-placeholder">
+          ${
+            status === 'trial'
+              ? 'أنت تستفيد من الفترة التجريبية المجانية لمدة 7 أيام.'
+              : status === 'active'
+                ? 'اشتراك مؤسستك مفعّل حاليًا.'
+                : status === 'expired'
+                  ? 'انتهت الفترة التجريبية أو صلاحية الاشتراك. يلزم تجديد الاشتراك لاستعادة الوصول.'
+                  : 'لا توجد بيانات اشتراك لهذه المؤسسة. يرجى مراجعة إعدادات الاشتراك.'
           }
-
-          const columns = Object.keys(data[0]);
-
-          const table = document.createElement('div');
-          table.style.overflowX = 'auto';
-
-          const html = `
-            <table style="width:100%;border-collapse:collapse;min-width:600px">
-              <thead>
-                <tr>
-                  ${columns.map(column =>
-                    `<th style="padding:10px;border-bottom:1px solid #eee;text-align:right">${escapeHTML(column)}</th>`
-                  ).join('')}
-                </tr>
-              </thead>
-              <tbody>
-                ${data.map(row => `
-                  <tr>
-                    ${columns.map(column => `
-                      <td style="padding:10px;border-bottom:1px solid #eee">
-                        ${escapeHTML(formatAdminValue(row[column]))}
-                      </td>
-                    `).join('')}
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          `;
-
-          table.innerHTML = html;
-          dataArea.replaceWith(table);
-
-        } catch (error) {
-          console.error('Admin data loading error:', error);
-
-          dataArea.textContent =
-            'تعذر تحميل البيانات. تحقق من صلاحيات الوصول وسياسات قاعدة البيانات.';
-        }
-      }
+        </div>
+      `;
+      return;
     }
 
-    // =====================================================
-    // 20. SAFE DISPLAY HELPERS
-    // =====================================================
+    const sectionTitles = {
+      teachers: 'الأساتذة',
+      classes: 'الأقسام',
+      resources: 'الموارد',
+      results: 'النتائج',
+      settings: 'الإعدادات'
+    };
 
-    function escapeHTML(value) {
-      return String(value ?? '').replace(/[&<>"']/g, character => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-      })[character]);
-    }
+    content.innerHTML = `
+      <h3>${sectionTitles[section] || t('institutionSpace')}</h3>
+      <div class="dashboard-placeholder">
+        هذا القسم لم يتم ربطه بقاعدة البيانات بعد.
+      </div>
+    `;
 
-    function formatAdminValue(value) {
-      if (value === null || value === undefined) return '—';
+  } catch (error) {
+    console.error('Institution section error:', error);
 
-      if (typeof value === 'object') {
-        return JSON.stringify(value);
-      }
+    content.innerHTML = `
+      <h3>${t('institutionSpace')}</h3>
+      <div class="dashboard-placeholder">
+        تعذر تحميل بيانات الاشتراك.
+        <p>${escapeHTML(error.message || 'تحققي من صلاحيات قاعدة البيانات.')}</p>
+      </div>
+    `;
+  }
+}
 
-      return String(value);
-    }
+async function signUpUser() {
+  const fullName = authName.value.trim();
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+  const accountType = authRole.value;
+  if (!fullName) return showAuthMessage('يرجى إدخال الاسم الكامل.', false);
 
-    // =====================================================
-    // 21. LOGOUT
-    // =====================================================
-
-    async function logoutUser() {
-      try {
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) throw error;
-
-        currentUser = null;
-        currentProfile = null;
-        currentWorkspaceId = null;
-        pendingSpaceRole = null;
-
-        workspaceSetupPromises.clear();
-
-        closeAuth();
-        showHomePage();
-        showToast(t('logoutSuccess'));
-
-      } catch (error) {
-        console.error('Logout error:', error);
-        showToast(error.message || t('authError'));
-      }
-    }
-
-    // =====================================================
-    // 22. AUTH STATE LISTENER
-    // =====================================================
-
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      if (event === 'PASSWORD_RECOVERY') {
-        showToast(t('passwordResetTitle'));
-        return;
-      }
-
-      if (event === 'SIGNED_OUT') {
-        currentUser = null;
-        currentProfile = null;
-        currentWorkspaceId = null;
-        workspaceSetupPromises.clear();
-        showHomePage();
+  authSubmit.disabled = true;
+  authSubmit.textContent = 'جارٍ إنشاء الحساب...';
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email, password,
+      options: {
+        data: { full_name: fullName, account_type: accountType, organization_name: authOrgName.value.trim() },
+        emailRedirectTo: 'https://dalaldalal.github.io/primary-platformj/'
       }
     });
+    if (error) throw error;
 
-    // =====================================================
-    // 23. INITIALIZE APPLICATION
-    // =====================================================
-
-    async function initializeMidad() {
-      document.getElementById('currentYear').textContent =
-        new Date().getFullYear();
-
-      let savedLanguage = 'ar';
-
+    // When email confirmation is disabled, a session exists and the profile
+    // can be written now. If confirmation is required, Auth metadata is kept
+    // and profile creation should be handled by a secure database trigger.
+    if (data.session && data.user) {
       try {
-        savedLanguage = localStorage.getItem('midad_language') || 'ar';
-      } catch (error) {
-        console.warn('Language preference unavailable.');
-      }
-
-      applyMidadLanguage(savedLanguage);
-
-      document.getElementById('languageSelect')?.addEventListener(
-        'change',
-        event => applyMidadLanguage(event.target.value)
-      );
-
-      const { data, error } = await supabaseClient.auth.getSession();
-
-      if (error) {
-        console.error('Session loading error:', error);
+        await saveProfile(data.user, fullName, accountType);
+        await ensureInstitutionWorkspace(data.user);
+      } catch (profileError) {
+        console.error('Profile save failed:', profileError);
+        showAuthMessage('تم إنشاء الحساب، لكن تعذر حفظ بيانات الملف الشخصي. راجعي سياسات RLS لجدول profiles.', false);
         return;
       }
+      showAuthMessage('تم إنشاء الحساب وحفظ بياناتك بنجاح.');
+      await refreshAuthUI(data.user);
+    } else {
+      showAuthMessage('تم إنشاء الحساب. افتحي رسالة التأكيد التي وصلتك إلى البريد الإلكتروني، ثم سجّلي الدخول.');
+    }
+  } catch (error) {
+    console.error('Signup error:', error);
+    showAuthMessage(authErrorMessage(error), false);
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = authMode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+  }
+}
 
-      if (data.session?.user) {
-        currentUser = data.session.user;
+async function loginUser() {
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
 
-        try {
-          await initializeAuthenticatedUser(currentUser);
-        } catch (initializationError) {
-          console.error('User initialization error:', initializationError);
-        }
-      }
+  authSubmit.disabled = true;
+  authSubmit.textContent = 'جارٍ تسجيل الدخول...';
 
-      // Handle password recovery links.
-      const urlParams = new URLSearchParams(window.location.search);
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({ email, password });
 
-      if (urlParams.get('type') === 'recovery') {
-        openPasswordRecoveryDialog();
-      }
+    if (error) throw error;
+
+    await refreshAuthUI(data.user);
+
+    if (pendingSpaceRole) {
+      await openUserSpace(pendingSpaceRole, data.user);
+    } else {
+      showAuthMessage('تم تسجيل الدخول بنجاح. مرحباً بك!');
+      setTimeout(closeAuth, 1200);
     }
 
-    // =====================================================
-    // 24. PASSWORD RECOVERY DIALOG
-    // =====================================================
+  } catch (error) {
+    console.error('Login error:', error);
+    showAuthMessage(authErrorMessage(error), false);
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = 'تسجيل الدخول';
+  }
+}
 
-    function openPasswordRecoveryDialog() {
-      const newPassword = prompt(
-        currentLanguage === 'fr'
-          ? 'Saisissez votre nouveau mot de passe :'
-          : currentLanguage === 'en'
-            ? 'Enter your new password:'
-            : 'أدخلي كلمة المرور الجديدة:'
-      );
+function authErrorMessage(error) {
+  const message = error?.message || 'حدث خطأ غير متوقع.';
+  if (/Invalid login credentials/i.test(message)) return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+  if (/Email not confirmed/i.test(message)) return 'يجب تأكيد بريدك الإلكتروني أولاً من الرسالة المرسلة إليك.';
+  if (/already registered|User already registered/i.test(message)) return 'هذا البريد مسجل من قبل. جرّبي تسجيل الدخول.';
+  if (/Password should be at least/i.test(message)) return 'كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.';
+  return message;
+}
 
-      if (!newPassword) return;
+authForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!authForm.reportValidity()) return;
+  if (authMode === 'signup') await signUpUser();
+  else await loginUser();
+});
 
-      updateRecoveredPassword(newPassword).then(success => {
-        if (success) {
-          window.history.replaceState(
-            {},
-            document.title,
-            window.location.pathname
-          );
-        }
-      });
+const recoveryForm = document.getElementById('recoveryForm');
+
+recoveryForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const newPassword = document.getElementById('newPassword').value;
+  const confirmPassword = document.getElementById('confirmNewPassword').value;
+  const submitButton = recoveryForm.querySelector('button[type="submit"]');
+
+  if (newPassword.length < 8) {
+    showAuthMessage('كلمة المرور يجب أن تكون 8 أحرف على الأقل.', false);
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showAuthMessage('كلمتا المرور غير متطابقتين.', false);
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'جارٍ حفظ كلمة المرور...';
+
+  try {
+    const { error } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    recoveryForm.hidden = true;
+    authForm.hidden = false;
+
+    document.getElementById('resendConfirmation').hidden = false;
+    googleLogin.hidden = false;
+    document.querySelector('.auth-divider').hidden = false;
+    authTabs.forEach(tab => tab.hidden = false);
+
+    document.querySelector('.auth-heading h2').textContent =
+      'مرحباً بك في مِداد';
+
+    document.querySelector('.auth-heading p').textContent =
+      'حسابك هو بوابتك إلى فضائك التعليمي';
+
+    setAuthMode('login');
+
+    showAuthMessage(
+      'تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.',
+      true
+    );
+
+  } catch (error) {
+    console.error('Password recovery error:', error);
+    showAuthMessage(
+      'تعذر تغيير كلمة المرور: ' + (error.message || 'حاولي مجدداً.'),
+      false
+    );
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'حفظ كلمة المرور الجديدة';
+  }
+});
+
+// Google OAuth. Enable Google provider and configure redirect URLs in Supabase first.
+googleLogin.addEventListener('click', async () => {
+  googleLogin.disabled = true;
+  try {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: 'https://dalaldalal.github.io/primary-platformj/' }
+    });
+    if (error) throw error;
+  } catch (error) {
+    console.error('Google login error:', error);
+    showAuthMessage('تعذر بدء تسجيل Google. تأكدي من تفعيل Google Provider وإعداد Redirect URLs في Supabase. ' + error.message, false);
+    googleLogin.disabled = false;
+  }
+});
+
+async function refreshAuthUI(user) {
+  const loggedIn = Boolean(user);
+
+  navLogin.style.display = loggedIn ? 'none' : '';
+  navSignup.style.display = loggedIn ? 'none' : '';
+  navLogout.style.display = loggedIn ? '' : 'none';
+
+  navAdmin.style.display = 'none';
+
+  if (loggedIn) {
+    const isAdmin = await verifyPlatformAdmin();
+    navAdmin.style.display = isAdmin ? '' : 'none';
+  }
+}
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    alert('تعذر تسجيل الخروج: ' + error.message);
+    return;
+  }
+  await refreshAuthUI(null);
+  document.getElementById('teacherDashboard').classList.remove('show');
+  document.getElementById('adminDashboard').classList.remove('show');
+  document.querySelector('main').hidden = false;
+  document.querySelector('footer').hidden = false;
+  document.getElementById('navLinks').style.display = '';
+  showElegantMessage('success', 'تم تسجيل الخروج بنجاح. نراك قريباً!');
+}
+
+// Restore session after page reload and respond to auth changes.
+(async function initializeAuth() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) console.error('Session restore error:', error);
+  await refreshAuthUI(data?.session?.user || null);
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session?.user) {
+      setTimeout(() => ensureInstitutionWorkspace(session.user), 0);
     }
+    refreshAuthUI(session?.user || null);
 
-    // =====================================================
-    // 25. START
-    // =====================================================
+    if (event === 'PASSWORD_RECOVERY') {
+      document.getElementById('backToLogin').hidden = true;
+      authOverlay.classList.add('show');
+      authForm.hidden = true;
+      document.getElementById('recoveryForm').hidden = false;
+      document.getElementById('resendConfirmation').hidden = true;
+      googleLogin.hidden = true;
+      document.querySelector('.auth-divider').hidden = true;
+      authTabs.forEach(tab => tab.hidden = true);
 
-    document.addEventListener('DOMContentLoaded', initializeMidad);
-
-  </script>
+      document.querySelector('.auth-heading h2').textContent = 'تعيين كلمة مرور جديدة';
+      document.querySelector('.auth-heading p').textContent = 'أدخلي كلمة المرور الجديدة لحسابك';
+    }
+  });
+})();
+</script>
 </body>
 </html>
-  
