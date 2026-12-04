@@ -1557,13 +1557,109 @@ async function saveProfile(user, fullName, accountType) {
   if (error) throw error;
 }
 
-const WORKSPACE_OWNER_COLUMN = 'owner_id';   // confirm the owner column name in customer_workspaces
-const TRIAL_STATUS = 'trial';                // confirm the status value accepted by workspace_subscriptions
+const WORKSPACE_OWNER_COLUMN = 'created_by';
+const TRIAL_STATUS = 'trial';
 const TRIAL_DAYS = 7;
 let workspaceSetupRunning = false;
 
-// Creates the institution workspace + 7-day trial, only for institution accounts, only once.
 async function ensureInstitutionWorkspace(user) {
+  if (!user) return null;
+
+  if (workspaceSetupRunning) {
+    console.warn('Institution workspace setup is already running.');
+    return null;
+  }
+
+  workspaceSetupRunning = true;
+
+  try {
+    const { data: profile, error: profileError } = await supabaseClient
+      .from('profiles')
+      .select('account_type')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    if (!profile || profile.account_type !== 'institution') {
+      throw new Error('نوع الحساب ليس مؤسسة.');
+    }
+
+    const { data: existing, error: existingError } = await supabaseClient
+      .from('customer_workspaces')
+      .select('id')
+      .eq(WORKSPACE_OWNER_COLUMN, user.id)
+      .limit(1)
+      .maybeSingle();
+
+    if (existingError) throw existingError;
+
+    let workspaceId;
+
+    if (existing) {
+      workspaceId = existing.id;
+    } else {
+      const orgName = (
+        user.user_metadata?.organization_name ||
+        user.user_metadata?.full_name ||
+        'مؤسسة جديدة'
+      ).trim();
+
+      const { data: created, error: createError } = await supabaseClient
+        .from('customer_workspaces')
+        .insert({
+          name: orgName,
+          created_by: user.id
+        })
+        .select('id')
+        .single();
+
+      if (createError) throw createError;
+
+      workspaceId = created.id;
+    }
+
+    const { data: subscription, error: subscriptionError } =
+      await supabaseClient
+        .from('workspace_subscriptions')
+        .select('workspace_id')
+        .eq('workspace_id', workspaceId)
+        .maybeSingle();
+
+    if (subscriptionError) throw subscriptionError;
+
+    if (!subscription) {
+      const now = new Date();
+      const end = new Date(now.getTime() + TRIAL_DAYS * 86400000);
+
+      const { error: insertError } = await supabaseClient
+        .from('workspace_subscriptions')
+        .insert({
+          workspace_id: workspaceId,
+          status: TRIAL_STATUS,
+          trial_started_at: now.toISOString(),
+          trial_ends_at: end.toISOString()
+        });
+
+      if (insertError) throw insertError;
+    }
+
+    return workspaceId;
+
+  } catch (err) {
+    console.error('Institution workspace setup failed:', err);
+
+    showElegantMessage(
+      'error',
+      'تعذر تجهيز فضاء المؤسسة: ' + err.message
+    );
+
+    return null;
+
+  } finally {
+    workspaceSetupRunning = false;
+  }
+}
   if (!user || workspaceSetupRunning) return;
   workspaceSetupRunning = true;
   try {
