@@ -1285,6 +1285,44 @@ async function openAdminDashboard() {
 
   window.scrollTo(0, 0);
 }
+function openInstitutionDashboard() {
+  document.querySelector('main').hidden = true;
+  document.querySelector('footer').hidden = true;
+
+  document.getElementById('teacherDashboard').classList.remove('show');
+  document.getElementById('institutionDashboard').classList.add('show');
+
+  document.getElementById('navLinks').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function openInstitutionSection(section, button) {
+  const content = document.getElementById('institutionSectionContent');
+
+  if (!content) return;
+  document.querySelectorAll(
+    '#institutionDashboard .teacher-menu button'
+  ).forEach(item => item.classList.remove('active'));
+
+  if (button) button.classList.add('active');
+
+  const sections = {
+    home: ['🏠 لوحة المؤسسة الرئيسية', 'مرحباً بك في فضاء إدارة مؤسستك التعليمية.'],
+    teachers: ['👩‍🏫 إدارة الأساتذة', 'إدارة الأساتذة والموظفين في مؤسستك.'],
+    classes: ['🏫 الأقسام والتلاميذ', 'تنظيم الأقسام ومتابعة التلاميذ.'],
+    resources: ['📚 الموارد التعليمية', 'إدارة الموارد التعليمية للمؤسسة.'],
+    results: ['📊 النتائج والتقييمات', 'متابعة النتائج والتقييمات الدراسية.'],
+    subscription: ['💳 اشتراك المؤسسة', 'متابعة التجربة المجانية والاشتراك.'],
+    settings: ['⚙️ إعدادات المؤسسة', 'إعدادات وبيانات المؤسسة.']
+  };
+
+  const selected = sections[section] || sections.home;
+
+  content.innerHTML = `
+    <h2>${selected[0]}</h2>
+    <p>${selected[1]}</p>
+  `;
+}
 
 function returnFromAdminDashboard() {
   document.getElementById('adminDashboard').classList.remove('show');
