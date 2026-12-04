@@ -920,7 +920,6 @@ function applyMidadLanguage(language) {
   if (teacherDashboard) {
     teacherDashboard.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }
-
   // Save the selected interface language.
   try {
     localStorage.setItem('midad_language', lang);
@@ -1656,57 +1655,6 @@ async function ensureInstitutionWorkspace(user) {
 
     return null;
 
-  } finally {
-    workspaceSetupRunning = false;
-  }
-}
-  if (!user || workspaceSetupRunning) return;
-  workspaceSetupRunning = true;
-  try {
-    const { data: profile, error: pErr } = await supabaseClient
-      .from('profiles').select('account_type')
-      .eq('user_id', user.id).maybeSingle();
-    if (pErr || !profile || profile.account_type !== 'institution') return;
-
-    let workspaceId;
-    const { data: existing, error: eErr } = await supabaseClient
-      .from('customer_workspaces').select('id')
-      .eq(WORKSPACE_OWNER_COLUMN, user.id).limit(1).maybeSingle();
-    if (eErr) throw eErr;
-
-    if (existing) {
-      workspaceId = existing.id;
-    } else {
-      const orgName = (user.user_metadata?.organization_name ||
-                       user.user_metadata?.full_name || 'مؤسسة جديدة').trim();
-      const { data: created, error: cErr } = await supabaseClient
-        .from('customer_workspaces')
-        .insert({ name: orgName, [WORKSPACE_OWNER_COLUMN]: user.id })
-        .select('id').single();
-      if (cErr) throw cErr;
-      workspaceId = created.id;
-    }
-
-    const { data: sub, error: sErr } = await supabaseClient
-      .from('workspace_subscriptions').select('workspace_id')
-      .eq('workspace_id', workspaceId).limit(1).maybeSingle();
-    if (sErr) throw sErr;
-
-    if (!sub) {
-      const now = new Date();
-      const end = new Date(now.getTime() + TRIAL_DAYS * 86400000);
-      const { error: iErr } = await supabaseClient
-        .from('workspace_subscriptions')
-        .insert({
-          workspace_id: workspaceId,
-          status: TRIAL_STATUS,
-          trial_started_at: now.toISOString(),
-          trial_ends_at: end.toISOString()
-        });
-      if (iErr) throw iErr;
-    }
-  } catch (err) {
-    console.error('Institution workspace setup failed:', err);
   } finally {
     workspaceSetupRunning = false;
   }
