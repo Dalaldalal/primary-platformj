@@ -365,7 +365,7 @@ style="background:#193b50;color:white;border:1px solid #ffffff55;border-radius:9
 <footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="brand"><div class="brand-icon">م</div><div class="brand-name">مِداد<small>منصتك التعليمية المتكاملة</small></div></div><p>فضاء تعليمي يرافق الأستاذ والولي والتلميذ في رحلة التعلم والاكتشاف والتميز.</p></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#spaces">الفضاءات التعليمية</a><a href="#library">المكتبة التعليمية</a><a href="#tools">الأدوات الذكية</a></div><div class="footer-col"><h4>فضاءات المنصة</h4><a href="#spaces">فضاء الأستاذ</a><a href="#spaces">فضاء الولي</a><a href="#spaces">فضاء التلميذ</a><a href="#about">عن المنصة</a></div></div><div class="copyright">© 2026 مِداد — جميع الحقوق محفوظة</div></div></footer>
 <div class="auth-overlay" id="authOverlay"><div class="auth-box"><button class="auth-close" id="authClose" type="button">×</button><div class="auth-heading"><div class="auth-logo">م</div><h2>مرحباً بك في مِداد</h2><p>حسابك هو بوابتك إلى فضائك التعليمي</p></div>
 <div class="auth-tabs"><button class="auth-tab active" data-mode="login" type="button">تسجيل الدخول</button><button class="auth-tab" data-mode="signup" type="button">إنشاء حساب</button></div>
-<form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option></select></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button><button type="button" id="forgotPassword"
+<form id="authForm"><div class="auth-field" id="nameField" hidden><label for="authName">الاسم الكامل</label><input id="authName" type="text" placeholder="أدخل اسمك الكامل"></div><div class="auth-field" id="roleField" hidden><label for="authRole">نوع الحساب</label><select id="authRole"><option value="teacher">أستاذ</option><option value="parent">ولي</option><option value="student">تلميذ</option><option value="institution">مؤسسة</option></select></div><div class="auth-field" id="orgField" hidden><label for="authOrgName">اسم المؤسسة</label><input id="authOrgName" type="text" placeholder="اسم المؤسسة"></div><div class="auth-field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@email.com" required autocomplete="email"></div><div class="auth-field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" placeholder="ثمانية أحرف على الأقل" minlength="8" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="authSubmit">تسجيل الدخول</button><button type="button" id="forgotPassword"
 style="display:block;width:100%;border:0;background:none;color:#168b89;font-size:11px;font-weight:800;margin-top:12px">
 نسيت كلمة المرور؟
 </button></form>
@@ -829,6 +829,9 @@ Object.assign(midadTranslations.en, {
     "🎨 أنشطة": "🎨 Activities",
     "تحضيري": "Preparatory"
 });
+
+Object.assign(midadTranslations.fr, {"مؤسسة":"Établissement","اسم المؤسسة":"Nom de l’établissement"});
+Object.assign(midadTranslations.en, {"مؤسسة":"Institution","اسم المؤسسة":"Institution name"});
 
 const midadOriginalTexts = new WeakMap();
 let midadObserver = null;
@@ -1485,6 +1488,11 @@ function openAuth(mode = 'login') {
   setAuthMode(mode);
 }
 function closeAuth() { authOverlay.classList.remove('show'); }
+const orgField = document.getElementById('orgField');
+const authOrgName = document.getElementById('authOrgName');
+authRole.addEventListener('change', () => {
+  orgField.hidden = !(authMode === 'signup' && authRole.value === 'institution');
+});
 function setAuthMode(mode) {
   authMode = mode;
 
@@ -1507,6 +1515,7 @@ function setAuthMode(mode) {
 
   nameField.hidden = mode !== 'signup';
   roleField.hidden = mode !== 'signup';
+  orgField.hidden = !(mode === 'signup' && authRole.value === 'institution');
   authName.required = mode === 'signup';
 
   authPassword.autocomplete =
@@ -1548,6 +1557,65 @@ async function saveProfile(user, fullName, accountType) {
   if (error) throw error;
 }
 
+const WORKSPACE_OWNER_COLUMN = 'owner_id';   // confirm the owner column name in customer_workspaces
+const TRIAL_STATUS = 'trial';                // confirm the status value accepted by workspace_subscriptions
+const TRIAL_DAYS = 7;
+let workspaceSetupRunning = false;
+
+// Creates the institution workspace + 7-day trial, only for institution accounts, only once.
+async function ensureInstitutionWorkspace(user) {
+  if (!user || workspaceSetupRunning) return;
+  workspaceSetupRunning = true;
+  try {
+    const { data: profile, error: pErr } = await supabaseClient
+      .from('profiles').select('account_type')
+      .eq('user_id', user.id).maybeSingle();
+    if (pErr || !profile || profile.account_type !== 'institution') return;
+
+    let workspaceId;
+    const { data: existing, error: eErr } = await supabaseClient
+      .from('customer_workspaces').select('id')
+      .eq(WORKSPACE_OWNER_COLUMN, user.id).limit(1).maybeSingle();
+    if (eErr) throw eErr;
+
+    if (existing) {
+      workspaceId = existing.id;
+    } else {
+      const orgName = (user.user_metadata?.organization_name ||
+                       user.user_metadata?.full_name || 'مؤسسة جديدة').trim();
+      const { data: created, error: cErr } = await supabaseClient
+        .from('customer_workspaces')
+        .insert({ name: orgName, [WORKSPACE_OWNER_COLUMN]: user.id })
+        .select('id').single();
+      if (cErr) throw cErr;
+      workspaceId = created.id;
+    }
+
+    const { data: sub, error: sErr } = await supabaseClient
+      .from('workspace_subscriptions').select('workspace_id')
+      .eq('workspace_id', workspaceId).limit(1).maybeSingle();
+    if (sErr) throw sErr;
+
+    if (!sub) {
+      const now = new Date();
+      const end = new Date(now.getTime() + TRIAL_DAYS * 86400000);
+      const { error: iErr } = await supabaseClient
+        .from('workspace_subscriptions')
+        .insert({
+          workspace_id: workspaceId,
+          status: TRIAL_STATUS,
+          trial_started_at: now.toISOString(),
+          trial_ends_at: end.toISOString()
+        });
+      if (iErr) throw iErr;
+    }
+  } catch (err) {
+    console.error('Institution workspace setup failed:', err);
+  } finally {
+    workspaceSetupRunning = false;
+  }
+}
+
 async function signUpUser() {
   const fullName = authName.value.trim();
   const email = authEmail.value.trim();
@@ -1561,7 +1629,7 @@ async function signUpUser() {
     const { data, error } = await supabaseClient.auth.signUp({
       email, password,
       options: {
-        data: { full_name: fullName, account_type: accountType },
+        data: { full_name: fullName, account_type: accountType, organization_name: authOrgName.value.trim() },
         emailRedirectTo: 'https://dalaldalal.github.io/primary-platformj/'
       }
     });
@@ -1573,6 +1641,7 @@ async function signUpUser() {
     if (data.session && data.user) {
       try {
         await saveProfile(data.user, fullName, accountType);
+        await ensureInstitutionWorkspace(data.user);
       } catch (profileError) {
         console.error('Profile save failed:', profileError);
         showAuthMessage('تم إنشاء الحساب، لكن تعذر حفظ بيانات الملف الشخصي. راجعي سياسات RLS لجدول profiles.', false);
@@ -1752,6 +1821,9 @@ async function logoutUser() {
   if (error) console.error('Session restore error:', error);
   await refreshAuthUI(data?.session?.user || null);
   supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session?.user) {
+      setTimeout(() => ensureInstitutionWorkspace(session.user), 0);
+    }
     refreshAuthUI(session?.user || null);
 
     if (event === 'PASSWORD_RECOVERY') {
