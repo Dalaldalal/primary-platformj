@@ -1285,44 +1285,6 @@ async function openAdminDashboard() {
 
   window.scrollTo(0, 0);
 }
-function openInstitutionDashboard() {
-  document.querySelector('main').hidden = true;
-  document.querySelector('footer').hidden = true;
-
-  document.getElementById('teacherDashboard').classList.remove('show');
-  document.getElementById('institutionDashboard').classList.add('show');
-
-  document.getElementById('navLinks').style.display = 'none';
-  window.scrollTo(0, 0);
-}
-
-function openInstitutionSection(section, button) {
-  const content = document.getElementById('institutionSectionContent');
-
-  if (!content) return;
-  document.querySelectorAll(
-    '#institutionDashboard .teacher-menu button'
-  ).forEach(item => item.classList.remove('active'));
-
-  if (button) button.classList.add('active');
-
-  const sections = {
-    home: ['🏠 لوحة المؤسسة الرئيسية', 'مرحباً بك في فضاء إدارة مؤسستك التعليمية.'],
-    teachers: ['👩‍🏫 إدارة الأساتذة', 'إدارة الأساتذة والموظفين في مؤسستك.'],
-    classes: ['🏫 الأقسام والتلاميذ', 'تنظيم الأقسام ومتابعة التلاميذ.'],
-    resources: ['📚 الموارد التعليمية', 'إدارة الموارد التعليمية للمؤسسة.'],
-    results: ['📊 النتائج والتقييمات', 'متابعة النتائج والتقييمات الدراسية.'],
-    subscription: ['💳 اشتراك المؤسسة', 'متابعة التجربة المجانية والاشتراك.'],
-    settings: ['⚙️ إعدادات المؤسسة', 'إعدادات وبيانات المؤسسة.']
-  };
-
-  const selected = sections[section] || sections.home;
-
-  content.innerHTML = `
-    <h2>${selected[0]}</h2>
-    <p>${selected[1]}</p>
-  `;
-}
 
 function returnFromAdminDashboard() {
   document.getElementById('adminDashboard').classList.remove('show');
@@ -1356,7 +1318,7 @@ async function openAdminSection(section, button) {
     home: ['🏠 لوحة التحكم الرئيسية', 'مرحباً بك في إدارة منصة مِداد.'],
     workspaces: ['🏢 إدارة المؤسسات', 'المؤسسات المسجلة في المنصة.'],
     subscriptions: ['💳 إدارة الاشتراكات', 'متابعة التجارب والاشتراكات.'],
-    users: ['👥 إدارة المستخدمين', 'عرض الحسابات وإدارتها وحذف الحسابات التجريبية.'],
+    users: ['👥 إدارة المستخدمين', 'إدارة حسابات المستخدمين.'],
     resources: ['📚 إدارة الموارد التعليمية', 'إدارة الموارد التعليمية.'],
     payments: ['💰 إدارة المدفوعات', 'متابعة عمليات الدفع.'],
     referrals: ['🤝 الإحالات والعمولات', 'إدارة الإحالات والعمولات.'],
@@ -1425,74 +1387,6 @@ async function openAdminSection(section, button) {
         <p>مدفوع حتى: ${s.paid_until ? new Date(s.paid_until).toLocaleDateString('ar-DZ') : '—'}</p>
       </div>
     `).join('');
-    return;
-  }
-
-  if (section === 'users') {
-    const { data, error } = await supabaseClient.functions.invoke(
-      'admin-users',
-      { body: { action: 'list' } }
-    );
-
-    if (error || data?.error) {
-      list.textContent = 'تعذر تحميل المستخدمين: ' +
-        (data?.error || error?.message || 'خطأ غير معروف');
-      return;
-    }
-
-    const users = data?.users || [];
-
-    if (!users.length) {
-      list.textContent = 'لا توجد حسابات لعرضها.';
-      return;
-    }
-
-    list.innerHTML = users.map(u => `
-      <div class="admin-card" style="margin:10px 0;padding:15px">
-        <h3>${escapeAdminText(u.full_name || 'بدون اسم')}</h3>
-        <p>البريد: ${escapeAdminText(u.email || 'غير متوفر')}</p>
-        <p>نوع الحساب: ${escapeAdminText(u.account_type || 'غير محدد')}</p>
-        <small>تاريخ التسجيل: ${u.created_at ? new Date(u.created_at).toLocaleDateString('ar-DZ') : '—'}</small>
-        <div style="margin-top:12px">
-          <button type="button"
-            class="admin-delete-user"
-            data-user-id="${escapeAdminText(u.id)}"
-            style="background:#b42318;color:white;border:0;border-radius:8px;padding:10px 16px">
-            حذف الحساب
-          </button>
-        </div>
-      </div>
-    `).join('');
-
-    list.querySelectorAll('.admin-delete-user').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const userId = btn.dataset.userId;
-
-        if (!confirm('هل أنت متأكدة من حذف هذا الحساب نهائياً؟ لا يمكن التراجع عن هذا الإجراء.')) {
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = 'جارٍ الحذف...';
-
-        const { data: result, error: deleteError } =
-          await supabaseClient.functions.invoke('admin-users', {
-            body: { action: 'delete', user_id: userId }
-          });
-
-        if (deleteError || result?.error || !result?.success) {
-          alert('تعذر حذف الحساب: ' +
-            (result?.error || deleteError?.message || 'خطأ غير معروف'));
-          btn.disabled = false;
-          btn.textContent = 'حذف الحساب';
-          return;
-        }
-
-        alert('تم حذف الحساب من Auth بنجاح.');
-        await openAdminSection('users', button);
-      });
-    });
-
     return;
   }
 
