@@ -1294,29 +1294,112 @@ function returnFromAdminDashboard() {
   window.scrollTo(0, 0);
 }
 
-function openAdminSection(section, button) {
+async function openAdminSection(section, button) {
+  const isAdmin = await verifyPlatformAdmin();
+
+  if (!isAdmin) {
+    showElegantMessage('error', 'ليس لديك صلاحية إدارة المنصة.');
+    return;
+  }
+
   document.querySelectorAll('.admin-menu button').forEach(item => {
     item.classList.remove('active');
   });
 
-  button.classList.add('active');
+  if (button) button.classList.add('active');
+
+  const content = document.getElementById('adminSectionContent');
+  if (!content) return;
 
   const sections = {
-    home: ['لوحة التحكم الرئيسية', 'مرحباً بك في إدارة منصة مِداد.'],
-    workspaces: ['إدارة المؤسسات', 'هنا سنضيف إدارة فضاءات المؤسسات والعملاء.'],
-    subscriptions: ['إدارة الاشتراكات', 'هنا سنضيف متابعة التجارب والاشتراكات وتجديدها.'],
-    users: ['إدارة المستخدمين', 'هنا سنضيف إدارة حسابات المستخدمين وصلاحياتهم.'],
-    resources: ['إدارة الموارد التعليمية', 'هنا سنضيف مراجعة الموارد وإدارتها ونشرها.'],
-    payments: ['إدارة المدفوعات', 'هنا سنضيف متابعة المدفوعات وعمليات التحصيل.'],
-    referrals: ['الإحالات والعمولات', 'هنا سنضيف إدارة الإحالات والمحافظ والعمولات.'],
-    settings: ['إعدادات المنصة', 'هنا سنضيف إعدادات منصة مِداد العامة.']
+    home: ['🏠 لوحة التحكم الرئيسية', 'مرحباً بك في إدارة منصة مِداد.'],
+    workspaces: ['🏢 إدارة المؤسسات', 'المؤسسات المسجلة في المنصة.'],
+    subscriptions: ['💳 إدارة الاشتراكات', 'متابعة التجارب والاشتراكات.'],
+    users: ['👥 إدارة المستخدمين', 'إدارة حسابات المستخدمين.'],
+    resources: ['📚 إدارة الموارد التعليمية', 'إدارة الموارد التعليمية.'],
+    payments: ['💰 إدارة المدفوعات', 'متابعة عمليات الدفع.'],
+    referrals: ['🤝 الإحالات والعمولات', 'إدارة الإحالات والعمولات.'],
+    settings: ['⚙️ إعدادات المنصة', 'إعدادات منصة مِداد.']
   };
 
-  const selected = sections[section];
+  const selected = sections[section] || sections.home;
 
-  document.getElementById('adminSectionContent').innerHTML =
-    '<h2>' + selected[0] + '</h2>' +
-    '<p>' + selected[1] + '</p>';
+  content.innerHTML = `
+    <h2>${selected[0]}</h2>
+    <p>${selected[1]}</p>
+    <div id="adminSectionList">جارٍ تحميل البيانات...</div>
+  `;
+
+  const list = document.getElementById('adminSectionList');
+
+  if (section === 'workspaces') {
+    const { data, error } = await supabaseClient
+      .from('customer_workspaces')
+      .select('id, name, created_at, country_code, currency')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      list.textContent = 'تعذر تحميل المؤسسات: ' + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      list.textContent = 'لا توجد مؤسسات مسجلة حالياً.';
+      return;
+    }
+
+    list.innerHTML = data.map(w => `
+      <div class="admin-card" style="margin:10px 0;padding:15px">
+        <h3>${escapeAdminText(w.name || 'مؤسسة بدون اسم')}</h3>
+        <p>الدولة: ${escapeAdminText(w.country_code || 'غير محددة')}</p>
+        <p>العملة: ${escapeAdminText(w.currency || 'غير محددة')}</p>
+        <small>تاريخ الإنشاء: ${w.created_at ? new Date(w.created_at).toLocaleDateString('ar-DZ') : 'غير متوفر'}</small>
+      </div>
+    `).join('');
+    return;
+  }
+
+  if (section === 'subscriptions') {
+    const { data, error } = await supabaseClient
+      .from('workspace_subscriptions')
+      .select('workspace_id, status, trial_started_at, trial_ends_at, paid_until')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      list.textContent = 'تعذر تحميل الاشتراكات: ' + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      list.textContent = 'لا توجد اشتراكات مسجلة حالياً.';
+      return;
+    }
+
+    list.innerHTML = data.map(s => `
+      <div class="admin-card" style="margin:10px 0;padding:15px">
+        <h3>المؤسسة: ${escapeAdminText(s.workspace_id)}</h3>
+        <p>الحالة: ${escapeAdminText(s.status || 'غير محددة')}</p>
+        <p>بداية التجربة: ${s.trial_started_at ? new Date(s.trial_started_at).toLocaleDateString('ar-DZ') : '—'}</p>
+        <p>نهاية التجربة: ${s.trial_ends_at ? new Date(s.trial_ends_at).toLocaleDateString('ar-DZ') : '—'}</p>
+        <p>مدفوع حتى: ${s.paid_until ? new Date(s.paid_until).toLocaleDateString('ar-DZ') : '—'}</p>
+      </div>
+    `).join('');
+    return;
+  }
+
+  list.textContent = section === 'home'
+    ? 'مرحباً بك في لوحة إدارة منصة مِداد.'
+    : 'هذا القسم جاهز لإضافة أدوات الإدارة الخاصة به.';
+}
+
+function escapeAdminText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
 }
 
 function openTeacherDashboard() {
