@@ -774,7 +774,7 @@ const midadTranslations = {
     "تعذر التحقق من بيانات حسابك. يرجى المحاولة مجدداً.": "Impossible de vérifier les données de votre compte. Veuillez réessayer.",
     "لم يتم العثور على بيانات حسابك.": "Les données de votre compte sont introuvables.",
     "عذراً، هذا الفضاء غير مخصص لنوع حسابك. يرجى اختيار الفضاء المناسب.": "Désolé, cet espace n’est pas destiné à votre type de compte. Veuillez choisir l’espace approprié.",
-    "تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!": "Votre compte a été vérifié. Bienvenue dans votre espace éducatif !",
+    "تم التحقق من حسابك بنجاح، مرحباً بك في فضائك التعليمي!": "Your account has been verified. Welcome to your learning space!",
     "تعذر تسجيل Google. تأكدي من تفعيل Google Provider وإعداد Redirect URLs في Supabase. ": "Impossible de lancer Google. Vérifiez l’activation du fournisseur Google et les URL de redirection dans Supabase. ",
     "تعذر تسجيل الخروج: ": "Impossible de se déconnecter : "
   }
@@ -1250,6 +1250,7 @@ window.alert = function(message) {
 
 // MIDAD Super Admin
 const navAdmin = document.getElementById('navAdmin');
+
 async function verifyPlatformAdmin() {
   const { data: sessionData } = await supabaseClient.auth.getSession();
 
@@ -1726,7 +1727,10 @@ async function openInstitutionSection(section, button = null) {
   const content = document.getElementById('institutionSectionContent');
   const menu = document.getElementById('institutionMenu');
 
-  if (!content || !currentWorkspaceId) return;
+  if (!content || !currentWorkspaceId || !currentUser) {
+    showToast('تعذر فتح فضاء المؤسسة. تحققي من تسجيل الدخول.');
+    return;
+  }
 
   if (menu) {
     menu.querySelectorAll('button').forEach(item => {
@@ -1737,7 +1741,7 @@ async function openInstitutionSection(section, button = null) {
   if (button) {
     button.classList.add('active');
   } else if (menu) {
-    const sectionIndex = {
+    const indexes = {
       home: 0,
       teachers: 1,
       classes: 2,
@@ -1745,133 +1749,162 @@ async function openInstitutionSection(section, button = null) {
       results: 4,
       subscription: 5,
       settings: 6
-    }[section];
+    };
 
-    if (sectionIndex !== undefined) {
-      menu.querySelectorAll('button')[sectionIndex]?.classList.add('active');
-    }
+    menu.querySelectorAll('button')[indexes[section]]?.classList.add('active');
   }
 
   content.innerHTML = `
-    <h3>${t('institutionSpace')}</h3>
-    <div class="dashboard-placeholder">جاري تحميل البيانات...</div>
+    <h3>فضاء المؤسسة</h3>
+    <div class="dashboard-placeholder">جاري تحميل بيانات مؤسستك...</div>
   `;
 
   try {
-    const subscription = await getInstitutionSubscription();
-    const status = getSubscriptionStatus(subscription);
-    const days = getTrialDaysRemaining(subscription);
+    const { data: workspace, error: workspaceError } =
+      await supabaseClient
+        .from('customer_workspaces')
+        .select('id, name, default_language, country_code, currency')
+        .eq('id', currentWorkspaceId)
+        .single();
 
-    const statusLabels = {
+    if (workspaceError) throw workspaceError;
+
+    const { data: subscription, error: subscriptionError } =
+      await supabaseClient
+        .from('workspace_subscriptions')
+        .select('status, trial_started_at, trial_ends_at, paid_until')
+        .eq('workspace_id', currentWorkspaceId)
+        .maybeSingle();
+
+    if (subscriptionError) throw subscriptionError;
+
+    const now = Date.now();
+    let status = subscription?.status || 'missing';
+    let remainingDays = 0;
+    let endDate = 'غير محدد';
+
+    if (status === 'trial' && subscription?.trial_ends_at) {
+      const end = new Date(subscription.trial_ends_at);
+      remainingDays = Math.max(
+        0,
+        Math.ceil((end.getTime() - now) / 86400000)
+      );
+      endDate = end.toLocaleDateString('ar-DZ');
+
+      if (end.getTime() <= now) status = 'expired';
+    }
+
+    if (status === 'active' && subscription?.paid_until) {
+      const end = new Date(subscription.paid_until);
+      endDate = end.toLocaleDateString('ar-DZ');
+
+      if (end.getTime() <= now) status = 'expired';
+    }
+
+    const statusNames = {
       trial: 'تجربة مجانية',
       active: 'اشتراك مفعّل',
-      suspended: 'الاشتراك معلّق',
-      expired: 'انتهت صلاحية الاشتراك',
-      missing: 'لا يوجد اشتراك مسجل'
+      expired: 'انتهت الصلاحية',
+      suspended: 'اشتراك معلّق',
+      missing: 'لا يوجد اشتراك'
     };
 
-    const statusLabel = statusLabels[status] || status;
+    const institutionName = escapeHTML(workspace.name || 'مؤسستي');
 
     if (section === 'home') {
       content.innerHTML = `
-        <h3>${t('institutionSpace')}</h3>
+        <h3>الرئيسية - ${institutionName}</h3>
 
         <div class="dashboard-cards">
           <div class="stat-card">
-            <strong>${escapeHTML(currentProfile?.institution_name || 'مؤسستي')}</strong>
-            <span>المؤسسة</span>
+            <strong><i class="fa-solid fa-school"></i></strong>
+            <span>اسم المؤسسة</span>
+            <p>${institutionName}</p>
           </div>
 
           <div class="stat-card">
-            <strong>${status === 'trial' ? days : '—'}</strong>
-            <span>${status === 'trial' ? 'يوم متبقٍ من التجربة' : 'حالة الاشتراك'}</span>
+            <strong>${status === 'trial' ? remainingDays : '—'}</strong>
+            <span>الأيام المتبقية من التجربة</span>
           </div>
 
           <div class="stat-card">
-            <strong>${escapeHTML(statusLabel)}</strong>
-            <span>حالة الحساب</span>
+            <strong>${statusNames[status] || status}</strong>
+            <span>حالة الاشتراك</span>
           </div>
         </div>
 
         <div class="dashboard-placeholder">
-          مرحبًا بك في فضاء مؤسستك.
-          <p>يمكنك متابعة حالة اشتراك مؤسستك من قسم الاشتراك.</p>
+          <h3>مرحبًا بك في فضاء مؤسستك</h3>
+          <p>من هنا يمكنك متابعة خدمات المؤسسة واشتراكها.</p>
+          <p>تاريخ نهاية الفترة الحالية: ${endDate}</p>
+          <button class="btn btn-primary"
+            onclick="openInstitutionSection('subscription')">
+            عرض الاشتراك والباقات
+          </button>
         </div>
       `;
       return;
     }
 
     if (section === 'subscription') {
-      let dateText = '';
-
-      if (status === 'trial' && subscription?.trial_ends_at) {
-        dateText = new Date(subscription.trial_ends_at).toLocaleDateString(
-          currentLanguage === 'ar' ? 'ar-DZ' : currentLanguage
-        );
-      } else if (subscription?.paid_until) {
-        dateText = new Date(subscription.paid_until).toLocaleDateString(
-          currentLanguage === 'ar' ? 'ar-DZ' : currentLanguage
-        );
-      }
-
       content.innerHTML = `
-        <h3>${t('subscription')}</h3>
+        <h3>الاشتراك والباقات</h3>
 
         <div class="dashboard-cards">
           <div class="stat-card">
-            <strong>${escapeHTML(statusLabel)}</strong>
-            <span>الحالة الحالية</span>
+            <strong>${statusNames[status] || status}</strong>
+            <span>حالة الاشتراك</span>
           </div>
 
           <div class="stat-card">
-            <strong>${status === 'trial' ? days : '—'}</strong>
-            <span>الأيام المتبقية من التجربة</span>
+            <strong>${status === 'trial' ? remainingDays : '—'}</strong>
+            <span>الأيام المتبقية</span>
           </div>
 
           <div class="stat-card">
-            <strong>${escapeHTML(dateText || '—')}</strong>
-            <span>${status === 'trial' ? 'نهاية التجربة' : 'تاريخ نهاية الاشتراك'}</span>
+            <strong>${endDate}</strong>
+            <span>تاريخ الانتهاء</span>
           </div>
         </div>
 
         <div class="dashboard-placeholder">
           ${
             status === 'trial'
-              ? 'أنت تستفيد من الفترة التجريبية المجانية لمدة 7 أيام.'
+              ? 'أنت تستفيدين من الفترة التجريبية المجانية.'
               : status === 'active'
-                ? 'اشتراك مؤسستك مفعّل حاليًا.'
-                : status === 'expired'
-                  ? 'انتهت الفترة التجريبية أو صلاحية الاشتراك. يلزم تجديد الاشتراك لاستعادة الوصول.'
-                  : 'لا توجد بيانات اشتراك لهذه المؤسسة. يرجى مراجعة إعدادات الاشتراك.'
+                ? 'اشتراك مؤسستك مفعّل.'
+                : 'انتهت صلاحية الاشتراك أو لم يتم تسجيل اشتراك بعد.'
           }
+          <p>ستظهر خيارات الدفع هنا بعد ربط بوابة الدفع واختبارها.</p>
         </div>
       `;
       return;
     }
 
-    const sectionTitles = {
-      teachers: 'الأساتذة',
-      classes: 'الأقسام',
-      resources: 'الموارد',
-      results: 'النتائج',
-      settings: 'الإعدادات'
+    const sectionNames = {
+      teachers: 'إدارة الأساتذة',
+      classes: 'إدارة الأقسام',
+      resources: 'موارد المؤسسة',
+      results: 'نتائج المتعلمين',
+      settings: 'إعدادات المؤسسة'
     };
 
     content.innerHTML = `
-      <h3>${sectionTitles[section] || t('institutionSpace')}</h3>
+      <h3>${sectionNames[section] || 'فضاء المؤسسة'}</h3>
       <div class="dashboard-placeholder">
-        هذا القسم لم يتم ربطه بقاعدة البيانات بعد.
+        <p>هذا القسم تابع للمؤسسة:</p>
+        <strong>${institutionName}</strong>
+        <p>سيتم ربط وظائف هذا القسم ببيانات المؤسسة في قاعدة البيانات.</p>
       </div>
     `;
 
   } catch (error) {
-    console.error('Institution section error:', error);
+    console.error('Institution dashboard error:', error);
 
     content.innerHTML = `
-      <h3>${t('institutionSpace')}</h3>
+      <h3>تعذر تحميل فضاء المؤسسة</h3>
       <div class="dashboard-placeholder">
-        تعذر تحميل بيانات الاشتراك.
-        <p>${escapeHTML(error.message || 'تحققي من صلاحيات قاعدة البيانات.')}</p>
+        ${escapeHTML(error.message || 'حدث خطأ أثناء تحميل البيانات.')}
       </div>
     `;
   }
@@ -2105,3 +2138,4 @@ async function logoutUser() {
 </script>
 </body>
 </html>
+ 
